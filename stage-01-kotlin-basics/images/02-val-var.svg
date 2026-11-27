@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" width="900" height="320" role="img" aria-labelledby="title">
+  <title id="title">val, var, val과 MutableList의 재할당 규칙 비교</title>
+  <style>
+    .t { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #1F2937; }
+    .s { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #6B7280; }
+    .m { font-family: 'JetBrains Mono', Menlo, Consolas, monospace; fill: #1F2937; }
+    .ok { fill: #E7F6EC; stroke: #16A34A; }
+    .ng { fill: #FDECEC; stroke: #DC2626; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6B7280"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="899" height="319" rx="14" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="28" y="42" class="t" font-size="19" font-weight="700">val과 var의 차이</text>
+
+  <!-- 패널 A: val -->
+  <rect x="24" y="62" width="276" height="240" rx="12" fill="#F9FAFB" stroke="#E5E7EB"/>
+  <text x="40" y="92" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="15" font-weight="700" fill="#7F52FF">val: 재할당 불가</text>
+  <text x="40" y="124" class="m" font-size="12.5">val score = 90</text>
+  <rect x="40" y="142" width="76" height="32" rx="6" fill="#FFFFFF" stroke="#7F52FF"/>
+  <text x="78" y="163" class="m" font-size="13" text-anchor="middle">score</text>
+  <line x1="116" y1="158" x2="150" y2="158" stroke="#6B7280" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="154" y="142" width="56" height="32" rx="6" fill="#EFEBFF" stroke="#7F52FF"/>
+  <text x="182" y="163" class="m" font-size="14" font-weight="700" text-anchor="middle">90</text>
+  <text x="40" y="214" class="m" font-size="12">score = 100</text>
+  <rect x="200" y="199" width="84" height="22" rx="11" class="ng"/>
+  <text x="242" y="214" font-family="'Apple SD Gothic Neo', sans-serif" font-size="11.5" fill="#B91C1C" text-anchor="middle">컴파일 오류</text>
+  <text x="40" y="248" class="m" font-size="12">println(score + 10)</text>
+  <rect x="236" y="233" width="48" height="22" rx="11" class="ok"/>
+  <text x="260" y="248" font-family="'Apple SD Gothic Neo', sans-serif" font-size="11.5" fill="#15803D" text-anchor="middle">허용</text>
+  <text x="40" y="284" class="s" font-size="12">대입은 1회, 읽기는 제한 없음</text>
+
+  <!-- 패널 B: var -->
+  <rect x="312" y="62" width="276" height="240" rx="12" fill="#F9FAFB" stroke="#E5E7EB"/>
+  <text x="328" y="92" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="15" font-weight="700" fill="#2563EB">var: 재할당 가능</text>
+  <text x="328" y="124" class="m" font-size="12.5">var count = 1</text>
+  <rect x="328" y="142" width="76" height="32" rx="6" fill="#FFFFFF" stroke="#2563EB"/>
+  <text x="366" y="163" class="m" font-size="13" text-anchor="middle">count</text>
+  <line x1="404" y1="158" x2="438" y2="158" stroke="#6B7280" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="442" y="142" width="40" height="32" rx="6" fill="#F3F4F6" stroke="#D1D5DB" stroke-dasharray="3 3"/>
+  <text x="462" y="163" class="m" font-size="14" style="fill:#9CA3AF" text-anchor="middle">1</text>
+  <line x1="448" y1="166" x2="476" y2="150" stroke="#9CA3AF" stroke-width="1.5"/>
+  <rect x="490" y="142" width="40" height="32" rx="6" fill="#E8F0FE" stroke="#2563EB"/>
+  <text x="510" y="163" class="m" font-size="14" font-weight="700" text-anchor="middle">2</text>
+  <text x="328" y="214" class="m" font-size="12">count = 2</text>
+  <rect x="524" y="199" width="48" height="22" rx="11" class="ok"/>
+  <text x="548" y="214" font-family="'Apple SD Gothic Neo', sans-serif" font-size="11.5" fill="#15803D" text-anchor="middle">허용</text>
+  <text x="328" y="248" class="m" font-size="12">count = "two"</text>
+  <rect x="488" y="233" width="84" height="22" rx="11" class="ng"/>
+  <text x="530" y="248" font-family="'Apple SD Gothic Neo', sans-serif" font-size="11.5" fill="#B91C1C" text-anchor="middle">컴파일 오류</text>
+  <text x="328" y="284" class="s" font-size="12">값은 바뀌어도 타입(Int)은 고정</text>
+
+  <!-- 패널 C: val + MutableList -->
+  <rect x="600" y="62" width="276" height="240" rx="12" fill="#F9FAFB" stroke="#E5E7EB"/>
+  <text x="616" y="92" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="15" font-weight="700" fill="#7F52FF">val + MutableList</text>
+  <text x="616" y="124" class="m" font-size="12">val list = mutableListOf(1, 2)</text>
+  <rect x="616" y="142" width="64" height="32" rx="6" fill="#FFFFFF" stroke="#7F52FF"/>
+  <text x="648" y="163" class="m" font-size="13" text-anchor="middle">list</text>
+  <line x1="680" y1="158" x2="714" y2="158" stroke="#6B7280" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="718" y="142" width="36" height="32" rx="4" fill="#EFEBFF" stroke="#7F52FF"/>
+  <text x="736" y="163" class="m" font-size="14" text-anchor="middle">1</text>
+  <rect x="756" y="142" width="36" height="32" rx="4" fill="#EFEBFF" stroke="#7F52FF"/>
+  <text x="774" y="163" class="m" font-size="14" text-anchor="middle">2</text>
+  <rect x="794" y="142" width="36" height="32" rx="4" fill="#E7F6EC" stroke="#16A34A" stroke-width="1.5"/>
+  <text x="812" y="163" class="m" font-size="14" font-weight="700" text-anchor="middle">3</text>
+  <text x="616" y="214" class="m" font-size="12">list.add(3)</text>
+  <rect x="812" y="199" width="48" height="22" rx="11" class="ok"/>
+  <text x="836" y="214" font-family="'Apple SD Gothic Neo', sans-serif" font-size="11.5" fill="#15803D" text-anchor="middle">허용</text>
+  <text x="616" y="248" class="m" font-size="11.5">list = mutableListOf()</text>
+  <rect x="790" y="233" width="74" height="22" rx="11" class="ng"/>
+  <text x="827" y="248" font-family="'Apple SD Gothic Neo', sans-serif" font-size="11" fill="#B91C1C" text-anchor="middle">컴파일 오류</text>
+  <text x="616" y="284" class="s" font-size="12">참조는 고정, 리스트 내용은 변경 가능</text>
+</svg>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 350" width="900" height="350" role="img" aria-labelledby="title">
+  <title id="title">함수 선언과 람다 식의 구성 요소</title>
+  <style>
+    .t { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #1F2937; }
+    .s { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #6B7280; }
+    .m { font-family: 'JetBrains Mono', Menlo, Consolas, monospace; fill: #1F2937; }
+    .k { fill: #EFEBFF; stroke: #7F52FF; }
+    .b { fill: #E8F0FE; stroke: #2563EB; }
+    .g { fill: #F3F4F6; stroke: #9CA3AF; }
+  </style>
+  <rect x="0.5" y="0.5" width="899" height="349" rx="14" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="28" y="42" class="t" font-size="19" font-weight="700">함수와 람다의 구성 요소</text>
+
+  <!-- 함수 선언 토큰 -->
+  <g font-size="15" text-anchor="middle">
+    <rect x="28" y="66" width="64" height="44" rx="8" class="k"/><text x="60" y="94" class="m" font-weight="700">fun</text>
+    <rect x="102" y="66" width="64" height="44" rx="8" class="g"/><text x="134" y="94" class="m">add</text>
+    <rect x="176" y="66" width="110" height="44" rx="8" class="b"/><text x="231" y="94" class="m">(a: Int,</text>
+    <rect x="296" y="66" width="130" height="44" rx="8" class="b"/><text x="361" y="94" class="m">b: Int = 0)</text>
+    <rect x="436" y="66" width="80" height="44" rx="8" class="k"/><text x="476" y="94" class="m">: Int</text>
+    <rect x="526" y="66" width="110" height="44" rx="8" class="g"/><text x="581" y="94" class="m">= a + b</text>
+  </g>
+  <g class="s" font-size="12.5" text-anchor="middle">
+    <text x="60" y="132">키워드</text>
+    <text x="134" y="132">함수 이름</text>
+    <text x="231" y="132">매개변수: 타입</text>
+    <text x="361" y="132">기본값 0</text>
+    <text x="476" y="132">반환 타입</text>
+    <text x="581" y="132">단일 식 본문</text>
+  </g>
+  <g font-size="12.5">
+    <text x="664" y="80" class="t" font-weight="700">호출 결과</text>
+    <text x="664" y="102" class="m">add(3)</text><text x="836" y="102" class="m" style="fill:#2563EB">3</text>
+    <text x="664" y="122" class="m">add(3, 4)</text><text x="836" y="122" class="m" style="fill:#2563EB">7</text>
+    <text x="664" y="142" class="m">add(b = 4, a = 1)</text><text x="836" y="142" class="m" style="fill:#2563EB">5</text>
+  </g>
+  <text x="28" y="172" class="s" font-size="12.5">블록 본문 형태:</text>
+  <text x="128" y="172" class="m" font-size="12.5">fun add(a: Int, b: Int = 0): Int { return a + b }</text>
+
+  <line x1="28" y1="192" x2="872" y2="192" stroke="#E5E7EB"/>
+
+  <!-- 람다 토큰 -->
+  <text x="28" y="222" class="t" font-size="15" font-weight="700">람다 식</text>
+  <g font-size="15" text-anchor="middle">
+    <rect x="28" y="236" width="34" height="44" rx="8" class="k"/><text x="45" y="264" class="m" font-weight="700">{</text>
+    <rect x="72" y="236" width="90" height="44" rx="8" class="b"/><text x="117" y="264" class="m">x: Int</text>
+    <rect x="172" y="236" width="50" height="44" rx="8" class="k"/><text x="197" y="264" class="m" font-weight="700">-&gt;</text>
+    <rect x="232" y="236" width="90" height="44" rx="8" class="g"/><text x="277" y="264" class="m">x * 2</text>
+    <rect x="332" y="236" width="34" height="44" rx="8" class="k"/><text x="349" y="264" class="m" font-weight="700">}</text>
+  </g>
+  <g class="s" font-size="12.5" text-anchor="middle">
+    <text x="117" y="302">매개변수</text>
+    <text x="197" y="302">구분</text>
+    <text x="277" y="302">본문</text>
+  </g>
+  <text x="28" y="330" class="s" font-size="12.5">본문의 마지막 식이 반환값이 됩니다. return을 쓰지 않습니다.</text>
+
+  <!-- it 축약 -->
+  <g font-size="15" text-anchor="middle">
+    <rect x="440" y="236" width="104" height="44" rx="8" class="g"/><text x="492" y="264" class="m">list.map</text>
+    <rect x="554" y="236" width="130" height="44" rx="8" class="b"/><text x="619" y="264" class="m">{ it * 2 }</text>
+  </g>
+  <g class="s" font-size="12.5">
+    <text x="440" y="302">마지막 인자가 람다이면 괄호 밖에 작성</text>
+    <text x="440" y="322">매개변수가 1개이면 이름을 생략하고 it 사용</text>
+  </g>
+  <text x="700" y="264" class="m" font-size="13" style="fill:#2563EB">[1, 2, 3] → [2, 4, 6]</text>
+</svg>

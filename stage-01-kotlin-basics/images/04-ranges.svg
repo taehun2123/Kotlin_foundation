@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" width="900" height="320" role="img" aria-labelledby="title">
+  <title id="title">0..5, 0..&lt;5, 5 downTo 1, 0..10 step 3 범위가 만드는 값</title>
+  <style>
+    .t { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #1F2937; }
+    .s { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #6B7280; }
+    .m { font-family: 'JetBrains Mono', Menlo, Consolas, monospace; fill: #1F2937; }
+    .on { fill: #7F52FF; }
+    .off { fill: #FFFFFF; stroke: #7F52FF; stroke-width: 2; stroke-dasharray: 3 2; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#C4B5FD"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="899" height="319" rx="14" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="28" y="42" class="t" font-size="19" font-weight="700">범위 표현식이 만드는 값</text>
+
+  <!-- 눈금 -->
+  <g class="s" font-size="13" text-anchor="middle">
+    <text x="300" y="78">0</text><text x="352" y="78">1</text><text x="404" y="78">2</text><text x="456" y="78">3</text>
+    <text x="508" y="78">4</text><text x="560" y="78">5</text><text x="612" y="78">6</text><text x="664" y="78">7</text>
+    <text x="716" y="78">8</text><text x="768" y="78">9</text><text x="820" y="78">10</text>
+  </g>
+  <g stroke="#E5E7EB" stroke-dasharray="4 4">
+    <line x1="300" y1="88" x2="300" y2="296"/><line x1="352" y1="88" x2="352" y2="296"/><line x1="404" y1="88" x2="404" y2="296"/>
+    <line x1="456" y1="88" x2="456" y2="296"/><line x1="508" y1="88" x2="508" y2="296"/><line x1="560" y1="88" x2="560" y2="296"/>
+    <line x1="612" y1="88" x2="612" y2="296"/><line x1="664" y1="88" x2="664" y2="296"/><line x1="716" y1="88" x2="716" y2="296"/>
+    <line x1="768" y1="88" x2="768" y2="296"/><line x1="820" y1="88" x2="820" y2="296"/>
+  </g>
+
+  <!-- 0..5 -->
+  <text x="28" y="120" class="m" font-size="16" font-weight="700">0..5</text>
+  <text x="28" y="138" class="s" font-size="12">5 포함, 6개</text>
+  <line x1="300" y1="124" x2="560" y2="124" stroke="#C4B5FD" stroke-width="5"/>
+  <g class="on"><circle cx="300" cy="124" r="9"/><circle cx="352" cy="124" r="9"/><circle cx="404" cy="124" r="9"/><circle cx="456" cy="124" r="9"/><circle cx="508" cy="124" r="9"/><circle cx="560" cy="124" r="9"/></g>
+
+  <!-- 0..<5 -->
+  <text x="28" y="172" class="m" font-size="16" font-weight="700">0..&lt;5</text>
+  <text x="110" y="172" class="m" font-size="12" style="fill:#6B7280">= 0 until 5</text>
+  <text x="28" y="190" class="s" font-size="12">5 제외, 5개</text>
+  <line x1="300" y1="176" x2="508" y2="176" stroke="#C4B5FD" stroke-width="5"/>
+  <g class="on"><circle cx="300" cy="176" r="9"/><circle cx="352" cy="176" r="9"/><circle cx="404" cy="176" r="9"/><circle cx="456" cy="176" r="9"/><circle cx="508" cy="176" r="9"/></g>
+  <circle cx="560" cy="176" r="9" class="off"/>
+
+  <!-- 5 downTo 1 -->
+  <text x="28" y="224" class="m" font-size="16" font-weight="700">5 downTo 1</text>
+  <text x="28" y="242" class="s" font-size="12">역순, 5개</text>
+  <line x1="560" y1="228" x2="330" y2="228" stroke="#C4B5FD" stroke-width="5" marker-end="url(#arrow)"/>
+  <g class="on"><circle cx="560" cy="228" r="9"/><circle cx="508" cy="228" r="9"/><circle cx="456" cy="228" r="9"/><circle cx="404" cy="228" r="9"/><circle cx="352" cy="228" r="9"/></g>
+
+  <!-- 0..10 step 3 -->
+  <text x="28" y="276" class="m" font-size="16" font-weight="700">0..10 step 3</text>
+  <text x="28" y="294" class="s" font-size="12">3씩 증가, 4개 (마지막 값 9)</text>
+  <line x1="300" y1="280" x2="768" y2="280" stroke="#EDE9FE" stroke-width="5"/>
+  <g class="on"><circle cx="300" cy="280" r="9"/><circle cx="456" cy="280" r="9"/><circle cx="612" cy="280" r="9"/><circle cx="768" cy="280" r="9"/></g>
+</svg>
