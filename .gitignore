@@ -6,3 +6,6 @@ build/
 out/
 local.properties
 .DS_Store
+node_modules/
+.vitepress/dist/
+.vitepress/cache/

@@ -9,6 +9,10 @@ Kotlin 20주 학습 저장소의 작업 규칙입니다. 사람과 AI 도구 모
 | `README.md` | 전체 요약, 단계 표, 실행 방법 |
 | `ROADMAP.md` | 20주 주차별 일정, 문제 수와 시간 산정 근거 |
 | `images/` | 루트 문서 그림 |
+| `index.md`, `problems.md` | 사이트 홈(README 포함), 문제 현황 페이지 |
+| `accepted.txt` | BOJ 맞은 문제 번호 (한 줄에 1개) |
+| `.vitepress/` | 사이트 설정, 테마 컴포넌트, 문제집 데이터 `data/problems.json` |
+| `.github/workflows/site.yml` | main 푸시 시 채점 후 GitHub Pages 배포 |
 | `judge/` | 공용 채점 모듈 (`runWithStdio`, `normalize`, `judgeCases`) |
 | `stage-NN-*/README.md` | 단계 요약, 레슨 목록, 완료 조건 |
 | `stage-NN-*/lessons/` | 레슨 문서 |
@@ -23,6 +27,8 @@ Kotlin 20주 학습 저장소의 작업 규칙입니다. 사람과 AI 도구 모
 | 단계 테스트 | `./gradlew :stage-01-kotlin-basics:test` |
 | 입출력 채점만 실행 | `./gradlew :stage-01-kotlin-basics:test --tests "JudgeTest"` |
 | SVG 문법 검사 | `xmllint --noout <파일>.svg` |
+| 사이트 로컬 실행 | `npm install` 후 `npm run docs:dev` |
+| 사이트 빌드 (끊긴 링크 검사 포함) | `npm run docs:build` |
 
 ## 3. 단계 모듈 추가 절차
 
@@ -62,3 +68,14 @@ Kotlin 20주 학습 저장소의 작업 규칙입니다. 사람과 AI 도구 모
 | 레슨 추가, 시간 변경 | 단계 README 레슨 표, `ROADMAP.md` 주차 표 |
 | 단계 모듈 추가 | `settings.gradle.kts`, `README.md` 4절 구조, 단계 README 상태 |
 | 의존성 버전 변경 | `README.md` 3절 버전 표 |
+| 사이트 설정, 배포 방식 변경 | `README.md` 3절, 이 문서 7절 |
+
+## 7. 학습 사이트 규칙
+
+- 사이드바는 `stage-*/README.md`와 `lessons/*.md`의 첫 `#` 제목으로 자동 생성합니다. 레슨 추가 시 설정 수정이 필요 없습니다.
+- `README.md`의 `<ProgressSummary />` 줄을 유지하십시오. 사이트 홈의 진행률 표시이고 GitHub 화면에서는 표시되지 않습니다.
+- 앵커는 GitHub 규칙과 같게 생성하므로 `#3-풀이-작성-절차-저장소-채점-후-boj-제출` 형식 링크를 그대로 사용합니다.
+- 문서 안의 `.kt`, `.kts`, `.java`, `.in`, `.out`, `.txt` 상대 링크는 사이트에서 GitHub 파일 링크로 변환됩니다.
+- 채점 테스트 이름 형식 `패키지/N.in`은 사이트의 문제별 통과 집계에 사용하므로 변경하지 마십시오.
+- `.vitepress/data/problems.json`은 2026-11-27에 basic-algo-lecture 문제집 33개 파일을 집계한 데이터입니다. 빌드 시 재수집하지 않습니다.
+- BOJ 결과는 자동으로 가져오지 않습니다. BOJ는 공식 API가 없고 solved.ac API는 자동 요청에 403을 반환합니다(2026-11-27 확인).

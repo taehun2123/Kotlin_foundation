@@ -1,0 +1,17 @@
+:root {
+  --vp-c-brand-1: #7f52ff;
+  --vp-c-brand-2: #6d3fe6;
+  --vp-c-brand-3: #5b2fd1;
+  --vp-c-brand-soft: rgba(127, 82, 255, 0.14);
+  --kf-pass: #16a34a;
+  --kf-fail: #dc2626;
+  --kf-boj: #2563eb;
+}
+.dark {
+  --vp-c-brand-1: #a78bfa;
+  --vp-c-brand-2: #8b6cf6;
+  --vp-c-brand-3: #7f52ff;
+  --kf-pass: #4ade80;
+  --kf-fail: #f87171;
+  --kf-boj: #60a5fa;
+}

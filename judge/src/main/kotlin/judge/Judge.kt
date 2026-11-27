@@ -55,7 +55,8 @@ fun judgeCases(casesDir: File, timeout: Duration = Duration.ofSeconds(10)): List
         val main = Class.forName("${dir.name}.MainKt").getMethod("main", Array<String>::class.java)
         val tests = dir.listFiles { file -> file.extension == "in" }.orEmpty().sortedBy { it.name }.map { inFile ->
             val outFile = File(dir, "${inFile.nameWithoutExtension}.out")
-            DynamicTest.dynamicTest(inFile.name) {
+            // 이름 형식 "패키지/N.in": 사이트 빌드에서 테스트 결과 XML로 문제별 통과 여부 집계
+            DynamicTest.dynamicTest("${dir.name}/${inFile.name}") {
                 val actual = assertTimeoutPreemptively(timeout) {
                     runWithStdio(inFile.readText()) { main.invoke(null, arrayOf<String>()) }
                 }

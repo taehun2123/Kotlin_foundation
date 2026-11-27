@@ -12,8 +12,11 @@
 > | 학습 시간 | 400시간 | 주 20시간 × 20주 |
 > | 알고리즘 문제 | 325문제 (필수 216, 권장 109) | 문제집 전체 484문제 중 67.1% |
 > | 1단계 진행 상태 | 레슨 8개, 테스트 58개 통과 | 2~7단계는 목차와 그림까지 작성 |
+> | 학습 사이트 | [taehun2123.github.io/Kotlin_foundation](https://taehun2123.github.io/Kotlin_foundation/) | main 푸시마다 채점 후 자동 배포 |
 >
 > **다음 작업**: [1단계 레슨 01](stage-01-kotlin-basics/lessons/01-hello-kotlin.md)부터 진행하십시오.
+
+<ProgressSummary />
 
 ![20주 로드맵](images/roadmap.svg)
 
@@ -48,6 +51,8 @@
 
 **2-2. 알고리즘 문제는 저장소 테스트로 먼저 채점하고 BOJ에 제출합니다.** BOJ는 2026-04-19에 서비스 종료 공지를 게시했습니다. BOJ 접속이 불가능해도 저장소 채점은 동작합니다. 절차는 [2단계 README의 3절](stage-02-algorithm-basics/README.md#3-풀이-작성-절차-저장소-채점-후-boj-제출)에 있습니다.
 
+**2-3. 풀이 현황은 사이트의 [문제 현황](problems.md) 페이지에 표시됩니다.** 저장소 채점을 통과한 문제는 자동으로 체크됩니다. BOJ에서 맞은 문제는 [accepted.txt](accepted.txt)에 번호를 한 줄씩 추가하면 BOJ 맞음으로 체크됩니다. BOJ 공식 API가 없고 solved.ac API는 자동 요청을 403으로 거부하므로 BOJ 결과는 수동으로 기록합니다.
+
 ## 3. 실행 방법: JDK 17 이상과 Gradle Wrapper
 
 **3-1. JDK 17 이상이 필요합니다.** Gradle은 Wrapper(`./gradlew`)로 실행하므로 별도 설치가 필요하지 않습니다.
@@ -66,14 +71,29 @@
 | Gradle | 9.9.2 | 2026-11-27 |
 | JUnit | 6.1.3 | 2026-11-27 |
 | Spring Boot (6~7단계 예정) | 4.2.0 | 2026-11-27 start.spring.io 기본값 |
+| VitePress (학습 사이트) | 1.6.4 | 2026-11-27 |
 
 IntelliJ IDEA에서는 프로젝트 폴더를 열고 `fun main()` 왼쪽의 실행 아이콘으로 각 예제를 실행하십시오.
+
+**3-2. 학습 사이트는 Node.js 18 이상에서 로컬로 확인합니다.** 채점 결과를 사이트에 표시하려면 `./gradlew test`를 먼저 실행하십시오.
+
+```bash
+npm install
+```
+
+```bash
+npm run docs:dev
+```
 
 ## 4. 저장소 구조: 단계별 폴더와 공용 채점 모듈
 
 ```text
 Kotlin_foundation/
 ├── README.md, ROADMAP.md, AGENTS.md
+├── index.md, problems.md           # 사이트 홈(README 포함), 문제 현황
+├── accepted.txt                    # BOJ 맞은 문제 번호 기록
+├── .vitepress/                     # 사이트 설정, 테마, 문제집 데이터(problems.json)
+├── .github/workflows/site.yml      # 채점 후 GitHub Pages 배포
 ├── images/roadmap.svg
 ├── judge/                          # 공용 채점 모듈 (입출력 케이스 비교)
 ├── stage-01-kotlin-basics/         # Gradle 모듈: 레슨 문서, 그림, 예제, 테스트
