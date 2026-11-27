@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" role="img" aria-labelledby="title">
+  <title id="title">Spring Boot 요청 처리 계층과 Kotlin 전용 설정 3가지</title>
+  <style>
+    .t { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #1F2937; }
+    .s { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #6B7280; }
+    .m { font-family: 'JetBrains Mono', Menlo, Consolas, monospace; fill: #1F2937; }
+    .layer { fill: #EAF5E3; stroke: #4E9A2E; stroke-width: 1.5; }
+    .ext { fill: #F3F4F6; stroke: #9CA3AF; stroke-width: 1.5; }
+    .card { fill: #F5F2FF; stroke: #7F52FF; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4B5563"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="429" rx="14" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="24" y="40" class="t" font-size="19" font-weight="700">요청 처리 계층과 Kotlin 전용 설정</text>
+
+  <g text-anchor="middle">
+    <rect x="20" y="64" width="160" height="96" rx="12" class="ext"/>
+    <text x="100" y="98" class="t" font-size="15" font-weight="700">클라이언트</text>
+    <text x="100" y="120" class="s" font-size="12">HTTP 요청</text>
+    <text x="100" y="138" class="m" font-size="11.5">POST /solves</text>
+
+    <rect x="210" y="64" width="160" height="96" rx="12" class="layer"/>
+    <text x="290" y="98" class="t" font-size="15" font-weight="700">Controller</text>
+    <text x="290" y="120" class="m" font-size="11.5">@RestController</text>
+    <text x="290" y="138" class="s" font-size="12">요청 DTO 검증</text>
+
+    <rect x="400" y="64" width="160" height="96" rx="12" class="layer"/>
+    <text x="480" y="98" class="t" font-size="15" font-weight="700">Service</text>
+    <text x="480" y="120" class="m" font-size="11.5">@Transactional</text>
+    <text x="480" y="138" class="s" font-size="12">비즈니스 규칙</text>
+
+    <rect x="590" y="64" width="160" height="96" rx="12" class="layer"/>
+    <text x="670" y="98" class="t" font-size="15" font-weight="700">Repository</text>
+    <text x="670" y="120" class="m" font-size="11.5">JpaRepository</text>
+    <text x="670" y="138" class="s" font-size="12">엔티티 저장, 조회</text>
+
+    <rect x="780" y="64" width="160" height="96" rx="12" class="ext"/>
+    <text x="860" y="98" class="t" font-size="15" font-weight="700">DB</text>
+    <text x="860" y="120" class="s" font-size="12">H2 (테스트)</text>
+    <text x="860" y="138" class="s" font-size="12">PostgreSQL (실행)</text>
+  </g>
+  <g stroke="#4B5563" stroke-width="1.6" marker-end="url(#arrow)">
+    <line x1="180" y1="100" x2="206" y2="100"/><line x1="370" y1="100" x2="396" y2="100"/>
+    <line x1="560" y1="100" x2="586" y2="100"/><line x1="750" y1="100" x2="776" y2="100"/>
+  </g>
+  <g stroke="#9CA3AF" stroke-width="1.4" stroke-dasharray="5 4" fill="none" marker-end="url(#arrow)">
+    <line x1="776" y1="140" x2="754" y2="140"/><line x1="586" y1="140" x2="564" y2="140"/>
+    <line x1="396" y1="140" x2="374" y2="140"/><line x1="206" y1="140" x2="184" y2="140"/>
+  </g>
+  <text x="480" y="190" class="s" font-size="12.5" text-anchor="middle">응답: 엔티티를 응답 DTO(data class)로 변환한 뒤 JSON 직렬화</text>
+
+  <!-- 설정 카드 -->
+  <rect x="20" y="226" width="290" height="180" rx="12" class="card"/>
+  <text x="36" y="256" class="m" font-size="13" font-weight="700" style="fill:#6D28D9">kotlin("plugin.spring")</text>
+  <text x="36" y="284" class="t" font-size="12.5">Kotlin 클래스는 기본 final입니다.</text>
+  <text x="36" y="306" class="t" font-size="12.5">@Component, @Transactional 등이 붙은</text>
+  <text x="36" y="328" class="t" font-size="12.5">클래스를 open으로 컴파일합니다.</text>
+  <text x="36" y="360" class="s" font-size="12">필요 이유: CGLIB 프록시는 상속으로 생성</text>
+  <text x="36" y="382" class="s" font-size="12">적용 계층: Controller, Service</text>
+
+  <rect x="335" y="226" width="290" height="180" rx="12" class="card"/>
+  <text x="351" y="256" class="m" font-size="13" font-weight="700" style="fill:#6D28D9">kotlin("plugin.jpa")</text>
+  <text x="351" y="284" class="t" font-size="12.5">@Entity 클래스에 인자 없는</text>
+  <text x="351" y="306" class="t" font-size="12.5">생성자를 추가합니다.</text>
+  <text x="351" y="338" class="s" font-size="12">필요 이유: JPA는 기본 생성자로 객체를</text>
+  <text x="351" y="356" class="s" font-size="12">만든 뒤 필드 값을 채움</text>
+  <text x="351" y="382" class="s" font-size="12">적용 계층: Repository, 엔티티</text>
+
+  <rect x="650" y="226" width="290" height="180" rx="12" class="card"/>
+  <text x="666" y="256" class="m" font-size="13" font-weight="700" style="fill:#6D28D9">jackson-module-kotlin</text>
+  <text x="666" y="284" class="t" font-size="12.5">JSON을 data class 생성자로</text>
+  <text x="666" y="306" class="t" font-size="12.5">역직렬화합니다.</text>
+  <text x="666" y="338" class="s" font-size="12">기본값 매개변수, null 불가 타입을</text>
+  <text x="666" y="356" class="s" font-size="12">역직렬화 결과에 반영</text>
+  <text x="666" y="382" class="s" font-size="12">적용 계층: Controller 요청, 응답</text>
+</svg>

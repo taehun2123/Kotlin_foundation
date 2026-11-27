@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 610" width="960" height="610" role="img" aria-labelledby="title">
+  <title id="title">같은 값 객체를 Java 클래스 30줄과 Kotlin data class 4줄로 작성한 비교</title>
+  <style>
+    .t { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #1F2937; }
+    .s { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #6B7280; }
+    .m { font-family: 'JetBrains Mono', Menlo, Consolas, monospace; fill: #1F2937; white-space: pre; }
+    .ln { font-family: 'JetBrains Mono', Menlo, Consolas, monospace; fill: #9CA3AF; }
+  </style>
+  <rect x="0.5" y="0.5" width="959" height="609" rx="14" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="24" y="40" class="t" font-size="19" font-weight="700">같은 값 객체: Java 클래스 30줄, Kotlin data class 4줄</text>
+
+  <!-- Java -->
+  <rect x="24" y="60" width="560" height="528" rx="12" fill="#FFF7EF" stroke="#E76F00"/>
+  <text x="40" y="88" class="t" font-size="14" font-weight="700" style="fill:#C2410C">Java 클래스</text>
+  <g font-size="12" xml:space="preserve">
+    <text x="40" y="114" class="ln">1</text><text x="70" y="114" class="m">public final class User {</text>
+    <text x="40" y="129.5" class="ln">2</text><text x="70" y="129.5" class="m">    private final String name;</text>
+    <text x="40" y="145" class="ln">3</text><text x="70" y="145" class="m">    private final int age;</text>
+    <text x="40" y="160.5" class="ln">4</text>
+    <text x="40" y="176" class="ln">5</text><text x="70" y="176" class="m">    public User(String name, int age) {</text>
+    <text x="40" y="191.5" class="ln">6</text><text x="70" y="191.5" class="m">        this.name = name;</text>
+    <text x="40" y="207" class="ln">7</text><text x="70" y="207" class="m">        this.age = age;</text>
+    <text x="40" y="222.5" class="ln">8</text><text x="70" y="222.5" class="m">    }</text>
+    <text x="40" y="238" class="ln">9</text>
+    <text x="40" y="253.5" class="ln">10</text><text x="70" y="253.5" class="m">    public String getName() { return name; }</text>
+    <text x="40" y="269" class="ln">11</text><text x="70" y="269" class="m">    public int getAge() { return age; }</text>
+    <text x="40" y="284.5" class="ln">12</text>
+    <text x="40" y="300" class="ln">13</text><text x="70" y="300" class="m">    @Override</text>
+    <text x="40" y="315.5" class="ln">14</text><text x="70" y="315.5" class="m">    public boolean equals(Object o) {</text>
+    <text x="40" y="331" class="ln">15</text><text x="70" y="331" class="m">        if (this == o) return true;</text>
+    <text x="40" y="346.5" class="ln">16</text><text x="70" y="346.5" class="m">        if (!(o instanceof User)) return false;</text>
+    <text x="40" y="362" class="ln">17</text><text x="70" y="362" class="m">        User other = (User) o;</text>
+    <text x="40" y="377.5" class="ln">18</text><text x="70" y="377.5" class="m">        return age == other.age &amp;&amp; name.equals(other.name);</text>
+    <text x="40" y="393" class="ln">19</text><text x="70" y="393" class="m">    }</text>
+    <text x="40" y="408.5" class="ln">20</text>
+    <text x="40" y="424" class="ln">21</text><text x="70" y="424" class="m">    @Override</text>
+    <text x="40" y="439.5" class="ln">22</text><text x="70" y="439.5" class="m">    public int hashCode() {</text>
+    <text x="40" y="455" class="ln">23</text><text x="70" y="455" class="m">        return Objects.hash(name, age);</text>
+    <text x="40" y="470.5" class="ln">24</text><text x="70" y="470.5" class="m">    }</text>
+    <text x="40" y="486" class="ln">25</text>
+    <text x="40" y="501.5" class="ln">26</text><text x="70" y="501.5" class="m">    @Override</text>
+    <text x="40" y="517" class="ln">27</text><text x="70" y="517" class="m">    public String toString() {</text>
+    <text x="40" y="532.5" class="ln">28</text><text x="70" y="532.5" class="m">        return "User(name=" + name + ", age=" + age + ")";</text>
+    <text x="40" y="548" class="ln">29</text><text x="70" y="548" class="m">    }</text>
+    <text x="40" y="563.5" class="ln">30</text><text x="70" y="563.5" class="m">}</text>
+  </g>
+
+  <!-- Kotlin -->
+  <rect x="600" y="60" width="336" height="190" rx="12" fill="#F5F2FF" stroke="#7F52FF"/>
+  <text x="616" y="88" class="t" font-size="14" font-weight="700" style="fill:#6D28D9">Kotlin data class</text>
+  <g font-size="12" xml:space="preserve">
+    <text x="616" y="114" class="ln">1</text><text x="640" y="114" class="m">data class User(</text>
+    <text x="616" y="129.5" class="ln">2</text><text x="640" y="129.5" class="m">    val name: String,</text>
+    <text x="616" y="145" class="ln">3</text><text x="640" y="145" class="m">    val age: Int,</text>
+    <text x="616" y="160.5" class="ln">4</text><text x="640" y="160.5" class="m">)</text>
+  </g>
+  <text x="616" y="196" class="s" font-size="12">getter, equals, hashCode, toString 자동 생성</text>
+  <text x="616" y="216" class="s" font-size="12">추가: copy(), 구조 분해 val (name, age) = user</text>
+  <text x="616" y="236" class="s" font-size="12">name은 String 타입이라 null 대입 시 컴파일 오류</text>
+
+  <!-- record -->
+  <rect x="600" y="266" width="336" height="150" rx="12" fill="#F9FAFB" stroke="#D1D5DB"/>
+  <text x="616" y="294" class="t" font-size="14" font-weight="700">비교 기준: Java 16 record</text>
+  <text x="616" y="320" class="m" font-size="12">record User(String name, int age) {}</text>
+  <text x="616" y="348" class="s" font-size="12">equals, hashCode, toString 자동 생성</text>
+  <text x="616" y="368" class="s" font-size="12">copy() 없음, 상속 불가, 필드 불변</text>
+  <text x="616" y="388" class="s" font-size="12">null 여부는 타입이 아닌 어노테이션으로 표시</text>
+
+  <rect x="600" y="432" width="336" height="156" rx="12" fill="#F9FAFB" stroke="#D1D5DB"/>
+  <text x="616" y="460" class="t" font-size="14" font-weight="700">호출 결과 비교</text>
+  <text x="616" y="486" class="m" font-size="12">User("kim", 20) == User("kim", 20)</text>
+  <text x="616" y="508" class="s" font-size="12">Java 클래스(equals 미구현): false</text>
+  <text x="616" y="528" class="s" font-size="12">Java record, Kotlin data class: true</text>
+  <text x="616" y="556" class="m" font-size="12">user.copy(age = 21)</text>
+  <text x="616" y="576" class="s" font-size="12">Kotlin만 제공, Java는 생성자 직접 호출</text>
+</svg>

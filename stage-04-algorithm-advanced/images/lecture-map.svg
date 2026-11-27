@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-labelledby="title">
+  <title id="title">4단계 강의 순서: 0x16~0x1F, 부록 D~E, 11~13주차, 필수 61문제</title>
+  <style>
+    .t { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #1F2937; }
+    .s { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #6B7280; }
+    .m { font-family: 'JetBrains Mono', Menlo, Consolas, monospace; fill: #1F2937; }
+    .n { fill: #DBEAFE; stroke: #1D4ED8; stroke-width: 1.5; }
+    .a { fill: #FEF3C7; stroke: #D97706; stroke-width: 1.5; }
+    .b { fill: #1D4ED8; }
+    .card { fill: #F9FAFB; stroke: #E5E7EB; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1D4ED8"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="519" rx="14" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="24" y="40" class="t" font-size="19" font-weight="700">4단계 알고리즘 III: 트리, 그래프, 최단 경로, 문자열, DP 심화</text>
+  <text x="936" y="40" class="s" font-size="12.5" text-anchor="end">숫자: 필수 문제 수, 노란색: 부록</text>
+
+  <g class="t" font-size="14" font-weight="700">
+    <text x="24" y="80">11주차</text><text x="336" y="80">12주차</text><text x="648" y="80">13주차</text>
+  </g>
+  <g class="s" font-size="12">
+    <text x="80" y="80">02/08 ~ 02/14, 19문제</text><text x="392" y="80">02/15 ~ 02/21, 20문제</text><text x="704" y="80">02/22 ~ 02/28, 22문제</text>
+  </g>
+
+  <g font-size="13">
+    <rect x="24" y="96" width="288" height="36" rx="8" class="n"/><text x="36" y="119" class="m">0x16</text><text x="78" y="119" class="t">이진 검색 트리</text>
+    <rect x="24" y="140" width="288" height="36" rx="8" class="n"/><text x="36" y="163" class="m">0x17</text><text x="78" y="163" class="t">우선순위 큐</text>
+    <rect x="24" y="184" width="288" height="36" rx="8" class="n"/><text x="36" y="207" class="m">0x18</text><text x="78" y="207" class="t">그래프</text>
+    <rect x="24" y="228" width="288" height="36" rx="8" class="n"/><text x="36" y="251" class="m">0x19</text><text x="78" y="251" class="t">트리</text>
+
+    <rect x="336" y="96" width="288" height="36" rx="8" class="n"/><text x="348" y="119" class="m">0x1A</text><text x="390" y="119" class="t">위상 정렬</text>
+    <rect x="336" y="140" width="288" height="36" rx="8" class="a"/><text x="348" y="163" class="m">부록 D</text><text x="404" y="163" class="t">Union-Find</text>
+    <rect x="336" y="184" width="288" height="36" rx="8" class="n"/><text x="348" y="207" class="m">0x1B</text><text x="390" y="207" class="t">최소 신장 트리</text>
+    <rect x="336" y="228" width="288" height="36" rx="8" class="n"/><text x="348" y="251" class="m">0x1C</text><text x="390" y="251" class="t">플로이드 알고리즘</text>
+    <rect x="336" y="272" width="288" height="36" rx="8" class="n"/><text x="348" y="295" class="m">0x1D</text><text x="390" y="295" class="t">다익스트라 알고리즘</text>
+
+    <rect x="648" y="96" width="288" height="36" rx="8" class="n"/><text x="660" y="119" class="m">0x1E</text><text x="702" y="119" class="t">KMP</text>
+    <rect x="648" y="140" width="288" height="36" rx="8" class="n"/><text x="660" y="163" class="m">0x1F</text><text x="702" y="163" class="t">트라이</text>
+    <rect x="648" y="184" width="288" height="36" rx="8" class="a"/><text x="660" y="207" class="m">부록 E</text><text x="716" y="207" class="t">다이나믹 프로그래밍 심화</text>
+  </g>
+
+  <g font-family="Menlo, Consolas, monospace" font-size="12" font-weight="700" text-anchor="middle">
+    <rect x="278" y="103" width="26" height="22" rx="11" class="b"/><text x="291" y="118" fill="#FFFFFF">4</text>
+    <rect x="278" y="147" width="26" height="22" rx="11" class="b"/><text x="291" y="162" fill="#FFFFFF">4</text>
+    <rect x="278" y="191" width="26" height="22" rx="11" class="b"/><text x="291" y="206" fill="#FFFFFF">6</text>
+    <rect x="278" y="235" width="26" height="22" rx="11" class="b"/><text x="291" y="250" fill="#FFFFFF">5</text>
+    <rect x="590" y="103" width="26" height="22" rx="11" class="b"/><text x="603" y="118" fill="#FFFFFF">3</text>
+    <rect x="590" y="147" width="26" height="22" rx="11" class="b"/><text x="603" y="162" fill="#FFFFFF">4</text>
+    <rect x="590" y="191" width="26" height="22" rx="11" class="b"/><text x="603" y="206" fill="#FFFFFF">5</text>
+    <rect x="590" y="235" width="26" height="22" rx="11" class="b"/><text x="603" y="250" fill="#FFFFFF">4</text>
+    <rect x="590" y="279" width="26" height="22" rx="11" class="b"/><text x="603" y="294" fill="#FFFFFF">4</text>
+    <rect x="902" y="103" width="26" height="22" rx="11" class="b"/><text x="915" y="118" fill="#FFFFFF">3</text>
+    <rect x="902" y="147" width="26" height="22" rx="11" class="b"/><text x="915" y="162" fill="#FFFFFF">3</text>
+    <rect x="902" y="191" width="26" height="22" rx="11" class="b"/><text x="915" y="206" fill="#FFFFFF">16</text>
+  </g>
+
+  <!-- 선행 관계 -->
+  <g stroke="#1D4ED8" stroke-width="1.5" fill="none" marker-end="url(#arrow)" opacity="0.75">
+    <path d="M312,202 C324,202 320,114 332,114"/>
+    <path d="M312,206 C324,206 320,246 332,246"/>
+    <path d="M312,158 C326,158 318,290 332,290"/>
+    <path d="M312,154 C326,154 318,198 332,198"/>
+  </g>
+  <g class="s" font-size="11.5">
+    <text x="24" y="296">0x18 그래프 표현을 0x1A, 0x1C에서 사용</text>
+    <text x="24" y="316">0x17 우선순위 큐를 0x1B(Prim), 0x1D에서 사용</text>
+    <text x="24" y="336">부록 D Union-Find를 0x1B(Kruskal)에서 사용</text>
+  </g>
+
+  <rect x="24" y="356" width="912" height="140" rx="12" class="card"/>
+  <text x="40" y="384" class="t" font-size="14" font-weight="700">강의별 Kotlin 핵심 도구</text>
+  <g font-size="12.5">
+    <text x="40" y="412" class="m" style="fill:#1D4ED8">트리, 우선순위 큐</text><text x="190" y="412" class="m">java.util.TreeMap, TreeSet, PriorityQueue(compareBy { it[0] })</text>
+    <text x="40" y="436" class="m" style="fill:#1D4ED8">그래프</text><text x="190" y="436" class="m">Array(n + 1) { mutableListOf&lt;Int&gt;() }, IntArray indegree</text>
+    <text x="40" y="460" class="m" style="fill:#1D4ED8">최단 경로</text><text x="190" y="460" class="m">LongArray dist, Array(n) { IntArray(n) { INF } }</text>
+    <text x="40" y="484" class="m" style="fill:#1D4ED8">문자열</text><text x="190" y="484" class="m">IntArray 실패 함수, Array(MX) { IntArray(26) { -1 } }</text>
+  </g>
+</svg>
