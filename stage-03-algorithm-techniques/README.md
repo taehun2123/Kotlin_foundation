@@ -8,30 +8,30 @@
 >
 > | 항목 | 값 | 비교 기준 |
 > | --- | --- | --- |
-> | 기간 | 7~10주차 (2027-01-11 ~ 02-07) | 18주 중 4주 |
-> | 학습 시간 | 80시간 | 예상 소요 69.7시간, 여유 10.3시간 |
-> | 필수 문제 | 88문제 | 권장 44, 응용 36 |
-> | 상태 | 목차, 그림 작성 | 강의별 레슨 문서는 7주차 시작 전 작성 |
+> | 기간 | 8~12주차 (2027-01-18 ~ 02-21) | 20주 중 5주 |
+> | 학습 시간 | 100시간 | 예상 소요 99.0시간, 여유 1.0시간 |
+> | 문제 | 기본 132문제 (필수 88, 권장 44) | 응용 36문제는 선택 |
+> | 상태 | 목차, 그림 작성 | 강의별 레슨 문서는 8주차 시작 전 작성 |
 >
 > **다음 작업**: 2단계 모듈 생성 절차와 같은 방식으로 `stage-03-algorithm-techniques` 모듈을 추가하십시오.
 
 ![3단계 강의 순서](images/lecture-map.svg)
 
-## 1. 강의 목록: 11편, 필수 88문제
+## 1. 강의 목록: 11편, 기본 132문제
 
 | 강의 | 주차 | 필수 | 권장 | 응용 | Kotlin 핵심 도구 |
 | --- | --- | --- | --- | --- | --- |
-| [0x0E 정렬 I](https://blog.encrypted.gg/955) | 7 | 8 | 0 | 0 | 병합 정렬, 퀵 정렬 직접 구현 |
-| [0x0F 정렬 II](https://blog.encrypted.gg/966) | 7 | 5 | 3 | 1 | `sort()`, `sortWith(compareBy(...))`, 계수 정렬 |
-| [부록 A 문자열 기초](https://blog.encrypted.gg/1081) | 7 | 9 | 7 | 0 | `StringBuilder`, `toCharArray()`, `Char.code` |
-| [부록 B 동적 배열](https://blog.encrypted.gg/1090) | 7 | 0 | 0 | 0 | `ArrayList` 용량 증가, 분할 상환 O(1) |
-| [0x10 다이나믹 프로그래밍](https://blog.encrypted.gg/974) | 8 | 18 | 13 | 0 | `LongArray`, `Array(n) { IntArray(m) }` |
-| [부록 C 비트마스킹](https://blog.encrypted.gg/1093) | 8 | 5 | 0 | 2 | `shl`, `and`, `or`, `xor`, `countOneBits()` |
-| [0x11 그리디](https://blog.encrypted.gg/975) | 9 | 9 | 4 | 4 | `sortedBy`, 정렬 기준 증명 |
-| [0x12 수학](https://blog.encrypted.gg/983) | 9 | 13 | 11 | 15 | `tailrec gcd`, 에라토스테네스의 체 `BooleanArray`, `mod` |
-| [0x13 이분탐색](https://blog.encrypted.gg/985) | 10 | 12 | 3 | 6 | `binarySearch`, 직접 구현한 `lowerBound` |
-| [0x14 투 포인터](https://blog.encrypted.gg/1004) | 10 | 4 | 0 | 7 | 인덱스 2개 `var l`, `var r` |
-| [0x15 해시](https://blog.encrypted.gg/1009) | 10 | 5 | 3 | 1 | `HashMap`, `HashSet`, `getOrPut` |
+| [0x0E 정렬 I](https://blog.encrypted.gg/955) | 8 | 8 | 0 | 0 | 병합 정렬, 퀵 정렬 직접 구현 |
+| [0x0F 정렬 II](https://blog.encrypted.gg/966) | 8 | 5 | 3 | 1 | `sort()`, `sortWith(compareBy(...))`, 계수 정렬 |
+| [부록 A 문자열 기초](https://blog.encrypted.gg/1081) | 8~9 | 9 | 7 | 0 | `StringBuilder`, `toCharArray()`, `Char.code` |
+| [부록 B 동적 배열](https://blog.encrypted.gg/1090) | 8 | 0 | 0 | 0 | `ArrayList` 용량 증가, 분할 상환 O(1) |
+| [0x10 다이나믹 프로그래밍](https://blog.encrypted.gg/974) | 9~10 | 18 | 13 | 0 | `LongArray`, `Array(n) { IntArray(m) }` |
+| [부록 C 비트마스킹](https://blog.encrypted.gg/1093) | 10 | 5 | 0 | 2 | `shl`, `and`, `or`, `xor`, `countOneBits()` |
+| [0x11 그리디](https://blog.encrypted.gg/975) | 10~11 | 9 | 4 | 4 | `sortedBy`, 정렬 기준 증명 |
+| [0x12 수학](https://blog.encrypted.gg/983) | 11 | 13 | 11 | 15 | `tailrec gcd`, 에라토스테네스의 체 `BooleanArray`, `mod` |
+| [0x13 이분탐색](https://blog.encrypted.gg/985) | 12 | 12 | 3 | 6 | `binarySearch`, 직접 구현한 `lowerBound` |
+| [0x14 투 포인터](https://blog.encrypted.gg/1004) | 12 | 4 | 0 | 7 | 인덱스 2개 `var l`, `var r` |
+| [0x15 해시](https://blog.encrypted.gg/1009) | 12 | 5 | 3 | 1 | `HashMap`, `HashSet`, `getOrPut` |
 
 주: 0x0E는 추천 표시가 없어 기본 문제 8개를 모두 필수로 분류했습니다. 부록 B는 문제집이 없습니다.
 
@@ -57,16 +57,17 @@
 
 ## 4. 완료 조건
 
-- [ ] 필수 88문제 저장소 채점 통과, BOJ 제출
+- [ ] 기본 132문제 저장소 채점 통과, BOJ 제출
 - [ ] 템플릿 4개 작성: 병합 정렬, lower bound, 에라토스테네스의 체, 투 포인터
 - [ ] 강의별 레슨 문서 11개 작성
-- [ ] DP 18문제의 테이블 정의와 점화식 기록
+- [ ] DP 31문제의 테이블 정의와 점화식 기록
 
 ## 5. 다음 작업
 
 | 작업 | 기한 | 담당 |
 | --- | --- | --- |
-| 0x0E, 0x0F, 부록 A, B 22문제 | 2027-01-17 | 학습자 |
-| 0x10, 부록 C 23문제 | 2027-01-24 | 학습자 |
-| 0x11, 0x12 22문제 | 2027-01-31 | 학습자 |
-| 0x13~0x15 21문제 | 2027-02-07 | 학습자 |
+| 0x0E, 0x0F, 부록 A 필수, 부록 B 25문제 | 2027-01-24 | 학습자 |
+| 부록 A 권장, 0x10 필수 25문제 | 2027-01-31 | 학습자 |
+| 0x10 권장, 부록 C, 0x11 필수 27문제 | 2027-02-07 | 학습자 |
+| 0x11 권장, 0x12 28문제 | 2027-02-14 | 학습자 |
+| 0x13~0x15 27문제 | 2027-02-21 | 학습자 |

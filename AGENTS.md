@@ -1,13 +1,13 @@
 # AGENTS.md
 
-Kotlin 18주 학습 저장소의 작업 규칙입니다. 사람과 AI 도구 모두 이 문서를 기준으로 작업합니다.
+Kotlin 20주 학습 저장소의 작업 규칙입니다. 사람과 AI 도구 모두 이 문서를 기준으로 작업합니다.
 
 ## 1. 저장소 구조
 
 | 경로 | 내용 |
 | --- | --- |
 | `README.md` | 전체 요약, 단계 표, 실행 방법 |
-| `ROADMAP.md` | 18주 주차별 일정, 문제 수와 시간 산정 근거 |
+| `ROADMAP.md` | 20주 주차별 일정, 문제 수와 시간 산정 근거 |
 | `images/` | 루트 문서 그림 |
 | `judge/` | 공용 채점 모듈 (`runWithStdio`, `normalize`, `judgeCases`) |
 | `stage-NN-*/README.md` | 단계 요약, 레슨 목록, 완료 조건 |

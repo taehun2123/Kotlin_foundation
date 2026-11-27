@@ -2,34 +2,34 @@
 
 > **요약** (기준일 2026-11-27)
 >
-> - 18주 학습 계획: Kotlin 기초, 알고리즘 패턴, Java 비교, Spring Boot 기초와 심화
+> - 20주 학습 계획: Kotlin 기초, 알고리즘 패턴, Java 비교, Spring Boot 기초와 심화
 > - 알고리즘 범위: 바킹독 실전 알고리즘 강좌 0x00~0x1F 32강과 부록 A~E 5편
 > - 채점 방식: 저장소 안 테스트 케이스 채점(`./gradlew test`)과 BOJ 제출 병행
 >
 > | 항목 | 값 | 비교 기준 |
 > | --- | --- | --- |
-> | 기간 | 18주 (2026-11-30 ~ 2027-04-04) | 4개월 목표 |
-> | 학습 시간 | 360시간 | 주 20시간 × 18주 |
-> | 알고리즘 필수 문제 | 216문제 | 문제집 전체 484문제 중 44.6% |
+> | 기간 | 20주 (2026-11-30 ~ 2027-04-18) | 4개월 목표에 알고리즘 2주 연장 (2026-11-27 결정) |
+> | 학습 시간 | 400시간 | 주 20시간 × 20주 |
+> | 알고리즘 문제 | 325문제 (필수 216, 권장 109) | 문제집 전체 484문제 중 67.1% |
 > | 1단계 진행 상태 | 레슨 8개, 테스트 58개 통과 | 2~7단계는 목차와 그림까지 작성 |
 >
 > **다음 작업**: [1단계 레슨 01](stage-01-kotlin-basics/lessons/01-hello-kotlin.md)부터 진행하십시오.
 
-![18주 로드맵](images/roadmap.svg)
+![20주 로드맵](images/roadmap.svg)
 
-## 1. 단계 구성: 7단계, 18주
+## 1. 단계 구성: 7단계, 20주
 
 **1-1. 이 저장소는 Kotlin 문법에서 Spring Boot 운영 주제까지 7단계로 나눕니다.** 앞 단계의 코드가 다음 단계의 입력이 되도록 순서를 정했습니다. 1단계의 `enum class Direction`은 2단계 시뮬레이션에서 사용하고, 2~4단계의 풀이 기록은 6단계 API의 데이터가 됩니다.
 
 | 단계 | 주차 | 시간 | 내용 | 결과물 | 상태 |
 | --- | --- | --- | --- | --- | --- |
 | [1. Kotlin 기초](stage-01-kotlin-basics/README.md) | 1~2주 | 40시간 | 문법 8개 레슨, BOJ 27문제 | 예제 코드, 테스트 58개 | 작성 완료 |
-| [2. 알고리즘 I](stage-02-algorithm-basics/README.md) | 3~6주 | 80시간 | 0x00~0x0D 자료구조, BFS, DFS, 재귀, 백트래킹, 시뮬레이션 | 필수 67문제 풀이 | 목차 작성 |
-| [3. 알고리즘 II](stage-03-algorithm-techniques/README.md) | 7~10주 | 80시간 | 0x0E~0x15, 부록 A~C 정렬, DP, 그리디, 수학, 이분탐색, 해시 | 필수 88문제 풀이 | 목차 작성 |
-| [4. 알고리즘 III](stage-04-algorithm-advanced/README.md) | 11~13주 | 60시간 | 0x16~0x1F, 부록 D~E 트리, 그래프, 최단 경로, 문자열, DP 심화 | 필수 61문제 풀이 | 목차 작성 |
-| [5. Java와 Kotlin](stage-05-java-vs-kotlin/README.md) | 14주 | 20시간 | 문법 대응, 상호 운용, 바이트코드, Spring 관련 차이 | 비교 노트, 변환 실습 | 목차 작성 |
-| [6. Spring Boot](stage-06-spring-boot/README.md) | 15~16주 | 40시간 | 프로젝트 구성, DI, REST, JPA, 테스트 | 풀이 기록 API | 목차 작성 |
-| [7. Spring Boot 심화](stage-07-spring-boot-deep/README.md) | 17~18주 | 40시간 | 트랜잭션, N+1, 동적 쿼리, 보안, 코루틴, 캐시, 운영 | 풀이 기록 API 확장 | 목차 작성 |
+| [2. 알고리즘 I](stage-02-algorithm-basics/README.md) | 3~7주 | 100시간 | 0x00~0x0D 자료구조, BFS, DFS, 재귀, 백트래킹, 시뮬레이션 | 기본 120문제 풀이 | 목차 작성 |
+| [3. 알고리즘 II](stage-03-algorithm-techniques/README.md) | 8~12주 | 100시간 | 0x0E~0x15, 부록 A~C 정렬, DP, 그리디, 수학, 이분탐색, 해시 | 기본 132문제 풀이 | 목차 작성 |
+| [4. 알고리즘 III](stage-04-algorithm-advanced/README.md) | 13~15주 | 60시간 | 0x16~0x1F, 부록 D~E 트리, 그래프, 최단 경로, 문자열, DP 심화 | 기본 73문제 풀이 | 목차 작성 |
+| [5. Java와 Kotlin](stage-05-java-vs-kotlin/README.md) | 16주 | 20시간 | 문법 대응, 상호 운용, 바이트코드, Spring 관련 차이 | 비교 노트, 변환 실습 | 목차 작성 |
+| [6. Spring Boot](stage-06-spring-boot/README.md) | 17~18주 | 40시간 | 프로젝트 구성, DI, REST, JPA, 테스트 | 풀이 기록 API | 목차 작성 |
+| [7. Spring Boot 심화](stage-07-spring-boot-deep/README.md) | 19~20주 | 40시간 | 트랜잭션, N+1, 동적 쿼리, 보안, 코루틴, 캐시, 운영 | 풀이 기록 API 확장 | 목차 작성 |
 
 주차별 세부 일정과 문제 수 산정 근거는 [ROADMAP.md](ROADMAP.md)에 있습니다.
 

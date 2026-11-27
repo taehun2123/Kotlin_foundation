@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-labelledby="title">
-  <title id="title">4단계 강의 순서: 0x16~0x1F, 부록 D~E, 11~13주차, 필수 61문제</title>
+  <title id="title">4단계 강의 순서: 0x16~0x1F, 부록 D~E, 13~15주차, 기본 73문제</title>
   <style>
     .t { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #1F2937; }
     .s { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #6B7280; }
@@ -16,13 +16,13 @@
   </defs>
   <rect x="0.5" y="0.5" width="959" height="519" rx="14" fill="#FFFFFF" stroke="#E5E7EB"/>
   <text x="24" y="40" class="t" font-size="19" font-weight="700">4단계 알고리즘 III: 트리, 그래프, 최단 경로, 문자열, DP 심화</text>
-  <text x="936" y="40" class="s" font-size="12.5" text-anchor="end">숫자: 필수 문제 수, 노란색: 부록</text>
+  <text x="936" y="40" class="s" font-size="12.5" text-anchor="end">숫자: 문제 수 (연습 + 기본), 노란색: 부록</text>
 
   <g class="t" font-size="14" font-weight="700">
-    <text x="24" y="80">11주차</text><text x="336" y="80">12주차</text><text x="648" y="80">13주차</text>
+    <text x="24" y="80">13주차</text><text x="336" y="80">14주차</text><text x="648" y="80">15주차</text>
   </g>
   <g class="s" font-size="12">
-    <text x="80" y="80">02/08 ~ 02/14, 19문제</text><text x="392" y="80">02/15 ~ 02/21, 20문제</text><text x="704" y="80">02/22 ~ 02/28, 22문제</text>
+    <text x="80" y="80">02/22 ~ 02/28, 26문제</text><text x="392" y="80">03/01 ~ 03/07, 23문제</text><text x="704" y="80">03/08 ~ 03/14, 24문제</text>
   </g>
 
   <g font-size="13">
@@ -44,16 +44,16 @@
 
   <g font-family="Menlo, Consolas, monospace" font-size="12" font-weight="700" text-anchor="middle">
     <rect x="278" y="103" width="26" height="22" rx="11" class="b"/><text x="291" y="118" fill="#FFFFFF">4</text>
-    <rect x="278" y="147" width="26" height="22" rx="11" class="b"/><text x="291" y="162" fill="#FFFFFF">4</text>
-    <rect x="278" y="191" width="26" height="22" rx="11" class="b"/><text x="291" y="206" fill="#FFFFFF">6</text>
-    <rect x="278" y="235" width="26" height="22" rx="11" class="b"/><text x="291" y="250" fill="#FFFFFF">5</text>
+    <rect x="278" y="147" width="26" height="22" rx="11" class="b"/><text x="291" y="162" fill="#FFFFFF">6</text>
+    <rect x="278" y="191" width="26" height="22" rx="11" class="b"/><text x="291" y="206" fill="#FFFFFF">9</text>
+    <rect x="278" y="235" width="26" height="22" rx="11" class="b"/><text x="291" y="250" fill="#FFFFFF">7</text>
     <rect x="590" y="103" width="26" height="22" rx="11" class="b"/><text x="603" y="118" fill="#FFFFFF">3</text>
     <rect x="590" y="147" width="26" height="22" rx="11" class="b"/><text x="603" y="162" fill="#FFFFFF">4</text>
     <rect x="590" y="191" width="26" height="22" rx="11" class="b"/><text x="603" y="206" fill="#FFFFFF">5</text>
-    <rect x="590" y="235" width="26" height="22" rx="11" class="b"/><text x="603" y="250" fill="#FFFFFF">4</text>
-    <rect x="590" y="279" width="26" height="22" rx="11" class="b"/><text x="603" y="294" fill="#FFFFFF">4</text>
+    <rect x="590" y="235" width="26" height="22" rx="11" class="b"/><text x="603" y="250" fill="#FFFFFF">6</text>
+    <rect x="590" y="279" width="26" height="22" rx="11" class="b"/><text x="603" y="294" fill="#FFFFFF">5</text>
     <rect x="902" y="103" width="26" height="22" rx="11" class="b"/><text x="915" y="118" fill="#FFFFFF">3</text>
-    <rect x="902" y="147" width="26" height="22" rx="11" class="b"/><text x="915" y="162" fill="#FFFFFF">3</text>
+    <rect x="902" y="147" width="26" height="22" rx="11" class="b"/><text x="915" y="162" fill="#FFFFFF">5</text>
     <rect x="902" y="191" width="26" height="22" rx="11" class="b"/><text x="915" y="206" fill="#FFFFFF">16</text>
   </g>
 

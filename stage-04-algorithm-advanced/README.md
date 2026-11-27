@@ -8,31 +8,31 @@
 >
 > | 항목 | 값 | 비교 기준 |
 > | --- | --- | --- |
-> | 기간 | 11~13주차 (2027-02-08 ~ 02-28) | 18주 중 3주 |
-> | 학습 시간 | 60시간 | 예상 소요 52.7시간, 여유 7.3시간 |
-> | 필수 문제 | 61문제 | 권장 12, 응용 64 |
-> | 상태 | 목차, 그림 작성 | 강의별 레슨 문서는 11주차 시작 전 작성 |
+> | 기간 | 13~15주차 (2027-02-22 ~ 03-14) | 20주 중 3주 |
+> | 학습 시간 | 60시간 | 예상 소요 60.7시간, 0.7시간 초과분은 2단계 여유로 충당 |
+> | 문제 | 기본 73문제 (필수 61, 권장 12) | 응용 64문제는 선택 |
+> | 상태 | 목차, 그림 작성 | 강의별 레슨 문서는 13주차 시작 전 작성 |
 >
 > **다음 작업**: 0x17 우선순위 큐 템플릿을 먼저 작성하십시오. 0x1B와 0x1D에서 재사용합니다.
 
 ![4단계 강의 순서](images/lecture-map.svg)
 
-## 1. 강의 목록: 12편, 필수 61문제
+## 1. 강의 목록: 12편, 기본 73문제
 
 | 강의 | 주차 | 필수 | 권장 | 응용 | Kotlin 핵심 도구 |
 | --- | --- | --- | --- | --- | --- |
-| [0x16 이진 검색 트리](https://blog.encrypted.gg/1013) | 11 | 4 | 0 | 3 | `java.util.TreeMap`, `TreeSet`, `floorKey`, `ceilingKey` |
-| [0x17 우선순위 큐](https://blog.encrypted.gg/1015) | 11 | 4 | 2 | 2 | `java.util.PriorityQueue`, `compareBy` |
-| [0x18 그래프](https://blog.encrypted.gg/1016) | 11 | 6 | 3 | 4 | `Array(n + 1) { mutableListOf<Int>() }` |
-| [0x19 트리](https://blog.encrypted.gg/1019) | 11 | 5 | 2 | 6 | `IntArray parent`, `IntArray depth` |
-| [0x1A 위상 정렬](https://blog.encrypted.gg/1020) | 12 | 3 | 0 | 4 | `IntArray indegree`, `ArrayDeque` |
-| [부록 D Union-Find](https://blog.encrypted.gg/1097) | 12 | 4 | 0 | 5 | `IntArray parent`, 경로 압축 |
-| [0x1B 최소 신장 트리](https://blog.encrypted.gg/1024) | 12 | 5 | 0 | 4 | 간선 정렬 + Union-Find, 우선순위 큐 |
-| [0x1C 플로이드 알고리즘](https://blog.encrypted.gg/1035) | 12 | 4 | 2 | 9 | `Array(n) { IntArray(n) { INF } }` |
-| [0x1D 다익스트라 알고리즘](https://blog.encrypted.gg/1037) | 12 | 4 | 1 | 9 | `LongArray dist`, `PriorityQueue<LongArray>` |
-| [0x1E KMP](https://blog.encrypted.gg/1040) | 13 | 3 | 0 | 5 | `IntArray` 실패 함수 |
-| [0x1F 트라이](https://blog.encrypted.gg/1059) | 13 | 3 | 2 | 5 | `Array(MX) { IntArray(26) { -1 } }` |
-| [부록 E DP 심화](https://blog.encrypted.gg/1101) | 13 | 16 | 0 | 8 | 비트 DP, 구간 DP, `LongArray` 2차원 |
+| [0x16 이진 검색 트리](https://blog.encrypted.gg/1013) | 13 | 4 | 0 | 3 | `java.util.TreeMap`, `TreeSet`, `floorKey`, `ceilingKey` |
+| [0x17 우선순위 큐](https://blog.encrypted.gg/1015) | 13 | 4 | 2 | 2 | `java.util.PriorityQueue`, `compareBy` |
+| [0x18 그래프](https://blog.encrypted.gg/1016) | 13 | 6 | 3 | 4 | `Array(n + 1) { mutableListOf<Int>() }` |
+| [0x19 트리](https://blog.encrypted.gg/1019) | 13 | 5 | 2 | 6 | `IntArray parent`, `IntArray depth` |
+| [0x1A 위상 정렬](https://blog.encrypted.gg/1020) | 14 | 3 | 0 | 4 | `IntArray indegree`, `ArrayDeque` |
+| [부록 D Union-Find](https://blog.encrypted.gg/1097) | 14 | 4 | 0 | 5 | `IntArray parent`, 경로 압축 |
+| [0x1B 최소 신장 트리](https://blog.encrypted.gg/1024) | 14 | 5 | 0 | 4 | 간선 정렬 + Union-Find, 우선순위 큐 |
+| [0x1C 플로이드 알고리즘](https://blog.encrypted.gg/1035) | 14 | 4 | 2 | 9 | `Array(n) { IntArray(n) { INF } }` |
+| [0x1D 다익스트라 알고리즘](https://blog.encrypted.gg/1037) | 14 | 4 | 1 | 9 | `LongArray dist`, `PriorityQueue<LongArray>` |
+| [0x1E KMP](https://blog.encrypted.gg/1040) | 15 | 3 | 0 | 5 | `IntArray` 실패 함수 |
+| [0x1F 트라이](https://blog.encrypted.gg/1059) | 15 | 3 | 2 | 5 | `Array(MX) { IntArray(26) { -1 } }` |
+| [부록 E DP 심화](https://blog.encrypted.gg/1101) | 15 | 16 | 0 | 8 | 비트 DP, 구간 DP, `LongArray` 2차원 |
 
 ## 2. 강의별 Kotlin 패턴: 구현 기준과 주의 사항
 
@@ -57,15 +57,15 @@
 
 ## 4. 완료 조건
 
-- [ ] 필수 61문제 저장소 채점 통과, BOJ 제출
+- [ ] 기본 73문제 저장소 채점 통과, BOJ 제출
 - [ ] 템플릿 5개 작성: 우선순위 큐 비교자, 위상 정렬, Union-Find, 다익스트라, KMP
 - [ ] 강의별 레슨 문서 12개 작성
-- [ ] 2~4단계 필수 216문제 풀이 기록을 6단계 API 입력 데이터로 정리
+- [ ] 2~4단계 기본 325문제 풀이 기록을 6단계 API 입력 데이터로 정리
 
 ## 5. 다음 작업
 
 | 작업 | 기한 | 담당 |
 | --- | --- | --- |
-| 0x16~0x19 19문제 | 2027-02-14 | 학습자 |
-| 0x1A~0x1D, 부록 D 20문제 | 2027-02-21 | 학습자 |
-| 0x1E, 0x1F, 부록 E 22문제 | 2027-02-28 | 학습자 |
+| 0x16~0x19 26문제 | 2027-02-28 | 학습자 |
+| 0x1A~0x1D, 부록 D 23문제 | 2027-03-07 | 학습자 |
+| 0x1E, 0x1F, 부록 E 24문제 | 2027-03-14 | 학습자 |
