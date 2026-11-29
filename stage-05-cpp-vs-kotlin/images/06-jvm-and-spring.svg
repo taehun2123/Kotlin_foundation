@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="title">
+  <title id="title">C++ 기본값과 Kotlin 기본값 대응, allOpen과 noArg 플러그인 적용 결과, Java 반환값의 Kotlin null 타입</title>
+  <style>
+    .t { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #1F2937; }
+    .s { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #6B7280; }
+    .m { font-family: 'JetBrains Mono', Menlo, Consolas, monospace; fill: #1F2937; white-space: pre; }
+    .box { fill: #FFFFFF; stroke: #9CA3AF; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6B7280"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="599" rx="14" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="24" y="38" class="t" font-size="18" font-weight="700">C++ 기본값, Kotlin 기본값, Spring 플러그인, Java null 경계</text>
+
+  <!-- 1행: 기본값 대응 -->
+  <text x="24" y="70" class="t" font-size="14" font-weight="700">1. 재정의와 생성자 기본값</text>
+  <text x="24" y="96" class="t" font-size="13" font-weight="700" style="fill:#2563EB">C++17</text>
+  <text x="500" y="96" class="t" font-size="13" font-weight="700" style="fill:#7F52FF">Kotlin</text>
+  <g font-size="12">
+    <rect x="24" y="106" width="440" height="30" rx="6" class="box" style="stroke:#2563EB"/>
+    <text x="36" y="126" class="m">std::string name() const   비가상, 재정의 불가</text>
+    <rect x="500" y="106" width="436" height="30" rx="6" class="box" style="stroke:#7F52FF"/>
+    <text x="512" y="126" class="m">fun work()   final, 재정의 불가</text>
+    <rect x="24" y="144" width="440" height="30" rx="6" class="box" style="stroke:#2563EB"/>
+    <text x="36" y="164" class="m">virtual std::string vname() const</text>
+    <rect x="500" y="144" width="436" height="30" rx="6" class="box" style="stroke:#7F52FF"/>
+    <text x="512" y="164" class="m">open fun work()</text>
+    <rect x="24" y="182" width="440" height="30" rx="6" class="box" style="stroke:#2563EB"/>
+    <text x="36" y="202" class="m">explicit WithCtor(int id)   기본 생성자 없음</text>
+    <rect x="500" y="182" width="436" height="30" rx="6" class="box" style="stroke:#7F52FF"/>
+    <text x="512" y="202" class="m">class PlainSolve(val problemId: Int, ...)</text>
+  </g>
+  <g stroke="#9CA3AF" stroke-width="1.2" stroke-dasharray="4 3">
+    <line x1="464" y1="121" x2="500" y2="121"/>
+    <line x1="464" y1="159" x2="500" y2="159"/>
+    <line x1="464" y1="197" x2="500" y2="197"/>
+  </g>
+
+  <!-- 2행: 플러그인 -->
+  <text x="24" y="246" class="t" font-size="14" font-weight="700">2. Spring 플러그인의 기반 플러그인 적용 결과</text>
+  <rect x="24" y="258" width="440" height="168" rx="12" fill="#F4FAF0" stroke="#6DB33F"/>
+  <text x="40" y="282" class="t" font-size="13.5" font-weight="700" style="fill:#3F7F1F">allOpen (plugin.spring)</text>
+  <text x="40" y="306" class="m" font-size="12">class PlainService</text>
+  <text x="250" y="306" class="m" font-size="12" style="fill:#B91C1C">final, 상속 불가</text>
+  <text x="40" y="330" class="m" font-size="12">@ProxyTarget class OpenedService</text>
+  <text x="304" y="330" class="m" font-size="12" style="fill:#15803D">open</text>
+  <rect x="40" y="344" width="408" height="66" rx="8" class="box"/>
+  <text x="52" y="364" class="m" font-size="12">class LoggingProxy : OpenedService()</text>
+  <text x="52" y="382" class="m" font-size="12">  override fun work() = "proxy " + super.work()</text>
+  <text x="52" y="400" class="t" font-size="12">Spring 클래스 프록시와 같은 구조, 결과 "proxy opened"</text>
+
+  <rect x="492" y="258" width="444" height="168" rx="12" fill="#F4FAF0" stroke="#6DB33F"/>
+  <text x="508" y="282" class="t" font-size="13.5" font-weight="700" style="fill:#3F7F1F">noArg (plugin.jpa)</text>
+  <text x="508" y="306" class="m" font-size="12">class PlainSolve(...)</text>
+  <text x="700" y="306" class="m" font-size="12" style="fill:#B91C1C">NoSuchMethodException</text>
+  <text x="508" y="330" class="m" font-size="12">@EntityLike class Solve(...)</text>
+  <text x="742" y="330" class="m" font-size="12" style="fill:#15803D">Solve() 추가</text>
+  <rect x="508" y="344" width="412" height="66" rx="8" class="box" style="fill:#FEF9C3;stroke:#CA8A04"/>
+  <text x="520" y="364" class="m" font-size="12">getDeclaredConstructor().newInstance()</text>
+  <text x="520" y="382" class="t" font-size="12">problemId 0, memo null</text>
+  <text x="520" y="400" class="s" font-size="12">프로퍼티 초기값 "없음" 미실행</text>
+
+  <!-- 3행: null 경계 -->
+  <text x="24" y="460" class="t" font-size="14" font-weight="700">3. Java 반환 타입의 Kotlin 타입</text>
+  <g font-size="12">
+    <rect x="24" y="472" width="300" height="56" rx="8" class="box" style="stroke:#E76F00"/>
+    <text x="36" y="494" class="m">String find(int id)</text>
+    <text x="36" y="516" class="s">어노테이션 없음</text>
+    <rect x="24" y="536" width="300" height="48" rx="8" class="box" style="stroke:#E76F00"/>
+    <text x="36" y="556" class="m">@Nullable String find(int id)</text>
+    <text x="36" y="574" class="s">@NullMarked 클래스 안</text>
+  </g>
+  <g stroke="#6B7280" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
+    <line x1="324" y1="500" x2="384" y2="500"/>
+    <line x1="324" y1="560" x2="384" y2="560"/>
+  </g>
+  <g font-size="12">
+    <rect x="388" y="478" width="548" height="44" rx="8" class="box" style="stroke:#7F52FF"/>
+    <text x="400" y="497" class="m">String!  플랫폼 타입, 컴파일 시점 검사 없음</text>
+    <text x="400" y="514" class="s">val name: String = find(99) 대입 지점 NullPointerException</text>
+    <rect x="388" y="538" width="548" height="44" rx="8" class="box" style="stroke:#7F52FF"/>
+    <text x="400" y="557" class="m">String?  find(1).length 컴파일 오류</text>
+    <text x="400" y="574" class="s">find(1)?.length ?: 0 형식으로 null 처리 강제</text>
+  </g>
+</svg>

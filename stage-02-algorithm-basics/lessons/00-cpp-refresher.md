@@ -74,6 +74,8 @@ int main() {
 }
 ```
 
+**2-4. macOS 로컬 실행 시간은 BOJ 실행 시간과 다를 수 있습니다.** 5단계 누적 합 실습(N = M = 1,000,000, Apple clang 21, libc++)에서 `cin` 입력은 2,233.6ms, `scanf` 입력은 176.5ms가 걸렸습니다. BOJ의 C++17은 g++ 11.1.0과 libstdc++를 사용하므로 이 차이를 그대로 적용할 수 없습니다. 로컬에서 입력 시간이 길게 측정되면 [5단계 레슨 05](../../stage-05-cpp-vs-kotlin/lessons/05-performance-lab.md)의 측정 조건을 확인하십시오.
+
 ## 3. 자료형과 오버플로: int 21억 기준
 
 **3-1. `int`는 약 ±21억, `long long`은 약 ±9.2 × 10^18까지 저장합니다.** 범위는 1단계 Kotlin의 `Int`, `Long`과 같습니다. 크기와 최댓값은 `quiz_test.cpp`의 `lesson00()`에서 확인합니다.

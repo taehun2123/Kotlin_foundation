@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" width="960" height="720" role="img" aria-labelledby="title">
+  <title id="title">실습 알고리즘 3개의 C++ cin, C++ scanf, Kotlin 프로세스, Kotlin 예열 후 실행 시간과 최대 RSS 막대 그래프</title>
+  <style>
+    .t { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #1F2937; }
+    .s { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #6B7280; }
+    .m { font-family: 'JetBrains Mono', Menlo, Consolas, monospace; fill: #1F2937; }
+    .cin { fill: #93C5FD; }
+    .cpp { fill: #2563EB; }
+    .kt { fill: #7F52FF; }
+    .kw { fill: #C4B5FD; }
+    .grid { stroke: #E5E7EB; stroke-width: 1; }
+  </style>
+  <rect x="0.5" y="0.5" width="959" height="719" rx="14" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="24" y="38" class="t" font-size="18" font-weight="700">같은 알고리즘의 실행 시간과 메모리 (3회 실행 중앙값)</text>
+
+  <!-- 범례 -->
+  <g font-size="12">
+    <rect x="24" y="56" width="14" height="14" class="cin"/><text x="44" y="68" class="t">C++ cin</text>
+    <rect x="124" y="56" width="14" height="14" class="cpp"/><text x="144" y="68" class="t">C++ scanf</text>
+    <rect x="234" y="56" width="14" height="14" class="kt"/><text x="254" y="68" class="t">Kotlin 프로세스 (JVM 시작 포함)</text>
+    <rect x="464" y="56" width="14" height="14" class="kw"/><text x="484" y="68" class="t">Kotlin 예열 후 (시간), Kotlin -Xmx64m (RSS)</text>
+  </g>
+
+  <!-- 시간 패널 -->
+  <text x="24" y="100" class="t" font-size="14" font-weight="700">실행 시간 (ms, 축 0~400)</text>
+  <g class="grid">
+    <line x1="210" y1="112" x2="210" y2="410"/>
+    <line x1="350" y1="112" x2="350" y2="410"/>
+    <line x1="490" y1="112" x2="490" y2="410"/>
+    <line x1="630" y1="112" x2="630" y2="410"/>
+    <line x1="770" y1="112" x2="770" y2="410"/>
+  </g>
+  <g font-size="11" class="s" text-anchor="middle">
+    <text x="210" y="426" class="s">0</text><text x="350" y="426" class="s">100</text><text x="490" y="426" class="s">200</text>
+    <text x="630" y="426" class="s">300</text><text x="770" y="426" class="s">400</text>
+  </g>
+
+  <text x="24" y="126" class="t" font-size="13" font-weight="700">prefixsum</text>
+  <text x="24" y="144" class="s" font-size="11">N = M = 1,000,000</text>
+  <rect x="210" y="132" width="560" height="14" class="cin"/>
+  <path d="M736,128 L744,150 M744,128 L752,150" stroke="#FFFFFF" stroke-width="3"/>
+  <rect x="210" y="152" width="247.1" height="14" class="cpp"/>
+  <rect x="210" y="172" width="282.4" height="14" class="kt"/>
+  <rect x="210" y="192" width="168.3" height="14" class="kw"/>
+  <g font-size="11.5" class="m">
+    <text x="776" y="144" class="m">2,233.6 (축 범위 초과)</text>
+    <text x="463" y="164" class="m">176.5</text>
+    <text x="498" y="184" class="m">201.7</text>
+    <text x="384" y="204" class="m">120.2</text>
+  </g>
+
+  <text x="24" y="230" class="t" font-size="13" font-weight="700">gridbfs</text>
+  <text x="24" y="248" class="s" font-size="11">2,000 × 2,000 격자</text>
+  <rect x="210" y="236" width="328.3" height="14" class="cin"/>
+  <rect x="210" y="256" width="93.7" height="14" class="cpp"/>
+  <rect x="210" y="276" width="271.9" height="14" class="kt"/>
+  <rect x="210" y="296" width="177.7" height="14" class="kw"/>
+  <g font-size="11.5">
+    <text x="544" y="248" class="m">234.5</text>
+    <text x="310" y="268" class="m">66.9</text>
+    <text x="488" y="288" class="m">194.2</text>
+    <text x="394" y="308" class="m">126.9</text>
+  </g>
+
+  <text x="24" y="334" class="t" font-size="13" font-weight="700">sortsearch</text>
+  <text x="24" y="352" class="s" font-size="11">N = M = 1,000,000</text>
+  <rect x="210" y="340" width="560" height="14" class="cin"/>
+  <path d="M736,336 L744,358 M744,336 L752,358" stroke="#FFFFFF" stroke-width="3"/>
+  <rect x="210" y="360" width="304.8" height="14" class="cpp"/>
+  <rect x="210" y="380" width="369.5" height="14" class="kt"/>
+  <rect x="210" y="400" width="262.2" height="14" class="kw"/>
+  <g font-size="11.5">
+    <text x="776" y="352" class="m">1,326.3 (축 범위 초과)</text>
+    <text x="521" y="372" class="m">217.7</text>
+    <text x="586" y="392" class="m">263.9</text>
+    <text x="478" y="412" class="m">187.3</text>
+  </g>
+
+  <!-- RSS 패널 -->
+  <line x1="24" y1="444" x2="936" y2="444" stroke="#E5E7EB"/>
+  <text x="24" y="472" class="t" font-size="14" font-weight="700">최대 RSS (MB, 축 0~250)</text>
+  <g class="grid">
+    <line x1="210" y1="484" x2="210" y2="684"/>
+    <line x1="322" y1="484" x2="322" y2="684"/>
+    <line x1="434" y1="484" x2="434" y2="684"/>
+    <line x1="546" y1="484" x2="546" y2="684"/>
+    <line x1="658" y1="484" x2="658" y2="684"/>
+    <line x1="770" y1="484" x2="770" y2="684"/>
+  </g>
+  <g font-size="11" text-anchor="middle">
+    <text x="210" y="700" class="s">0</text><text x="322" y="700" class="s">50</text><text x="434" y="700" class="s">100</text>
+    <text x="546" y="700" class="s">150</text><text x="658" y="700" class="s">200</text><text x="770" y="700" class="s">250</text>
+  </g>
+
+  <text x="24" y="502" class="t" font-size="13" font-weight="700">prefixsum</text>
+  <rect x="210" y="492" width="22.2" height="12" class="cpp"/>
+  <rect x="210" y="508" width="489.0" height="12" class="kt"/>
+  <rect x="210" y="524" width="250.9" height="12" class="kw"/>
+  <g font-size="11.5">
+    <text x="238" y="503" class="m">9.9</text>
+    <text x="705" y="519" class="m">218.3</text>
+    <text x="467" y="535" class="m">112.0</text>
+  </g>
+
+  <text x="24" y="570" class="t" font-size="13" font-weight="700">gridbfs</text>
+  <rect x="210" y="560" width="50.6" height="12" class="cpp"/>
+  <rect x="210" y="576" width="212.4" height="12" class="kt"/>
+  <rect x="210" y="592" width="213.5" height="12" class="kw"/>
+  <g font-size="11.5">
+    <text x="267" y="571" class="m">22.6</text>
+    <text x="428" y="587" class="m">94.8</text>
+    <text x="429" y="603" class="m">95.3</text>
+  </g>
+
+  <text x="24" y="638" class="t" font-size="13" font-weight="700">sortsearch</text>
+  <rect x="210" y="628" width="13.2" height="12" class="cpp"/>
+  <rect x="210" y="644" width="402.5" height="12" class="kt"/>
+  <rect x="210" y="660" width="259.2" height="12" class="kw"/>
+  <g font-size="11.5">
+    <text x="229" y="639" class="m">5.9</text>
+    <text x="618" y="655" class="m">179.7</text>
+    <text x="475" y="671" class="m">115.7</text>
+  </g>
+  <text x="790" y="580" class="s" font-size="11.5">C++ cin RSS:</text>
+  <text x="790" y="598" class="s" font-size="11.5">scanf와 같음,</text>
+  <text x="790" y="616" class="s" font-size="11.5">gridbfs만 +2.6 MB</text>
+</svg>

@@ -27,6 +27,7 @@ Kotlin 20주 학습 저장소의 작업 규칙입니다. 사람과 AI 도구 모
 | 단계 테스트 | `./gradlew :stage-01-kotlin-basics:test` |
 | 입출력 채점만 실행 | `./gradlew :stage-01-kotlin-basics:test --tests "JudgeTest"` |
 | SVG 문법 검사 | `xmllint --noout <파일>.svg` |
+| C++과 Kotlin 성능 측정 (macOS) | `./gradlew :stage-05-cpp-vs-kotlin:benchmark` |
 | 사이트 로컬 실행 | `npm install` 후 `npm run docs:dev` |
 | 사이트 빌드 (끊긴 링크 검사 포함) | `npm run docs:build` |
 
@@ -45,6 +46,7 @@ Kotlin 20주 학습 저장소의 작업 규칙입니다. 사람과 AI 도구 모
 - 컴파일 명령은 `c++ -std=c++17 -O2 -I src/main/cpp -I ../judge/cpp-include`입니다. 환경 변수 `CXX`로 컴파일러를 바꿀 수 있습니다.
 - `<bits/stdc++.h>`는 macOS에서 `judge/cpp-include`의 대체 헤더로 처리됩니다.
 - 시간 제한은 케이스당 10초이고, 표준 오류 출력은 채점에서 무시합니다.
+- 같은 입력을 여러 언어로 채점할 때는 케이스 폴더를 언어별로 나눕니다(예: `lab.cpp.prefixsum`, `lab.kt.prefixsum`). C++ 파일이 없는 폴더는 Kotlin `<패키지>.MainKt`로 채점합니다.
 
 **3-2. Kotlin 단계(1, 6, 7단계)는 아래 규칙을 사용합니다.**
 
