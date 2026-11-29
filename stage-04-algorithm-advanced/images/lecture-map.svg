@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-labelledby="title">
-  <title id="title">4단계 강의 순서: 0x16~0x1F, 부록 D~E, 13~15주차, 기본 73문제</title>
+  <title id="title">4단계 강의 순서: 0x16~0x1F, 부록 D~E, 13~15주차, 기본 73문제, C++ 핵심 도구</title>
   <style>
     .t { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #1F2937; }
     .s { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #6B7280; }
@@ -71,11 +71,11 @@
   </g>
 
   <rect x="24" y="356" width="912" height="140" rx="12" class="card"/>
-  <text x="40" y="384" class="t" font-size="14" font-weight="700">강의별 Kotlin 핵심 도구</text>
+  <text x="40" y="384" class="t" font-size="14" font-weight="700">강의별 C++ 핵심 도구</text>
   <g font-size="12.5">
-    <text x="40" y="412" class="m" style="fill:#1D4ED8">트리, 우선순위 큐</text><text x="190" y="412" class="m">java.util.TreeMap, TreeSet, PriorityQueue(compareBy { it[0] })</text>
-    <text x="40" y="436" class="m" style="fill:#1D4ED8">그래프</text><text x="190" y="436" class="m">Array(n + 1) { mutableListOf&lt;Int&gt;() }, IntArray indegree</text>
-    <text x="40" y="460" class="m" style="fill:#1D4ED8">최단 경로</text><text x="190" y="460" class="m">LongArray dist, Array(n) { IntArray(n) { INF } }</text>
-    <text x="40" y="484" class="m" style="fill:#1D4ED8">문자열</text><text x="190" y="484" class="m">IntArray 실패 함수, Array(MX) { IntArray(26) { -1 } }</text>
+    <text x="40" y="412" class="m" style="fill:#1D4ED8">트리, 우선순위 큐</text><text x="190" y="412" class="m">set, multiset, map, lower_bound, priority_queue&lt;int, vector&lt;int&gt;, greater&lt;int&gt;&gt;</text>
+    <text x="40" y="436" class="m" style="fill:#1D4ED8">그래프</text><text x="190" y="436" class="m">vector&lt;vector&lt;int&gt;&gt; adj(n + 1), queue&lt;int&gt;, vector&lt;int&gt; indegree, tuple 간선 정렬</text>
+    <text x="40" y="460" class="m" style="fill:#1D4ED8">최단 경로</text><text x="190" y="460" class="m">vector&lt;long long&gt; dist, priority_queue&lt;pair&lt;long long, int&gt;, ..., greater&lt;&gt;&gt;</text>
+    <text x="40" y="484" class="m" style="fill:#1D4ED8">문자열, DP</text><text x="190" y="484" class="m">vector&lt;int&gt; 실패 함수, int nxt[MX][26], int dp[1 &lt;&lt; 16][16]</text>
   </g>
 </svg>

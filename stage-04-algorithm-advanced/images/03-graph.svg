@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" width="900" height="360" role="img" aria-labelledby="title">
+  <title id="title">무방향 그래프의 인접 리스트와 1번 정점 기준 BFS 거리, 연결 요소 2개</title>
+  <style>
+    .t { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #1F2937; }
+    .s { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #6B7280; }
+    .m { font-family: 'JetBrains Mono', Menlo, Consolas, monospace; fill: #1F2937; }
+  </style>
+  <rect x="0.5" y="0.5" width="899" height="359" rx="14" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="24" y="38" class="t" font-size="18" font-weight="700">인접 리스트 BFS: 큐에 넣을 때 거리 기록</text>
+
+  <!-- 그래프 -->
+  <g stroke="#6B7280" stroke-width="2">
+    <line x1="80" y1="170" x2="180" y2="100"/><line x1="80" y1="170" x2="180" y2="240"/>
+    <line x1="180" y1="100" x2="280" y2="170"/><line x1="180" y1="240" x2="280" y2="170"/>
+    <line x1="280" y1="170" x2="380" y2="170"/>
+  </g>
+  <g font-size="15" font-weight="700" text-anchor="middle">
+    <circle cx="80" cy="170" r="20" fill="#1D4ED8"/><text x="80" y="175" class="m" style="fill:#FFFFFF">1</text>
+    <circle cx="180" cy="100" r="20" fill="#3B82F6"/><text x="180" y="105" class="m" style="fill:#FFFFFF">2</text>
+    <circle cx="180" cy="240" r="20" fill="#3B82F6"/><text x="180" y="245" class="m" style="fill:#FFFFFF">3</text>
+    <circle cx="280" cy="170" r="20" fill="#93C5FD"/><text x="280" y="175" class="m">4</text>
+    <circle cx="380" cy="170" r="20" fill="#DBEAFE" stroke="#2563EB"/><text x="380" y="175" class="m">5</text>
+    <circle cx="380" cy="270" r="20" fill="#F3F4F6" stroke="#9CA3AF"/><text x="380" y="275" class="m">6</text>
+  </g>
+  <g font-size="12" text-anchor="middle" class="s">
+    <text x="80" y="210">거리 0</text><text x="180" y="72">거리 1</text><text x="180" y="280">거리 1</text>
+    <text x="280" y="210">거리 2</text><text x="380" y="142">거리 3</text><text x="380" y="310">거리 -1</text>
+  </g>
+
+  <!-- 인접 리스트 -->
+  <rect x="440" y="62" width="200" height="218" rx="10" fill="#F9FAFB" stroke="#E5E7EB"/>
+  <text x="456" y="88" class="t" font-size="14" font-weight="700">인접 리스트</text>
+  <g font-size="13" class="m">
+    <text x="456" y="118">adj[1] = {2, 3}</text>
+    <text x="456" y="144">adj[2] = {1, 4}</text>
+    <text x="456" y="170">adj[3] = {1, 4}</text>
+    <text x="456" y="196">adj[4] = {2, 3, 5}</text>
+    <text x="456" y="222">adj[5] = {4}</text>
+    <text x="456" y="248">adj[6] = {}</text>
+  </g>
+  <text x="456" y="272" class="s" font-size="12">원소 수 합 10 = 간선 5 × 2</text>
+
+  <!-- 결과 -->
+  <rect x="660" y="62" width="216" height="218" rx="10" fill="#F9FAFB" stroke="#E5E7EB"/>
+  <text x="676" y="88" class="t" font-size="14" font-weight="700">bfsDistance(adj, 1)</text>
+  <text x="676" y="116" class="s" font-size="12.5">큐 처리 순서</text>
+  <text x="676" y="138" class="m" font-size="13">1, 2, 3, 4, 5</text>
+  <text x="676" y="166" class="s" font-size="12.5">dist[1..6]</text>
+  <text x="676" y="188" class="m" font-size="13">0, 1, 1, 2, 3, -1</text>
+  <text x="676" y="216" class="s" font-size="12.5">countComponents(adj)</text>
+  <text x="676" y="238" class="m" font-size="13">2</text>
+  <text x="676" y="262" class="s" font-size="12">{1, 2, 3, 4, 5}, {6}</text>
+
+  <text x="24" y="340" class="t" font-size="13">시간 O(V + E), 메모리 O(V + E). 인접 행렬은 메모리 O(V^2)</text>
+</svg>

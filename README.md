@@ -12,7 +12,7 @@
 > | 기간 | 20주 (2026-11-30 ~ 2027-04-18) | 4개월 목표에 알고리즘 2주 연장 (2026-11-27 결정) |
 > | 학습 시간 | 400시간 | 주 20시간 × 20주 |
 > | 알고리즘 문제 | 325문제 (필수 216, 권장 109) | 문제집 전체 484문제 중 67.1% |
-> | 1단계 진행 상태 | 레슨 8개, 테스트 58개 통과 | 2~7단계는 목차와 그림까지 작성 |
+> | 작성 완료 단계 | 1단계(레슨 8개, 테스트 58개), 4단계(레슨 12개, 테스트 53개) | 2, 3, 5, 6, 7단계 작성 중 |
 > | 학습 사이트 | [taehun2123.github.io/Kotlin_foundation](https://taehun2123.github.io/Kotlin_foundation/) | main 푸시마다 채점 후 자동 배포 |
 >
 > **다음 작업**: [1단계 레슨 01](stage-01-kotlin-basics/lessons/01-hello-kotlin.md)부터 진행하십시오.
@@ -30,7 +30,7 @@
 | [1. Kotlin 기초](stage-01-kotlin-basics/README.md) | 1~2주 | 40시간 | 문법 8개 레슨, BOJ 27문제 | 예제 코드, 테스트 58개 | 작성 완료 |
 | [2. 알고리즘 I](stage-02-algorithm-basics/README.md) | 3~7주 | 100시간 | 0x00~0x0D 자료구조, BFS, DFS, 재귀, 백트래킹, 시뮬레이션 | 기본 120문제 풀이 | 목차 작성 |
 | [3. 알고리즘 II](stage-03-algorithm-techniques/README.md) | 8~12주 | 100시간 | 0x0E~0x15, 부록 A~C 정렬, DP, 그리디, 수학, 이분탐색, 해시 | 기본 132문제 풀이 | 목차 작성 |
-| [4. 알고리즘 III](stage-04-algorithm-advanced/README.md) | 13~15주 | 60시간 | 0x16~0x1F, 부록 D~E 트리, 그래프, 최단 경로, 문자열, DP 심화 | 기본 73문제 풀이 | 목차 작성 |
+| [4. 알고리즘 III](stage-04-algorithm-advanced/README.md) | 13~15주 | 60시간 | 0x16~0x1F, 부록 D~E 트리, 그래프, 최단 경로, 문자열, DP 심화 | 기본 73문제 풀이, 레슨 12개, 테스트 53개 | 작성 완료 |
 | [5. C++과 Kotlin](stage-05-cpp-vs-kotlin/README.md) | 16주 | 20시간 | 문법 대응, 메모리 모델, STL과 컬렉션, 실행 성능, JVM과 Spring 준비 | 비교 노트, 성능 측정 | 목차 작성 |
 | [6. Spring Boot](stage-06-spring-boot/README.md) | 17~18주 | 40시간 | 프로젝트 구성, DI, REST, JPA, 테스트 | 풀이 기록 API | 목차 작성 |
 | [7. Spring Boot 심화](stage-07-spring-boot-deep/README.md) | 19~20주 | 40시간 | 트랜잭션, N+1, 동적 쿼리, 보안, 코루틴, 캐시, 운영 | 풀이 기록 API 확장 | 목차 작성 |
@@ -112,7 +112,7 @@ Kotlin_foundation/
 
 ## 5. 레퍼런스와 저작권: 원문 링크만 기록
 
-**5-1. 알고리즘 단계의 원문은 바킹독 블로그 [실전 알고리즘 강좌](https://blog.encrypted.gg/category/%EA%B0%95%EC%A2%8C/%EC%8B%A4%EC%A0%84%20%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98)입니다.** 이 저장소는 강의 본문과 BOJ 문제 본문을 복사하지 않습니다. 강의 제목과 링크, 직접 작성한 Kotlin 설명과 코드만 기록합니다.
+**5-1. 알고리즘 단계의 원문은 바킹독 블로그 [실전 알고리즘 강좌](https://blog.encrypted.gg/category/%EA%B0%95%EC%A2%8C/%EC%8B%A4%EC%A0%84%20%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98)입니다.** 이 저장소는 강의 본문과 BOJ 문제 본문을 복사하지 않습니다. 강의 제목과 링크, 직접 작성한 설명과 코드(Kotlin, C++)만 기록합니다. 강의 코드는 C++이지만 그대로 옮기지 않고 직접 구현합니다.
 
 | 자료 | 주소 | 용도 |
 | --- | --- | --- |

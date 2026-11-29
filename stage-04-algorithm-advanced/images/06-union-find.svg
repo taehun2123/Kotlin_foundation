@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" width="900" height="340" role="img" aria-labelledby="title">
+  <title id="title">Union-Find 크기 기준 병합과 경로 압축 후 parent 배열 변화</title>
+  <style>
+    .t { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #1F2937; }
+    .s { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #6B7280; }
+    .m { font-family: 'JetBrains Mono', Menlo, Consolas, monospace; fill: #1F2937; }
+    .node { fill: #DBEAFE; stroke: #2563EB; stroke-width: 1.5; }
+    .root { fill: #2563EB; stroke: #1D4ED8; stroke-width: 1.5; }
+    .card { fill: #F9FAFB; stroke: #E5E7EB; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6B7280"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="899" height="339" rx="14" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="24" y="38" class="t" font-size="18" font-weight="700">Union-Find: 화살표는 parent, 진한 정점은 대표(루트)</text>
+
+  <g font-size="13">
+    <rect x="24" y="58" width="200" height="244" rx="10" class="card"/>
+    <rect x="240" y="58" width="200" height="244" rx="10" class="card"/>
+    <rect x="456" y="58" width="200" height="244" rx="10" class="card"/>
+    <rect x="672" y="58" width="204" height="244" rx="10" class="card"/>
+    <text x="40" y="84" class="m" font-weight="700" style="fill:#2563EB">unite(1, 2)</text>
+    <text x="256" y="84" class="m" font-weight="700" style="fill:#2563EB">unite(3, 4)</text>
+    <text x="472" y="84" class="m" font-weight="700" style="fill:#2563EB">unite(1, 3)</text>
+    <text x="688" y="84" class="m" font-weight="700" style="fill:#2563EB">find(4)</text>
+    <text x="40" y="104" class="s" font-size="12">크기 1, 1: 2를 1 아래로</text>
+    <text x="256" y="104" class="s" font-size="12">크기 1, 1: 4를 3 아래로</text>
+    <text x="472" y="104" class="s" font-size="12">크기 2, 2: 3을 1 아래로</text>
+    <text x="688" y="104" class="s" font-size="12">경로 4, 3, 1 압축</text>
+  </g>
+
+  <g stroke="#6B7280" stroke-width="1.6" fill="none" marker-end="url(#arrow)">
+    <!-- 패널 1 -->
+    <line x1="84" y1="186" x2="84" y2="154"/>
+    <!-- 패널 2 -->
+    <line x1="300" y1="186" x2="300" y2="154"/>
+    <line x1="370" y1="186" x2="370" y2="154"/>
+    <!-- 패널 3 -->
+    <line x1="505" y1="180" x2="525" y2="155"/>
+    <line x1="580" y1="180" x2="560" y2="155"/>
+    <line x1="590" y1="232" x2="590" y2="216"/>
+    <!-- 패널 4 -->
+    <line x1="714" y1="180" x2="742" y2="155"/>
+    <line x1="774" y1="180" x2="774" y2="160"/>
+    <line x1="834" y1="180" x2="806" y2="155"/>
+  </g>
+  <g font-size="14" font-weight="700" text-anchor="middle">
+    <circle cx="84" cy="138" r="16" class="root"/><text x="84" y="143" class="m" style="fill:#FFFFFF">1</text>
+    <circle cx="84" cy="202" r="16" class="node"/><text x="84" y="207" class="m">2</text>
+    <circle cx="150" cy="138" r="16" class="root"/><text x="150" y="143" class="m" style="fill:#FFFFFF">3</text>
+    <circle cx="190" cy="138" r="16" class="root"/><text x="190" y="143" class="m" style="fill:#FFFFFF">4</text>
+
+    <circle cx="300" cy="138" r="16" class="root"/><text x="300" y="143" class="m" style="fill:#FFFFFF">1</text>
+    <circle cx="300" cy="202" r="16" class="node"/><text x="300" y="207" class="m">2</text>
+    <circle cx="370" cy="138" r="16" class="root"/><text x="370" y="143" class="m" style="fill:#FFFFFF">3</text>
+    <circle cx="370" cy="202" r="16" class="node"/><text x="370" y="207" class="m">4</text>
+
+    <circle cx="542" cy="138" r="16" class="root"/><text x="542" y="143" class="m" style="fill:#FFFFFF">1</text>
+    <circle cx="494" cy="196" r="16" class="node"/><text x="494" y="201" class="m">2</text>
+    <circle cx="590" cy="196" r="16" class="node"/><text x="590" y="201" class="m">3</text>
+    <circle cx="590" cy="250" r="16" class="node"/><text x="590" y="255" class="m">4</text>
+
+    <circle cx="774" cy="138" r="16" class="root"/><text x="774" y="143" class="m" style="fill:#FFFFFF">1</text>
+    <circle cx="702" cy="196" r="16" class="node"/><text x="702" y="201" class="m">2</text>
+    <circle cx="774" cy="196" r="16" class="node"/><text x="774" y="201" class="m">3</text>
+    <circle cx="846" cy="196" r="16" class="node" style="stroke:#DC2626"/><text x="846" y="201" class="m">4</text>
+  </g>
+  <g font-size="12" class="m">
+    <text x="40" y="282">parent[1..4]</text><text x="40" y="296" font-weight="700">1 1 3 4</text>
+    <text x="256" y="282">parent[1..4]</text><text x="256" y="296" font-weight="700">1 1 3 3</text>
+    <text x="472" y="282">parent[1..4]</text><text x="472" y="296" font-weight="700">1 1 1 3</text>
+    <text x="688" y="282">parent[1..4]</text><text x="688" y="296" font-weight="700">1 1 1 <tspan style="fill:#DC2626">1</tspan></text>
+  </g>
+  <text x="24" y="326" class="t" font-size="13">5, 6은 단독 집합(parent[5] = 5, parent[6] = 6). find(4) 이후 sizeOf(4) = 4</text>
+</svg>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-labelledby="title">
+  <title id="title">트라이: ban, banana, bat, cat 삽입 후 노드 번호, 단어 끝 표시, 통과 단어 수</title>
+  <style>
+    .t { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #1F2937; }
+    .s { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #6B7280; }
+    .m { font-family: 'JetBrains Mono', Menlo, Consolas, monospace; fill: #1F2937; }
+    .node { fill: #DBEAFE; stroke: #2563EB; stroke-width: 1.5; }
+    .end { fill: #DBEAFE; stroke: #1D4ED8; stroke-width: 4; }
+    .num { font-family: 'JetBrains Mono', Menlo, Consolas, monospace; font-size: 11px; fill: #6B7280; }
+    .pass { font-family: 'JetBrains Mono', Menlo, Consolas, monospace; font-size: 11px; fill: #B45309; }
+  </style>
+  <rect x="0.5" y="0.5" width="959" height="399" rx="14" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="24" y="38" class="t" font-size="18" font-weight="700">트라이: 문자 1개 = 간선 1개, 같은 접두사는 노드 공유</text>
+
+  <g stroke="#93C5FD" stroke-width="2">
+    <line x1="60" y1="200" x2="170" y2="140"/><line x1="60" y1="200" x2="170" y2="300"/>
+    <line x1="170" y1="140" x2="280" y2="140"/><line x1="170" y1="300" x2="280" y2="300"/>
+    <line x1="280" y1="140" x2="390" y2="100"/><line x1="280" y1="140" x2="390" y2="190"/>
+    <line x1="280" y1="300" x2="390" y2="300"/>
+    <line x1="390" y1="100" x2="500" y2="100"/><line x1="500" y1="100" x2="610" y2="100"/>
+    <line x1="610" y1="100" x2="720" y2="100"/>
+  </g>
+  <g font-size="15" font-weight="700" text-anchor="middle">
+    <circle cx="60" cy="200" r="18" fill="#2563EB"/><text x="60" y="205" class="m" style="fill:#FFFFFF">R</text>
+    <circle cx="170" cy="140" r="18" class="node"/><text x="170" y="145" class="m">b</text>
+    <circle cx="170" cy="300" r="18" class="node"/><text x="170" y="305" class="m">c</text>
+    <circle cx="280" cy="140" r="18" class="node"/><text x="280" y="145" class="m">a</text>
+    <circle cx="280" cy="300" r="18" class="node"/><text x="280" y="305" class="m">a</text>
+    <circle cx="390" cy="100" r="18" class="end"/><text x="390" y="105" class="m">n</text>
+    <circle cx="390" cy="190" r="18" class="end"/><text x="390" y="195" class="m">t</text>
+    <circle cx="390" cy="300" r="18" class="end"/><text x="390" y="305" class="m">t</text>
+    <circle cx="500" cy="100" r="18" class="node"/><text x="500" y="105" class="m">a</text>
+    <circle cx="610" cy="100" r="18" class="node"/><text x="610" y="105" class="m">n</text>
+    <circle cx="720" cy="100" r="18" class="end"/><text x="720" y="105" class="m">a</text>
+  </g>
+  <g text-anchor="middle">
+    <text x="60" y="236" class="num">#0</text><text x="60" y="250" class="pass">pass 4</text>
+    <text x="170" y="114" class="num">#1</text><text x="170" y="176" class="pass">pass 3</text>
+    <text x="170" y="274" class="num">#8</text><text x="170" y="336" class="pass">pass 1</text>
+    <text x="280" y="114" class="num">#2</text><text x="280" y="176" class="pass">pass 3</text>
+    <text x="280" y="274" class="num">#9</text><text x="280" y="336" class="pass">pass 1</text>
+    <text x="390" y="74" class="num">#3</text><text x="390" y="136" class="pass">pass 2</text>
+    <text x="390" y="226" class="num">#7</text><text x="390" y="240" class="pass">pass 1</text>
+    <text x="390" y="274" class="num">#10</text><text x="390" y="336" class="pass">pass 1</text>
+    <text x="500" y="74" class="num">#4</text><text x="500" y="136" class="pass">pass 1</text>
+    <text x="610" y="74" class="num">#5</text><text x="610" y="136" class="pass">pass 1</text>
+    <text x="720" y="74" class="num">#6</text><text x="720" y="136" class="pass">pass 1</text>
+  </g>
+  <text x="24" y="376" class="s" font-size="12.5">#번호: 생성 순서(nodeCount), 굵은 테두리: terminal(단어 끝), pass: 노드를 지나는 저장 단어 수</text>
+
+  <rect x="760" y="160" width="176" height="190" rx="10" fill="#F9FAFB" stroke="#E5E7EB"/>
+  <g font-size="12">
+    <text x="774" y="184" class="t" font-weight="700">조회 결과</text>
+    <text x="774" y="208" class="m">nodeCount = 11</text>
+    <text x="774" y="230" class="m">contains("ban")</text>
+    <text x="774" y="246" class="m" style="fill:#2563EB">  true</text>
+    <text x="774" y="268" class="m">contains("bana")</text>
+    <text x="774" y="284" class="m" style="fill:#DC2626">  false (#4)</text>
+    <text x="774" y="306" class="m">countPrefix("ba")</text>
+    <text x="774" y="322" class="m" style="fill:#2563EB">  3 (#2 pass)</text>
+  </g>
+</svg>
