@@ -47,14 +47,14 @@
   <g>
     <text x="32" y="148" class="t" font-size="14" font-weight="700">1단계 Kotlin 기초</text>
     <text x="32" y="165" class="s" font-size="11">40시간, 레슨 8개, BOJ 27문제</text>
-    <text x="32" y="192" class="t" font-size="14" font-weight="700">2단계 알고리즘 I</text>
+    <text x="32" y="192" class="t" font-size="14" font-weight="700">2단계 C++ 알고리즘 I</text>
     <text x="32" y="209" class="s" font-size="11">100시간, 0x00~0x0D, 기본 120문제</text>
-    <text x="32" y="236" class="t" font-size="14" font-weight="700">3단계 알고리즘 II</text>
+    <text x="32" y="236" class="t" font-size="14" font-weight="700">3단계 C++ 알고리즘 II</text>
     <text x="32" y="253" class="s" font-size="11">100시간, 0x0E~0x15, 부록 A~C, 132문제</text>
-    <text x="32" y="280" class="t" font-size="14" font-weight="700">4단계 알고리즘 III</text>
+    <text x="32" y="280" class="t" font-size="14" font-weight="700">4단계 C++ 알고리즘 III</text>
     <text x="32" y="297" class="s" font-size="11">60시간, 0x16~0x1F, 부록 D~E, 73문제</text>
-    <text x="32" y="324" class="t" font-size="14" font-weight="700">5단계 Java와 Kotlin</text>
-    <text x="32" y="341" class="s" font-size="11">20시간, 문법 대응, 상호 운용</text>
+    <text x="32" y="324" class="t" font-size="14" font-weight="700">5단계 C++과 Kotlin</text>
+    <text x="32" y="341" class="s" font-size="11">20시간, 메모리 모델, 성능 비교</text>
     <text x="32" y="368" class="t" font-size="14" font-weight="700">6단계 Spring Boot</text>
     <text x="32" y="385" class="s" font-size="11">40시간, 풀이 기록 API</text>
     <text x="32" y="412" class="t" font-size="14" font-weight="700">7단계 Spring Boot 심화</text>
@@ -74,7 +74,7 @@
   <g font-size="12">
     <rect x="32" y="457" width="14" height="14" rx="3" fill="#7F52FF"/><text x="52" y="469" class="t">Kotlin</text>
     <rect x="116" y="457" width="14" height="14" rx="3" fill="#3B82F6"/><text x="136" y="469" class="t">알고리즘 (실전 알고리즘 강좌)</text>
-    <rect x="320" y="457" width="14" height="14" rx="3" fill="#E76F00"/><text x="340" y="469" class="t">Java 비교</text>
+    <rect x="320" y="457" width="14" height="14" rx="3" fill="#E76F00"/><text x="340" y="469" class="t">언어 비교</text>
     <rect x="420" y="457" width="14" height="14" rx="3" fill="#6DB33F"/><text x="440" y="469" class="t">Spring Boot</text>
     <text x="948" y="469" class="s" text-anchor="end">문제 수: 연습 문제 + 기본 문제 전체</text>
   </g>

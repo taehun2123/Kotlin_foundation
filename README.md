@@ -2,12 +2,13 @@
 
 > **요약** (기준일 2026-11-27)
 >
-> - 20주 학습 계획: Kotlin 기초, 알고리즘 패턴, Java 비교, Spring Boot 기초와 심화
+> - 20주 학습 계획: Kotlin 기초, C++ 알고리즘 패턴, C++과 Kotlin 비교, Spring Boot 기초와 심화
 > - 알고리즘 범위: 바킹독 실전 알고리즘 강좌 0x00~0x1F 32강과 부록 A~E 5편
 > - 채점 방식: 저장소 안 테스트 케이스 채점(`./gradlew test`)과 BOJ 제출 병행
 >
 > | 항목 | 값 | 비교 기준 |
 > | --- | --- | --- |
+> | 사용 언어 | 2~4단계 C++17, 1, 6, 7단계 Kotlin | 2026-11-29 알고리즘 단계를 Kotlin에서 C++로 변경 |
 > | 기간 | 20주 (2026-11-30 ~ 2027-04-18) | 4개월 목표에 알고리즘 2주 연장 (2026-11-27 결정) |
 > | 학습 시간 | 400시간 | 주 20시간 × 20주 |
 > | 알고리즘 문제 | 325문제 (필수 216, 권장 109) | 문제집 전체 484문제 중 67.1% |
@@ -22,7 +23,7 @@
 
 ## 1. 단계 구성: 7단계, 20주
 
-**1-1. 이 저장소는 Kotlin 문법에서 Spring Boot 운영 주제까지 7단계로 나눕니다.** 앞 단계의 코드가 다음 단계의 입력이 되도록 순서를 정했습니다. 1단계의 `enum class Direction`은 2단계 시뮬레이션에서 사용하고, 2~4단계의 풀이 기록은 6단계 API의 데이터가 됩니다.
+**1-1. 이 저장소는 Kotlin 문법에서 Spring Boot 운영 주제까지 7단계로 나눕니다.** 코딩 테스트용 알고리즘(2~4단계)은 C++, 백엔드(1, 6, 7단계)는 Kotlin으로 진행하고, 5단계에서 두 언어를 비교합니다. 2~4단계의 풀이 기록은 6단계 API의 데이터가 됩니다.
 
 | 단계 | 주차 | 시간 | 내용 | 결과물 | 상태 |
 | --- | --- | --- | --- | --- | --- |
@@ -30,7 +31,7 @@
 | [2. 알고리즘 I](stage-02-algorithm-basics/README.md) | 3~7주 | 100시간 | 0x00~0x0D 자료구조, BFS, DFS, 재귀, 백트래킹, 시뮬레이션 | 기본 120문제 풀이 | 목차 작성 |
 | [3. 알고리즘 II](stage-03-algorithm-techniques/README.md) | 8~12주 | 100시간 | 0x0E~0x15, 부록 A~C 정렬, DP, 그리디, 수학, 이분탐색, 해시 | 기본 132문제 풀이 | 목차 작성 |
 | [4. 알고리즘 III](stage-04-algorithm-advanced/README.md) | 13~15주 | 60시간 | 0x16~0x1F, 부록 D~E 트리, 그래프, 최단 경로, 문자열, DP 심화 | 기본 73문제 풀이 | 목차 작성 |
-| [5. Java와 Kotlin](stage-05-java-vs-kotlin/README.md) | 16주 | 20시간 | 문법 대응, 상호 운용, 바이트코드, Spring 관련 차이 | 비교 노트, 변환 실습 | 목차 작성 |
+| [5. C++과 Kotlin](stage-05-cpp-vs-kotlin/README.md) | 16주 | 20시간 | 문법 대응, 메모리 모델, STL과 컬렉션, 실행 성능, JVM과 Spring 준비 | 비교 노트, 성능 측정 | 목차 작성 |
 | [6. Spring Boot](stage-06-spring-boot/README.md) | 17~18주 | 40시간 | 프로젝트 구성, DI, REST, JPA, 테스트 | 풀이 기록 API | 목차 작성 |
 | [7. Spring Boot 심화](stage-07-spring-boot-deep/README.md) | 19~20주 | 40시간 | 트랜잭션, N+1, 동적 쿼리, 보안, 코루틴, 캐시, 운영 | 풀이 기록 API 확장 | 목차 작성 |
 
@@ -43,19 +44,19 @@
 | 순서 | 구성 요소 | 위치 |
 | --- | --- | --- |
 | 1 | 그림 | `stage-XX/images/*.svg` |
-| 2 | 설명과 Java 비교 | `stage-XX/lessons/*.md` |
-| 3 | 예제 코드 | `stage-XX/src/main/kotlin` |
-| 4 | 예제 검증 테스트 | `stage-XX/src/test/kotlin` |
+| 2 | 설명과 언어 비교 | `stage-XX/lessons/*.md` |
+| 3 | 예제 코드 | Kotlin `src/main/kotlin`, C++ `src/main/cpp` |
+| 4 | 예제 검증 테스트 | Kotlin `src/test/kotlin`, C++ `src/test/cpp` |
 | 5 | 퀴즈와 흔한 실수 | 각 레슨 문서 하단 |
 | 6 | BOJ 문제 | 각 레슨 문서의 연습 문제 표 |
 
-**2-2. 알고리즘 문제는 저장소 테스트로 먼저 채점하고 BOJ에 제출합니다.** BOJ는 2026-04-19에 서비스 종료 공지를 게시했습니다. BOJ 접속이 불가능해도 저장소 채점은 동작합니다. 절차는 [2단계 README의 3절](stage-02-algorithm-basics/README.md#3-풀이-작성-절차-저장소-채점-후-boj-제출)에 있습니다.
+**2-2. 알고리즘 문제는 C++로 풀고 저장소 테스트로 먼저 채점한 뒤 BOJ에 제출합니다.** BOJ는 2026-04-19에 서비스 종료 공지를 게시했습니다. BOJ 접속이 불가능해도 저장소 채점은 동작합니다. 절차는 [2단계 README의 3절](stage-02-algorithm-basics/README.md#3-풀이-작성-절차-저장소-채점-후-boj-제출)에 있습니다.
 
 **2-3. 풀이 현황은 사이트의 [문제 현황](problems.md) 페이지에 표시됩니다.** 저장소 채점을 통과한 문제는 자동으로 체크됩니다. BOJ에서 맞은 문제는 [accepted.txt](accepted.txt)에 번호를 한 줄씩 추가하면 BOJ 맞음으로 체크됩니다. BOJ 공식 API가 없고 solved.ac API는 자동 요청을 403으로 거부하므로 BOJ 결과는 수동으로 기록합니다.
 
-## 3. 실행 방법: JDK 17 이상과 Gradle Wrapper
+## 3. 실행 방법: JDK 17 이상, C++17 컴파일러, Gradle Wrapper
 
-**3-1. JDK 17 이상이 필요합니다.** Gradle은 Wrapper(`./gradlew`)로 실행하므로 별도 설치가 필요하지 않습니다.
+**3-1. JDK 17 이상과 C++17 컴파일러가 필요합니다.** Gradle은 Wrapper(`./gradlew`)로 실행하므로 별도 설치가 필요하지 않습니다. C++ 풀이는 테스트 실행 중 `c++ -std=c++17 -O2`로 컴파일합니다. 컴파일러는 macOS에서 Apple clang, Linux에서 g++입니다. Apple clang에는 `<bits/stdc++.h>`가 없으므로 저장소의 대체 헤더(`judge/cpp-include`)를 함께 전달합니다.
 
 ```bash
 ./gradlew test
@@ -70,6 +71,7 @@
 | Kotlin | 2.4.21 | 2026-11-27 |
 | Gradle | 9.9.2 | 2026-11-27 |
 | JUnit | 6.1.3 | 2026-11-27 |
+| C++ | C++17, 로컬 Apple clang 21.0.0, CI g++ | 2026-11-29 |
 | Spring Boot (6~7단계 예정) | 4.2.0 | 2026-11-27 start.spring.io 기본값 |
 | VitePress (학습 사이트) | 1.6.4 | 2026-11-27 |
 
@@ -95,15 +97,15 @@ Kotlin_foundation/
 ├── .vitepress/                     # 사이트 설정, 테마, 문제집 데이터(problems.json)
 ├── .github/workflows/site.yml      # 채점 후 GitHub Pages 배포
 ├── images/roadmap.svg
-├── judge/                          # 공용 채점 모듈 (입출력 케이스 비교)
+├── judge/                          # 공용 채점 모듈 (Kotlin, C++ 입출력 케이스 비교, bits/stdc++.h 대체 헤더)
 ├── stage-01-kotlin-basics/         # Gradle 모듈: 레슨 문서, 그림, 예제, 테스트
 │   ├── lessons/01~08 *.md
 │   ├── images/*.svg
 │   └── src/{main,test}/kotlin
-├── stage-02-algorithm-basics/      # README, 그림 (풀이 시작 시 Gradle 모듈 추가)
+├── stage-02-algorithm-basics/      # C++ 템플릿, 예제, 채점 케이스 (src/main/cpp, src/test/cpp)
 ├── stage-03-algorithm-techniques/
 ├── stage-04-algorithm-advanced/
-├── stage-05-java-vs-kotlin/
+├── stage-05-cpp-vs-kotlin/
 ├── stage-06-spring-boot/
 └── stage-07-spring-boot-deep/
 ```
@@ -125,5 +127,5 @@ Kotlin_foundation/
 | --- | --- | --- |
 | 1단계 레슨 01~04 학습, BOJ 20문제 | 2026-12-06 | 학습자 |
 | 1단계 레슨 05~08 학습, BOJ 7문제 | 2026-12-13 | 학습자 |
-| 2단계 Gradle 모듈 추가, 0x03~0x08 풀이 | 2026-12-20 | 학습자 |
+| 2단계 0x03~0x08 C++ 풀이 | 2026-12-20 | 학습자 |
 | BOJ 종료 일정 확인, 대체 제출처 결정 | 미정 | 학습자 |

@@ -40,12 +40,19 @@ export default {
     for (const module of fs.readdirSync(root)) {
       const xml = path.join(root, module, 'build/test-results/test/TEST-JudgeTest.xml')
       if (fs.existsSync(xml)) parseJudgeXml(fs.readFileSync(xml, 'utf8'), judged)
-      const boj = path.join(root, module, 'src/main/kotlin/boj')
-      if (!fs.existsSync(boj)) continue
-      for (const pkg of fs.readdirSync(boj)) {
-        const id = Number(pkg.replace(/^p/, ''))
-        if (Number.isInteger(id) && fs.existsSync(path.join(boj, pkg, 'Main.kt'))) {
-          solutions[id] = `${module}/src/main/kotlin/boj/${pkg}/Main.kt`
+      // Kotlin 풀이 boj/p<번호>/Main.kt (1단계), C++ 풀이 boj/p<번호>.cpp (2~4단계)
+      const kt = path.join(root, module, 'src/main/kotlin/boj')
+      if (fs.existsSync(kt)) {
+        for (const pkg of fs.readdirSync(kt)) {
+          const id = Number(pkg.replace(/^p/, ''))
+          if (Number.isInteger(id) && fs.existsSync(path.join(kt, pkg, 'Main.kt'))) solutions[id] = `${module}/src/main/kotlin/boj/${pkg}/Main.kt`
+        }
+      }
+      const cpp = path.join(root, module, 'src/main/cpp/boj')
+      if (fs.existsSync(cpp)) {
+        for (const file of fs.readdirSync(cpp)) {
+          const id = Number(file.replace(/^p(\d+)\.cpp$/, '$1'))
+          if (Number.isInteger(id)) solutions[id] = `${module}/src/main/cpp/boj/${file}`
         }
       }
     }

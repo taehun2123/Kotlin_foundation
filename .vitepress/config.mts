@@ -31,18 +31,18 @@ const stageSidebar = (): DefaultTheme.SidebarItem[] =>
 export default defineConfig({
   lang: 'ko-KR',
   title: 'Kotlin_foundation',
-  description: 'Kotlin 기초, 실전 알고리즘 패턴, Java 비교, Spring Boot 20주 학습',
+  description: 'Kotlin 기초, C++ 알고리즘 패턴, C++과 Kotlin 비교, Spring Boot 20주 학습',
   base: '/Kotlin_foundation/',
   // README.md는 index.md에 포함되므로 별도 페이지에서 제외
-  srcExclude: ['README.md', 'AGENTS.md', 'CLAUDE.md', '**/build/**', '**/node_modules/**'],
+  srcExclude: ['README.md', 'AGENTS.md', 'CLAUDE.md', '**/build/**', '**/node_modules/**', '.claude/**'],
   markdown: {
     anchor: { slugify },
     config(md) {
-      // 소스 코드 링크(.kt 등)는 사이트에 없는 파일이므로 GitHub 파일 보기로 변경
+      // 소스 코드 링크(.kt, .cpp 등)는 사이트에 없는 파일이므로 GitHub 파일 보기로 변경
       const render = md.renderer.rules.link_open ?? ((t, i, o, _e, self) => self.renderToken(t, i, o))
       md.renderer.rules.link_open = (tokens, idx, options, env, self) => {
         const href = tokens[idx].attrGet('href')
-        if (href && !/^[a-z]+:/i.test(href) && /\.(kt|kts|java|in|out|txt)$/.test(href)) {
+        if (href && !/^[a-z]+:/i.test(href) && /\.(kt|kts|java|cpp|hpp|h|in|out|txt)$/.test(href)) {
           const file = path.posix.normalize(path.posix.join(path.posix.dirname(env.relativePath), href))
           tokens[idx].attrSet('href', `${REPO}/blob/main/${file}`)
         }

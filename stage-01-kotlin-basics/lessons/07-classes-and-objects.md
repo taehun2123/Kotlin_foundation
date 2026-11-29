@@ -13,7 +13,7 @@
 > | `enum class` | 방향, 상태 | enum |
 > | `sealed interface` | 결과 타입 분기 | Java 17 sealed interface |
 >
-> **다음 작업**: 그림의 `Direction` 회전 순서를 2단계 시뮬레이션에서 그대로 사용하십시오.
+> **다음 작업**: 그림의 `Direction` 회전 순서는 2단계 C++ 시뮬레이션의 방향 배열에서도 같습니다.
 
 ![클래스 선언과 컴파일러가 생성하는 기능](../images/07-class-kinds.svg)
 

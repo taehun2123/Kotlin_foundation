@@ -60,7 +60,7 @@ print(sb)
 
 ## 4. 빠른 입출력 템플릿
 
-**4-1. 2~4단계 풀이는 아래 템플릿에서 시작합니다.** 예제 [`lesson08/sum/Main.kt`](../src/main/kotlin/lesson08/sum/Main.kt)와 같은 구조입니다.
+**4-1. Kotlin으로 코딩 테스트를 볼 때 아래 템플릿에서 시작합니다.** 2~4단계 알고리즘은 C++로 진행하며, C++ 입출력 방식은 2단계 레슨에서 설명합니다. 예제 [`lesson08/sum/Main.kt`](../src/main/kotlin/lesson08/sum/Main.kt)와 같은 구조입니다.
 
 ```kotlin
 import java.io.BufferedReader
