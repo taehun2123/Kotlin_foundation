@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-labelledby="title">
+  <title id="title">GET /solves/99 요청에서 SolveNotFoundException이 404 ProblemDetail 응답으로 변환되는 경로</title>
+  <style>
+    .t { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #1F2937; }
+    .s { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #6B7280; }
+    .m { font-family: 'JetBrains Mono', Menlo, Consolas, monospace; fill: #1F2937; }
+    .step { fill: #EAF5E3; stroke: #4E9A2E; stroke-width: 1.4; }
+    .io { fill: #F3F4F6; stroke: #9CA3AF; stroke-width: 1.4; }
+    .fail { fill: #FEF2F2; stroke: #DC2626; stroke-width: 1.4; }
+    .panel { fill: #F9FAFB; stroke: #E5E7EB; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4B5563"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="519" rx="14" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="24" y="40" class="t" font-size="19" font-weight="700">예외 처리 경로: GET /solves/99</text>
+
+  <!-- 호출 방향 -->
+  <rect x="24" y="64" width="200" height="50" rx="10" class="io"/>
+  <text x="40" y="94" class="m" font-size="13" font-weight="700">GET /solves/99</text>
+
+  <rect x="24" y="142" width="200" height="56" rx="10" class="step"/>
+  <text x="40" y="166" class="m" font-size="12" font-weight="700">SolveController</text>
+  <text x="40" y="186" class="m" font-size="11.5">get(99)</text>
+
+  <rect x="24" y="226" width="200" height="56" rx="10" class="step"/>
+  <text x="40" y="250" class="m" font-size="12" font-weight="700">SolveService</text>
+  <text x="40" y="270" class="m" font-size="11.5">find(99)</text>
+
+  <rect x="24" y="310" width="200" height="56" rx="10" class="step"/>
+  <text x="40" y="334" class="m" font-size="12" font-weight="700">SolveRepository</text>
+  <text x="40" y="354" class="m" font-size="11.5">findByIdOrNull: null</text>
+
+  <g stroke="#4B5563" stroke-width="1.5" marker-end="url(#arrow)">
+    <line x1="124" y1="114" x2="124" y2="138"/>
+    <line x1="124" y1="198" x2="124" y2="222"/>
+    <line x1="124" y1="282" x2="124" y2="306"/>
+  </g>
+
+  <!-- 예외 -->
+  <rect x="250" y="226" width="220" height="56" rx="10" class="fail"/>
+  <text x="266" y="250" class="m" font-size="11.5" font-weight="700" style="fill:#B91C1C">throw SolveNotFound</text>
+  <text x="266" y="270" class="m" font-size="11.5" style="fill:#B91C1C">Exception(99)</text>
+  <g stroke="#DC2626" stroke-width="1.5" stroke-dasharray="5 4" fill="none" marker-end="url(#arrowRed)">
+    <path d="M124,366 L124,384 L360,384 L360,286"/>
+    <path d="M360,226 L360,170 L250,170" marker-end="none"/>
+    <path d="M250,170 L250,170"/>
+  </g>
+  <text x="252" y="404" class="s" font-size="11.5">?: 연산자에서 예외 발생</text>
+  <text x="270" y="162" class="s" font-size="11.5">Controller 밖으로 전파</text>
+
+  <!-- 처리 방향 -->
+  <rect x="250" y="64" width="220" height="80" rx="10" class="io"/>
+  <text x="266" y="88" class="m" font-size="12" font-weight="700">DispatcherServlet</text>
+  <text x="266" y="108" class="s" font-size="11.5">ExceptionHandlerExceptionResolver</text>
+  <text x="266" y="128" class="s" font-size="11.5">예외 타입으로 핸들러 검색</text>
+  <line x1="250" y1="170" x2="250" y2="148" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrowRed)"/>
+
+  <rect x="24" y="420" width="446" height="78" rx="10" class="step"/>
+  <text x="40" y="444" class="m" font-size="12" font-weight="700">ApiExceptionHandler.handleNotFound</text>
+  <text x="40" y="464" class="m" font-size="11.5">ProblemDetail.forStatusAndDetail(404, ...)</text>
+  <text x="40" y="484" class="s" font-size="11.5">title = "풀이 기록 없음"</text>
+  <path d="M470,104 L486,104 L486,459 L474,459" stroke="#4B5563" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- 응답 -->
+  <rect x="510" y="64" width="426" height="112" rx="10" class="io"/>
+  <text x="526" y="86" class="s" font-size="11.5">handleNotFound 반환값의 직렬화 결과</text>
+  <text x="526" y="108" class="m" font-size="12.5" font-weight="700" style="fill:#B91C1C">404  application/problem+json</text>
+  <text x="526" y="130" class="m" font-size="11.5">{"detail":"id 99 풀이 기록이 없습니다.",</text>
+  <text x="526" y="148" class="m" font-size="11.5"> "status":404,</text>
+  <text x="526" y="166" class="m" font-size="11.5"> "title":"풀이 기록 없음"}</text>
+
+  <!-- 표 -->
+  <rect x="510" y="194" width="426" height="304" rx="10" class="panel"/>
+  <text x="526" y="220" class="t" font-size="14" font-weight="700">상속한 ResponseEntityExceptionHandler 처리 대상</text>
+  <g font-size="11.5">
+    <text x="526" y="250" class="s" font-weight="700">요청 예</text>
+    <text x="736" y="250" class="s" font-weight="700">예외</text>
+    <text x="900" y="250" class="s" font-weight="700" text-anchor="end">상태</text>
+    <line x1="526" y1="260" x2="920" y2="260" stroke="#E5E7EB"/>
+
+    <text x="526" y="284" class="t">필드 누락 본문</text><text x="736" y="284" class="m" font-size="10.5">MessageNotReadable</text><text x="920" y="284" class="m" text-anchor="end">400</text>
+    <text x="526" y="314" class="t">검증 실패 본문</text><text x="736" y="314" class="m" font-size="10.5">ArgumentNotValid</text><text x="920" y="314" class="m" text-anchor="end">400</text>
+    <text x="526" y="344" class="m" font-size="11">GET /solves/abc</text><text x="736" y="344" class="m" font-size="10.5">TypeMismatch</text><text x="920" y="344" class="m" text-anchor="end">400</text>
+    <text x="526" y="374" class="m" font-size="11">DELETE /stats/lectures</text><text x="736" y="374" class="m" font-size="10.5">MethodNotSupported</text><text x="920" y="374" class="m" text-anchor="end">405</text>
+    <text x="526" y="404" class="t">text/plain 본문</text><text x="736" y="404" class="m" font-size="10.5">MediaTypeNotSupported</text><text x="920" y="404" class="m" text-anchor="end">415</text>
+    <text x="526" y="434" class="m" font-size="11">GET /nothing</text><text x="736" y="434" class="m" font-size="10.5">NoResourceFound</text><text x="920" y="434" class="m" text-anchor="end">404</text>
+  </g>
+  <text x="526" y="468" class="s" font-size="11.5">예외 이름은 앞부분(Http, Method) 생략 표기</text>
+  <text x="526" y="488" class="s" font-size="11.5">응답 형식: 모두 application/problem+json</text>
+</svg>

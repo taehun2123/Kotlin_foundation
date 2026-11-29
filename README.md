@@ -12,7 +12,7 @@
 > | 기간 | 20주 (2026-11-30 ~ 2027-04-18) | 4개월 목표에 알고리즘 2주 연장 (2026-11-27 결정) |
 > | 학습 시간 | 400시간 | 주 20시간 × 20주 |
 > | 알고리즘 문제 | 325문제 (필수 216, 권장 109) | 문제집 전체 484문제 중 67.1% |
-> | 작성 완료 단계 | 1단계(레슨 8개, 테스트 58개), 2단계(레슨 12개, 테스트 68개), 3단계(레슨 11개, 테스트 71개), 4단계(레슨 12개, 테스트 53개) | 5, 6, 7단계 작성 중 |
+> | 작성 완료 단계 | 1단계(레슨 8개, 테스트 58개), 2단계(레슨 12개, 테스트 68개), 3단계(레슨 11개, 테스트 71개), 4단계(레슨 12개, 테스트 53개), 6단계(레슨 7개, 테스트 51개) | 5, 7단계 작성 중 |
 > | 학습 사이트 | [taehun2123.github.io/Kotlin_foundation](https://taehun2123.github.io/Kotlin_foundation/) | main 푸시마다 채점 후 자동 배포 |
 >
 > **다음 작업**: [1단계 레슨 01](stage-01-kotlin-basics/lessons/01-hello-kotlin.md)부터 진행하십시오.
@@ -32,7 +32,7 @@
 | [3. 알고리즘 II](stage-03-algorithm-techniques/README.md) | 8~12주 | 100시간 | 0x0E~0x15, 부록 A~C 정렬, DP, 그리디, 수학, 이분탐색, 해시 | 기본 132문제 풀이, 레슨 11개, 테스트 71개 | 작성 완료 |
 | [4. 알고리즘 III](stage-04-algorithm-advanced/README.md) | 13~15주 | 60시간 | 0x16~0x1F, 부록 D~E 트리, 그래프, 최단 경로, 문자열, DP 심화 | 기본 73문제 풀이, 레슨 12개, 테스트 53개 | 작성 완료 |
 | [5. C++과 Kotlin](stage-05-cpp-vs-kotlin/README.md) | 16주 | 20시간 | 문법 대응, 메모리 모델, STL과 컬렉션, 실행 성능, JVM과 Spring 준비 | 비교 노트, 성능 측정 | 목차 작성 |
-| [6. Spring Boot](stage-06-spring-boot/README.md) | 17~18주 | 40시간 | 프로젝트 구성, DI, REST, JPA, 테스트 | 풀이 기록 API | 목차 작성 |
+| [6. Spring Boot](stage-06-spring-boot/README.md) | 17~18주 | 40시간 | 프로젝트 구성, DI, REST, JPA, 테스트 | 풀이 기록 API, 레슨 7개, 테스트 51개 | 작성 완료 |
 | [7. Spring Boot 심화](stage-07-spring-boot-deep/README.md) | 19~20주 | 40시간 | 트랜잭션, N+1, 동적 쿼리, 보안, 코루틴, 캐시, 운영 | 풀이 기록 API 확장 | 목차 작성 |
 
 주차별 세부 일정과 문제 수 산정 근거는 [ROADMAP.md](ROADMAP.md)에 있습니다.
@@ -72,7 +72,7 @@
 | Gradle | 9.9.2 | 2026-11-27 |
 | JUnit | 6.1.3 | 2026-11-27 |
 | C++ | C++17, 로컬 Apple clang 21.0.0, CI g++ | 2026-11-29 |
-| Spring Boot (6~7단계 예정) | 4.2.0 | 2026-11-27 start.spring.io 기본값 |
+| Spring Boot (6~7단계) | 4.2.0 (Spring Framework 7.1.0, Hibernate 7.4.15, Jackson 3.1.8, H2 2.5.252) | 2026-11-29 |
 | VitePress (학습 사이트) | 1.6.4 | 2026-11-27 |
 
 IntelliJ IDEA에서는 프로젝트 폴더를 열고 `fun main()` 왼쪽의 실행 아이콘으로 각 예제를 실행하십시오.
@@ -106,7 +106,7 @@ Kotlin_foundation/
 ├── stage-03-algorithm-techniques/  # C++ 템플릿, 예제, 채점 케이스
 ├── stage-04-algorithm-advanced/
 ├── stage-05-cpp-vs-kotlin/
-├── stage-06-spring-boot/
+├── stage-06-spring-boot/           # 풀이 기록 API (Spring Boot, JPA, H2)
 └── stage-07-spring-boot-deep/
 ```
 

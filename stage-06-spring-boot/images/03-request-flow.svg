@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" role="img" aria-labelledby="title">
+  <title id="title">POST /solves 요청 1건이 응답 201이 되기까지의 6단계와 400 실패 경로</title>
+  <style>
+    .t { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #1F2937; }
+    .s { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #6B7280; }
+    .m { font-family: 'JetBrains Mono', Menlo, Consolas, monospace; fill: #1F2937; }
+    .step { fill: #EAF5E3; stroke: #4E9A2E; stroke-width: 1.4; }
+    .io { fill: #F3F4F6; stroke: #9CA3AF; stroke-width: 1.4; }
+    .fail { fill: #FEF2F2; stroke: #DC2626; stroke-width: 1.4; }
+    .num { fill: #4E9A2E; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4B5563"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="499" rx="14" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="24" y="40" class="t" font-size="19" font-weight="700">POST /solves 요청 1건의 처리 단계</text>
+
+  <!-- 요청 -->
+  <rect x="24" y="60" width="912" height="56" rx="10" class="io"/>
+  <text x="40" y="84" class="m" font-size="12.5" font-weight="700">POST /solves  Content-Type: application/json</text>
+  <text x="40" y="104" class="m" font-size="12">{"problemId":1926,"lecture":"0x09","category":"필수","result":"정답","minutes":30}</text>
+
+  <!-- 단계 -->
+  <g>
+    <rect x="24" y="146" width="140" height="132" rx="10" class="step"/>
+    <circle cx="44" cy="168" r="11" class="num"/><text x="44" y="172.5" class="t" font-size="12" font-weight="700" text-anchor="middle" style="fill:#FFFFFF">1</text>
+    <text x="62" y="173" class="t" font-size="13" font-weight="700">핸들러 선택</text>
+    <text x="36" y="200" class="s" font-size="11.5">DispatcherServlet</text>
+    <text x="36" y="220" class="s" font-size="11.5">POST, /solves 경로로</text>
+    <text x="36" y="240" class="m" font-size="11">SolveController</text>
+    <text x="36" y="258" class="m" font-size="11">.create 선택</text>
+
+    <rect x="180" y="146" width="140" height="132" rx="10" class="step"/>
+    <circle cx="200" cy="168" r="11" class="num"/><text x="200" y="172.5" class="t" font-size="12" font-weight="700" text-anchor="middle" style="fill:#FFFFFF">2</text>
+    <text x="218" y="173" class="t" font-size="13" font-weight="700">JSON 변환</text>
+    <text x="192" y="200" class="s" font-size="11.5">Jackson 3, Kotlin 모듈</text>
+    <text x="192" y="220" class="s" font-size="11.5">생략 필드는 기본값</text>
+    <text x="192" y="240" class="m" font-size="11">memo = null</text>
+    <text x="192" y="258" class="m" font-size="11">language = "C++17"</text>
+
+    <rect x="336" y="146" width="140" height="132" rx="10" class="step"/>
+    <circle cx="356" cy="168" r="11" class="num"/><text x="356" y="172.5" class="t" font-size="12" font-weight="700" text-anchor="middle" style="fill:#FFFFFF">3</text>
+    <text x="374" y="173" class="t" font-size="13" font-weight="700">입력 검증</text>
+    <text x="348" y="200" class="m" font-size="11">@Valid</text>
+    <text x="348" y="220" class="s" font-size="11.5">Hibernate Validator</text>
+    <text x="348" y="240" class="s" font-size="11.5">필드 제약 7개 검사</text>
+    <text x="348" y="258" class="s" font-size="11.5">@Min, @Pattern, @Size</text>
+
+    <rect x="492" y="146" width="140" height="132" rx="10" class="step"/>
+    <circle cx="512" cy="168" r="11" class="num"/><text x="512" y="172.5" class="t" font-size="12" font-weight="700" text-anchor="middle" style="fill:#FFFFFF">4</text>
+    <text x="530" y="173" class="t" font-size="13" font-weight="700">Controller</text>
+    <text x="504" y="200" class="m" font-size="11">service.create(</text>
+    <text x="504" y="220" class="m" font-size="11">  request)</text>
+    <text x="504" y="240" class="s" font-size="11.5">HTTP 처리만 담당</text>
+
+    <rect x="648" y="146" width="140" height="132" rx="10" class="step"/>
+    <circle cx="668" cy="168" r="11" class="num"/><text x="668" y="172.5" class="t" font-size="12" font-weight="700" text-anchor="middle" style="fill:#FFFFFF">5</text>
+    <text x="686" y="173" class="t" font-size="13" font-weight="700">Service, JPA</text>
+    <text x="660" y="200" class="s" font-size="11.5">Clock 시각으로</text>
+    <text x="660" y="220" class="s" font-size="11.5">Solve 엔티티 생성</text>
+    <text x="660" y="240" class="m" font-size="11">save()</text>
+    <text x="660" y="258" class="s" font-size="11.5">INSERT, id 할당</text>
+
+    <rect x="804" y="146" width="132" height="132" rx="10" class="step"/>
+    <circle cx="824" cy="168" r="11" class="num"/><text x="824" y="172.5" class="t" font-size="12" font-weight="700" text-anchor="middle" style="fill:#FFFFFF">6</text>
+    <text x="842" y="173" class="t" font-size="13" font-weight="700">응답 변환</text>
+    <text x="816" y="200" class="m" font-size="11">toResponse()</text>
+    <text x="816" y="220" class="s" font-size="11.5">SolveResponse를</text>
+    <text x="816" y="240" class="s" font-size="11.5">JSON으로 직렬화</text>
+    <text x="816" y="258" class="m" font-size="11">@ResponseStatus</text>
+  </g>
+  <g stroke="#4B5563" stroke-width="1.5" marker-end="url(#arrow)">
+    <line x1="94" y1="116" x2="94" y2="142"/>
+    <line x1="164" y1="212" x2="176" y2="212"/><line x1="320" y1="212" x2="332" y2="212"/>
+    <line x1="476" y1="212" x2="488" y2="212"/><line x1="632" y1="212" x2="644" y2="212"/>
+    <line x1="788" y1="212" x2="800" y2="212"/>
+    <line x1="870" y1="278" x2="870" y2="406"/>
+  </g>
+
+  <!-- 실패 경로 -->
+  <g stroke="#DC2626" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrowRed)">
+    <line x1="250" y1="278" x2="250" y2="316"/>
+    <line x1="406" y1="278" x2="406" y2="316"/>
+  </g>
+  <rect x="120" y="320" width="200" height="72" rx="10" class="fail"/>
+  <text x="136" y="344" class="t" font-size="13" font-weight="700" style="fill:#B91C1C">400 변환 실패</text>
+  <text x="136" y="364" class="m" font-size="11">Failed to read request</text>
+  <text x="136" y="382" class="s" font-size="11.5">필드 누락, null, JSON 문법 오류</text>
+
+  <rect x="336" y="320" width="240" height="72" rx="10" class="fail"/>
+  <text x="352" y="344" class="t" font-size="13" font-weight="700" style="fill:#B91C1C">400 검증 실패</text>
+  <text x="352" y="364" class="m" font-size="11">Invalid request content.</text>
+  <text x="352" y="382" class="s" font-size="11.5">errors: 필드별 메시지, Controller 미호출</text>
+
+  <!-- 응답 -->
+  <rect x="24" y="410" width="912" height="66" rx="10" class="io"/>
+  <text x="40" y="434" class="m" font-size="12.5" font-weight="700" style="fill:#3F7F24">201 Created  Content-Type: application/json</text>
+  <text x="40" y="456" class="m" font-size="11.5">{"id":1,"problemId":1926,"lecture":"0x09",...,"memo":null,"language":"C++17","createdAt":"2026-11-29T07:44:57.064771Z"}</text>
+</svg>

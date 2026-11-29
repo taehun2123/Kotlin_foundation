@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" role="img" aria-labelledby="title">
+  <title id="title">생성 빌드 파일의 Kotlin 설정 3종과 적용 결과</title>
+  <style>
+    .t { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #1F2937; }
+    .s { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #6B7280; }
+    .m { font-family: 'JetBrains Mono', Menlo, Consolas, monospace; fill: #1F2937; }
+    .src { fill: #F5F2FF; stroke: #7F52FF; stroke-width: 1.4; }
+    .cfg { fill: #EAF5E3; stroke: #4E9A2E; stroke-width: 1.4; }
+    .out { fill: #F9FAFB; stroke: #9CA3AF; stroke-width: 1.4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4B5563"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="469" rx="14" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="24" y="40" class="t" font-size="19" font-weight="700">Kotlin 설정 3종: 소스, 설정, 적용 결과</text>
+
+  <g font-size="13" font-weight="700" class="s">
+    <text x="24" y="76">Kotlin 소스</text>
+    <text x="352" y="76">build.gradle.kts 설정</text>
+    <text x="640" y="76">적용 결과 (javap, 실행 결과)</text>
+  </g>
+
+  <!-- 1행 plugin.spring -->
+  <rect x="24" y="88" width="290" height="100" rx="12" class="src"/>
+  <text x="40" y="116" class="m" font-size="12.5">@Service</text>
+  <text x="40" y="138" class="m" font-size="12.5">class SolveService(</text>
+  <text x="56" y="160" class="m" font-size="12.5">repository, clock)</text>
+  <text x="40" y="180" class="s" font-size="11.5">Kotlin 기본값: final 클래스</text>
+
+  <rect x="352" y="88" width="250" height="100" rx="12" class="cfg"/>
+  <text x="368" y="116" class="m" font-size="13" font-weight="700" style="fill:#3F7F24">kotlin("plugin.spring")</text>
+  <text x="368" y="140" class="t" font-size="12.5">컴파일 시점, allOpen spring 프리셋</text>
+  <text x="368" y="162" class="s" font-size="11.5">@Component, @Transactional 등 6종</text>
+  <text x="368" y="180" class="s" font-size="11.5">메타 어노테이션 포함</text>
+
+  <rect x="640" y="88" width="296" height="100" rx="12" class="out"/>
+  <text x="656" y="116" class="m" font-size="12.5">public class SolveService</text>
+  <text x="656" y="140" class="t" font-size="12.5">final 제거, CGLIB 하위 클래스 생성 가능</text>
+  <text x="656" y="162" class="s" font-size="11.5">설정 제거 시 시작 오류</text>
+  <text x="656" y="180" class="m" font-size="11">may not be final</text>
+
+  <!-- 2행 plugin.jpa -->
+  <rect x="24" y="210" width="290" height="100" rx="12" class="src"/>
+  <text x="40" y="238" class="m" font-size="12.5">@Entity</text>
+  <text x="40" y="260" class="m" font-size="12.5">class Solve(</text>
+  <text x="56" y="282" class="m" font-size="12.5">val problemId: Int, ...)</text>
+  <text x="40" y="302" class="s" font-size="11.5">주 생성자만 있음, final 클래스</text>
+
+  <rect x="352" y="210" width="250" height="100" rx="12" class="cfg"/>
+  <text x="368" y="238" class="m" font-size="13" font-weight="700" style="fill:#3F7F24">kotlin("plugin.jpa")</text>
+  <text x="368" y="262" class="t" font-size="12.5">컴파일 시점, noArg, allOpen</text>
+  <text x="368" y="284" class="s" font-size="11.5">jpa 프리셋: Entity, Embeddable,</text>
+  <text x="368" y="302" class="s" font-size="11.5">MappedSuperclass (Kotlin 2.4.21)</text>
+
+  <rect x="640" y="210" width="296" height="100" rx="12" class="out"/>
+  <text x="656" y="238" class="m" font-size="12.5">public class Solve</text>
+  <text x="656" y="260" class="m" font-size="12.5">public Solve()</text>
+  <text x="656" y="284" class="t" font-size="12.5">인자 없는 생성자 추가, 프록시 생성 가능</text>
+  <text x="656" y="302" class="m" font-size="11">Solve$HibernateProxy</text>
+
+  <!-- 3행 jackson-module-kotlin -->
+  <rect x="24" y="332" width="290" height="114" rx="12" class="src"/>
+  <text x="40" y="360" class="m" font-size="12.5">data class SolveCreateRequest(</text>
+  <text x="56" y="382" class="m" font-size="12.5">val problemId: Int, ...,</text>
+  <text x="56" y="404" class="m" font-size="12.5">val language: String = "C++17")</text>
+  <text x="40" y="430" class="s" font-size="11.5">요청 본문에 language 생략</text>
+
+  <rect x="352" y="332" width="250" height="114" rx="12" class="cfg"/>
+  <text x="368" y="360" class="m" font-size="12.5" font-weight="700" style="fill:#3F7F24">jackson-module-kotlin</text>
+  <text x="368" y="384" class="t" font-size="12.5">실행 시점, Jackson 3 모듈</text>
+  <text x="368" y="406" class="s" font-size="11.5">좌표 tools.jackson.module</text>
+  <text x="368" y="426" class="s" font-size="11.5">Kotlin 기본값, null 불가 타입 반영</text>
+
+  <rect x="640" y="332" width="296" height="114" rx="12" class="out"/>
+  <text x="656" y="360" class="t" font-size="12.5" font-weight="700">모듈 있음</text>
+  <text x="656" y="382" class="m" font-size="12.5">language = "C++17"</text>
+  <text x="656" y="408" class="t" font-size="12.5" font-weight="700" style="fill:#B91C1C">모듈 없음</text>
+  <text x="656" y="430" class="m" font-size="11.5">ValueInstantiationException</text>
+
+  <g stroke="#4B5563" stroke-width="1.6" marker-end="url(#arrow)">
+    <line x1="314" y1="138" x2="348" y2="138"/><line x1="602" y1="138" x2="636" y2="138"/>
+    <line x1="314" y1="260" x2="348" y2="260"/><line x1="602" y1="260" x2="636" y2="260"/>
+    <line x1="314" y1="389" x2="348" y2="389"/><line x1="602" y1="389" x2="636" y2="389"/>
+  </g>
+</svg>

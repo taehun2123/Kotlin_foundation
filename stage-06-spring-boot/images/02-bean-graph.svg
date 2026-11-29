@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" role="img" aria-labelledby="title">
+  <title id="title">애플리케이션 컨텍스트 시작 시 Bean 정의 등록과 생성자 주입 관계</title>
+  <style>
+    .t { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #1F2937; }
+    .s { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #6B7280; }
+    .m { font-family: 'JetBrains Mono', Menlo, Consolas, monospace; fill: #1F2937; }
+    .bean { fill: #EAF5E3; stroke: #4E9A2E; stroke-width: 1.4; }
+    .auto { fill: #F3F4F6; stroke: #9CA3AF; stroke-width: 1.4; }
+    .panel { fill: #F9FAFB; stroke: #E5E7EB; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4B5563"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="499" rx="14" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="24" y="40" class="t" font-size="19" font-weight="700">컨텍스트 시작: Bean 정의 등록 후 의존 대상부터 생성</text>
+
+  <!-- 1단계: 등록 -->
+  <rect x="24" y="64" width="290" height="412" rx="12" class="panel"/>
+  <text x="40" y="92" class="t" font-size="15" font-weight="700">1. Bean 정의 등록</text>
+
+  <text x="40" y="124" class="t" font-size="13" font-weight="700">컴포넌트 스캔 (solvelog 패키지)</text>
+  <text x="48" y="146" class="m" font-size="11.5">@RestController</text><text x="250" y="146" class="s" font-size="12">2개</text>
+  <text x="48" y="166" class="m" font-size="11.5">@RestControllerAdvice</text><text x="250" y="166" class="s" font-size="12">1개</text>
+  <text x="48" y="186" class="m" font-size="11.5">@Service</text><text x="250" y="186" class="s" font-size="12">1개</text>
+  <text x="48" y="206" class="m" font-size="11.5">@Component</text><text x="250" y="206" class="s" font-size="12">2개</text>
+  <text x="48" y="226" class="m" font-size="11.5">@Configuration</text><text x="250" y="226" class="s" font-size="12">1개</text>
+
+  <text x="40" y="262" class="t" font-size="13" font-weight="700">속성 클래스 스캔</text>
+  <text x="48" y="284" class="m" font-size="11.5">@ConfigurationProperties</text>
+
+  <text x="40" y="320" class="t" font-size="13" font-weight="700">Spring Data JPA</text>
+  <text x="48" y="342" class="s" font-size="12">SolveRepository 인터페이스 구현 객체</text>
+
+  <text x="40" y="378" class="t" font-size="13" font-weight="700">자동 구성</text>
+  <text x="48" y="400" class="s" font-size="12">JsonMapper, DataSource, JPA 설정</text>
+
+  <text x="40" y="436" class="t" font-size="13" font-weight="700" style="fill:#B45309">프로파일 조건</text>
+  <text x="48" y="458" class="s" font-size="12">@Profile("import"): ImportRunner</text>
+
+  <!-- 2단계: 생성과 주입 -->
+  <text x="340" y="92" class="t" font-size="15" font-weight="700">2. 생성자 주입 관계 (화살표: 주입되는 Bean에서 주입받는 Bean 방향)</text>
+
+  <g text-anchor="middle">
+    <rect x="340" y="110" width="136" height="58" rx="10" class="bean"/>
+    <text x="408" y="134" class="m" font-size="12.5" font-weight="700">Clock</text>
+    <text x="408" y="154" class="s" font-size="11">ClockConfig.clock()</text>
+
+    <rect x="490" y="110" width="136" height="58" rx="10" class="bean"/>
+    <text x="558" y="134" class="m" font-size="12" font-weight="700">SolveRepository</text>
+    <text x="558" y="154" class="s" font-size="11">Spring Data 구현</text>
+
+    <rect x="640" y="110" width="136" height="58" rx="10" class="bean"/>
+    <text x="708" y="134" class="m" font-size="12" font-weight="700">ImportProperties</text>
+    <text x="708" y="154" class="s" font-size="11">application.properties</text>
+
+    <rect x="790" y="110" width="136" height="58" rx="10" class="auto"/>
+    <text x="858" y="134" class="m" font-size="12.5" font-weight="700">JsonMapper</text>
+    <text x="858" y="154" class="s" font-size="11">자동 구성</text>
+
+    <rect x="400" y="214" width="160" height="58" rx="10" class="bean"/>
+    <text x="480" y="238" class="m" font-size="12.5" font-weight="700">SolveService</text>
+    <text x="480" y="258" class="s" font-size="11">(repository, clock)</text>
+
+    <rect x="340" y="320" width="140" height="58" rx="10" class="bean"/>
+    <text x="410" y="344" class="m" font-size="12" font-weight="700">SolveController</text>
+    <text x="410" y="364" class="s" font-size="11">(service)</text>
+
+    <rect x="494" y="320" width="140" height="58" rx="10" class="bean"/>
+    <text x="564" y="344" class="m" font-size="12" font-weight="700">StatsController</text>
+    <text x="564" y="364" class="s" font-size="11">(service)</text>
+
+    <rect x="680" y="320" width="196" height="58" rx="10" class="bean"/>
+    <text x="778" y="344" class="m" font-size="12" font-weight="700">AcceptedImporter</text>
+    <text x="778" y="364" class="s" font-size="11">(properties, service, jsonMapper)</text>
+
+    <rect x="700" y="418" width="156" height="58" rx="10" class="bean" stroke-dasharray="6 4" style="stroke:#B45309"/>
+    <text x="778" y="442" class="m" font-size="12" font-weight="700">ImportRunner</text>
+    <text x="778" y="462" class="s" font-size="11">import 프로파일만 등록</text>
+  </g>
+
+  <g stroke="#4B5563" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
+    <line x1="420" y1="168" x2="456" y2="210"/>
+    <line x1="548" y1="168" x2="508" y2="210"/>
+    <line x1="450" y1="272" x2="418" y2="316"/>
+    <line x1="510" y1="272" x2="552" y2="316"/>
+    <line x1="560" y1="256" x2="702" y2="318"/>
+    <line x1="720" y1="168" x2="760" y2="316"/>
+    <line x1="850" y1="168" x2="810" y2="316"/>
+    <line x1="778" y1="378" x2="778" y2="414"/>
+  </g>
+  <text x="340" y="444" class="s" font-size="12">주 생성자가 1개이면</text>
+  <text x="340" y="464" class="s" font-size="12">@Autowired 없이 주입</text>
+</svg>

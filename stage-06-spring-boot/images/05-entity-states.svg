@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" role="img" aria-labelledby="title">
+  <title id="title">Solve 엔티티의 상태 변화, SQL 실행 시점, 지연 로딩 프록시 조회</title>
+  <style>
+    .t { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #1F2937; }
+    .s { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #6B7280; }
+    .m { font-family: 'JetBrains Mono', Menlo, Consolas, monospace; fill: #1F2937; }
+    .state { fill: #EAF5E3; stroke: #4E9A2E; stroke-width: 1.4; }
+    .plain { fill: #F3F4F6; stroke: #9CA3AF; stroke-width: 1.4; }
+    .proxy { fill: #F5F2FF; stroke: #7F52FF; stroke-width: 1.4; }
+    .panel { fill: #F9FAFB; stroke: #E5E7EB; }
+    .sql { fill: #2563EB; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4B5563"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="499" rx="14" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="24" y="40" class="t" font-size="19" font-weight="700">Solve 엔티티 상태 변화와 SQL 실행 시점</text>
+  <text x="936" y="40" class="s" font-size="12" text-anchor="end">파란 글자: 실행되는 SQL</text>
+
+  <!-- 상태 -->
+  <rect x="24" y="74" width="200" height="84" rx="12" class="plain"/>
+  <text x="40" y="100" class="t" font-size="15" font-weight="700">비영속</text>
+  <text x="40" y="124" class="m" font-size="11.5">Solve(1926, "0x09", ...)</text>
+  <text x="40" y="144" class="m" font-size="11.5">id = null</text>
+
+  <rect x="380" y="74" width="220" height="84" rx="12" class="state"/>
+  <text x="396" y="100" class="t" font-size="15" font-weight="700">영속</text>
+  <text x="396" y="124" class="s" font-size="12">영속성 컨텍스트가 관리</text>
+  <text x="396" y="144" class="s" font-size="12">같은 id 조회는 같은 객체 반환</text>
+
+  <rect x="756" y="74" width="180" height="84" rx="12" class="plain"/>
+  <text x="772" y="100" class="t" font-size="15" font-weight="700">준영속</text>
+  <text x="772" y="124" class="s" font-size="12">트랜잭션 종료 후 객체</text>
+  <text x="772" y="144" class="s" font-size="12">필드 변경은 DB 미반영</text>
+
+  <rect x="380" y="226" width="220" height="70" rx="12" class="state"/>
+  <text x="396" y="252" class="t" font-size="14" font-weight="700">필드 변경 (변경 감지)</text>
+  <text x="396" y="276" class="m" font-size="11.5">solve.result = "정답"</text>
+
+  <rect x="24" y="226" width="200" height="70" rx="12" class="plain"/>
+  <text x="40" y="252" class="t" font-size="15" font-weight="700">삭제</text>
+  <text x="40" y="276" class="s" font-size="12">flush 전까지 삭제 예정 상태</text>
+
+  <!-- 전이 -->
+  <g stroke="#4B5563" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
+    <line x1="224" y1="104" x2="376" y2="104"/>
+    <line x1="600" y1="104" x2="752" y2="104"/>
+    <path d="M846,158 L846,196 L580,196 L580,162"/>
+    <line x1="460" y1="158" x2="460" y2="222"/>
+    <line x1="520" y1="226" x2="520" y2="162"/>
+    <path d="M380,150 L300,150 L300,261 L228,261"/>
+  </g>
+  <text x="300" y="86" class="m" font-size="11.5" text-anchor="middle">save(solve)</text>
+  <text x="300" y="124" class="m sql" font-size="11" text-anchor="middle">INSERT 즉시</text>
+  <text x="300" y="140" class="s" font-size="11" text-anchor="middle">IDENTITY, id 할당</text>
+
+  <text x="678" y="86" class="s" font-size="11.5" text-anchor="middle">트랜잭션 종료, clear()</text>
+
+  <text x="700" y="214" class="m" font-size="11.5" text-anchor="middle">findById(id)</text>
+  <text x="772" y="214" class="m sql" font-size="11" text-anchor="start">SELECT</text>
+
+  <text x="612" y="252" class="s" font-size="11.5">커밋, flush 시점</text>
+  <text x="612" y="272" class="m sql" font-size="11">UPDATE (save 호출 없음)</text>
+
+  <text x="236" y="196" class="m" font-size="11.5">delete(solve)</text>
+  <text x="236" y="216" class="m sql" font-size="11">DELETE (커밋 시)</text>
+
+  <!-- 프록시 -->
+  <rect x="24" y="318" width="912" height="160" rx="12" class="panel"/>
+  <text x="40" y="344" class="t" font-size="15" font-weight="700">지연 로딩 프록시: getReference(Solve::class.java, id)</text>
+
+  <rect x="40" y="362" width="250" height="64" rx="10" class="proxy"/>
+  <text x="56" y="386" class="m" font-size="12" font-weight="700">Solve$HibernateProxy</text>
+  <text x="56" y="408" class="s" font-size="12">초기화 전, SQL 없음</text>
+
+  <rect x="350" y="362" width="250" height="64" rx="10" class="proxy"/>
+  <text x="366" y="386" class="m" font-size="12" font-weight="700">ref.problemId 접근</text>
+  <text x="366" y="408" class="m sql" font-size="11">SELECT 1회, 초기화 완료</text>
+
+  <rect x="660" y="362" width="260" height="64" rx="10" class="plain"/>
+  <text x="676" y="386" class="t" font-size="12.5" font-weight="700">final 엔티티 (plugin.jpa 제외)</text>
+  <text x="676" y="408" class="s" font-size="12">프록시 없이 즉시 SELECT, Solve 반환</text>
+
+  <line x1="290" y1="394" x2="346" y2="394" stroke="#4B5563" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="40" y="454" class="s" font-size="12">프록시는 Solve를 상속한 하위 클래스입니다. 상속 조건: open 클래스, open 프로퍼티 (Kotlin 2.4.21 plugin.jpa 적용 결과)</text>
+</svg>

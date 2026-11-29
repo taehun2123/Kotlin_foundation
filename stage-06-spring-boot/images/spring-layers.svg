@@ -39,8 +39,8 @@
 
     <rect x="780" y="64" width="160" height="96" rx="12" class="ext"/>
     <text x="860" y="98" class="t" font-size="15" font-weight="700">DB</text>
-    <text x="860" y="120" class="s" font-size="12">H2 (테스트)</text>
-    <text x="860" y="138" class="s" font-size="12">PostgreSQL (실행)</text>
+    <text x="860" y="120" class="s" font-size="12">H2 (기본)</text>
+    <text x="860" y="138" class="s" font-size="12">PostgreSQL (프로파일)</text>
   </g>
   <g stroke="#4B5563" stroke-width="1.6" marker-end="url(#arrow)">
     <line x1="180" y1="100" x2="206" y2="100"/><line x1="370" y1="100" x2="396" y2="100"/>
@@ -63,10 +63,10 @@
 
   <rect x="335" y="226" width="290" height="180" rx="12" class="card"/>
   <text x="351" y="256" class="m" font-size="13" font-weight="700" style="fill:#6D28D9">kotlin("plugin.jpa")</text>
-  <text x="351" y="284" class="t" font-size="12.5">@Entity 클래스에 인자 없는</text>
-  <text x="351" y="306" class="t" font-size="12.5">생성자를 추가합니다.</text>
-  <text x="351" y="338" class="s" font-size="12">필요 이유: JPA는 기본 생성자로 객체를</text>
-  <text x="351" y="356" class="s" font-size="12">만든 뒤 필드 값을 채움</text>
+  <text x="351" y="284" class="t" font-size="12.5">@Entity 클래스에 인자 없는 생성자를</text>
+  <text x="351" y="306" class="t" font-size="12.5">추가하고 open으로 컴파일합니다.</text>
+  <text x="351" y="338" class="s" font-size="12">필요 이유: JPA 객체 생성, 지연 로딩</text>
+  <text x="351" y="356" class="s" font-size="12">프록시 상속 (Kotlin 2.4.21 기준)</text>
   <text x="351" y="382" class="s" font-size="12">적용 계층: Repository, 엔티티</text>
 
   <rect x="650" y="226" width="290" height="180" rx="12" class="card"/>
