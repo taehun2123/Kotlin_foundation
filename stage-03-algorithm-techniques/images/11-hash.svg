@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" role="img" aria-labelledby="title">
+  <title id="title">체이닝 해시 테이블: 키 6개를 버킷 8개에 배치하고 키 20을 조회하는 과정</title>
+  <style>
+    .t { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #1F2937; }
+    .s { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #6B7280; }
+    .m { font-family: 'JetBrains Mono', Menlo, Consolas, monospace; fill: #1F2937; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6B7280"/>
+    </marker>
+    <marker id="arrowb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="469" rx="14" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="24" y="40" class="t" font-size="19" font-weight="700">해시: 키를 버킷 번호로 변환 후 조회</text>
+  <text x="24" y="72" class="t" font-size="13.5">개념 모델: 버킷 8개, 버킷 번호 = key mod 8, 충돌 시 같은 버킷에 연결</text>
+  <text x="24" y="110" class="t" font-size="13" font-weight="700">추가 순서</text>
+  <rect x="110" y="90" width="60" height="30" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="140.0" y="110.04" class="m" font-size="14" text-anchor="middle">12</text>
+  <text x="140" y="140" class="m" font-size="12" text-anchor="middle">→ 4</text>
+  <rect x="180" y="90" width="60" height="30" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="210.0" y="110.04" class="m" font-size="14" text-anchor="middle">7</text>
+  <text x="210" y="140" class="m" font-size="12" text-anchor="middle">→ 7</text>
+  <rect x="250" y="90" width="60" height="30" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="280.0" y="110.04" class="m" font-size="14" text-anchor="middle">20</text>
+  <text x="280" y="140" class="m" font-size="12" text-anchor="middle">→ 4</text>
+  <rect x="320" y="90" width="60" height="30" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="350.0" y="110.04" class="m" font-size="14" text-anchor="middle">33</text>
+  <text x="350" y="140" class="m" font-size="12" text-anchor="middle">→ 1</text>
+  <rect x="390" y="90" width="60" height="30" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="420.0" y="110.04" class="m" font-size="14" text-anchor="middle">15</text>
+  <text x="420" y="140" class="m" font-size="12" text-anchor="middle">→ 7</text>
+  <rect x="460" y="90" width="60" height="30" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="490.0" y="110.04" class="m" font-size="14" text-anchor="middle">4</text>
+  <text x="490" y="140" class="m" font-size="12" text-anchor="middle">→ 4</text>
+  <rect x="60" y="170" width="44" height="28" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+  <text x="82.0" y="188.68" class="m" font-size="13" text-anchor="middle">0</text>
+  <rect x="60" y="204" width="44" height="28" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+  <text x="82.0" y="222.68" class="m" font-size="13" text-anchor="middle">1</text>
+  <line x1="104" y1="218" x2="128" y2="218" stroke="#6B7280" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <rect x="130" y="204" width="52" height="28" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="156.0" y="222.68" class="m" font-size="13" text-anchor="middle">33</text>
+  <rect x="60" y="238" width="44" height="28" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+  <text x="82.0" y="256.68" class="m" font-size="13" text-anchor="middle">2</text>
+  <rect x="60" y="272" width="44" height="28" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+  <text x="82.0" y="290.68" class="m" font-size="13" text-anchor="middle">3</text>
+  <rect x="60" y="306" width="44" height="28" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+  <text x="82.0" y="324.68" class="m" font-size="13" text-anchor="middle">4</text>
+  <line x1="104" y1="320" x2="128" y2="320" stroke="#6B7280" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <rect x="130" y="306" width="52" height="28" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="156.0" y="324.68" class="m" font-size="13" text-anchor="middle">12</text>
+  <line x1="182" y1="320" x2="198" y2="320" stroke="#6B7280" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <rect x="200" y="306" width="52" height="28" rx="4" fill="#E7F6EC" stroke="#16A34A" stroke-width="1.2"/>
+  <text x="226.0" y="324.68" class="m" font-size="13" text-anchor="middle" font-weight="700">20</text>
+  <line x1="252" y1="320" x2="268" y2="320" stroke="#6B7280" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <rect x="270" y="306" width="52" height="28" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="296.0" y="324.68" class="m" font-size="13" text-anchor="middle">4</text>
+  <text x="344" y="325" class="t" font-size="12" style="fill:#DC2626">충돌 3개</text>
+  <rect x="60" y="340" width="44" height="28" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+  <text x="82.0" y="358.68" class="m" font-size="13" text-anchor="middle">5</text>
+  <rect x="60" y="374" width="44" height="28" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+  <text x="82.0" y="392.68" class="m" font-size="13" text-anchor="middle">6</text>
+  <rect x="60" y="408" width="44" height="28" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+  <text x="82.0" y="426.68" class="m" font-size="13" text-anchor="middle">7</text>
+  <line x1="104" y1="422" x2="128" y2="422" stroke="#6B7280" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <rect x="130" y="408" width="52" height="28" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="156.0" y="426.68" class="m" font-size="13" text-anchor="middle">7</text>
+  <line x1="182" y1="422" x2="198" y2="422" stroke="#6B7280" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <rect x="200" y="408" width="52" height="28" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="226.0" y="426.68" class="m" font-size="13" text-anchor="middle">15</text>
+  <text x="274" y="427" class="t" font-size="12" style="fill:#DC2626">충돌 2개</text>
+  <text x="60" y="462" class="s" font-size="12">버킷</text>
+  <rect x="560" y="160" width="376" height="270" rx="10" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1.2"/>
+  <text x="576" y="188" class="t" font-size="13.5" font-weight="700" style="fill:#16A34A">조회 20: 20 mod 8 = 4</text>
+  <text x="576" y="212" class="t" font-size="12.5">버킷 4의 연결 목록에서 12, 20 순서로 비교 (2회)</text>
+  <text x="576" y="248" class="t" font-size="12.5" font-weight="700">평균: 버킷당 원소 수가 상수 → O(1)</text>
+  <text x="576" y="272" class="t" font-size="12.5" style="fill:#DC2626">최악: 모든 키가 한 버킷 → O(N)</text>
+  <text x="576" y="308" class="t" font-size="13" font-weight="700">C++ unordered_map 사용 시 확인 사항</text>
+  <text x="576" y="332" class="t" font-size="12">키 타입에 std::hash 필요: pair, vector 키는 컴파일 오류</text>
+  <text x="576" y="354" class="t" font-size="12">m[key] 조회는 없는 키를 추가: count, find 사용</text>
+  <text x="576" y="376" class="t" font-size="12">순회 순서 보장 없음: 키 순서 출력은 map 사용</text>
+  <text x="576" y="410" class="s" font-size="11.5">libc++ 버킷 수 0, 2, 5, 11, 23 순서 증가 (로컬 측정), 모델과 다름</text>
+</svg>

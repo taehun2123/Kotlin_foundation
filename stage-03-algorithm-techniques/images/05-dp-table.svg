@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="title">
+  <title id="title">DP 테이블 채우기 순서: 1차원 최소 동전 개수와 2차원 격자 경로 합</title>
+  <style>
+    .t { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #1F2937; }
+    .s { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #6B7280; }
+    .m { font-family: 'JetBrains Mono', Menlo, Consolas, monospace; fill: #1F2937; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6B7280"/>
+    </marker>
+    <marker id="arrowb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="599" rx="14" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="24" y="40" class="t" font-size="19" font-weight="700">DP: 작은 부분 문제부터 테이블 채우기</text>
+  <text x="936" y="40" class="t" font-size="13" text-anchor="end" font-weight="700" style="fill:#2563EB">작성 순서: 테이블 정의, 점화식, 초기값</text>
+  <text x="24" y="80" class="t" font-size="14.5" font-weight="700">1차원: d[x] = 금액 x를 만드는 최소 동전 수, 동전 {1, 3, 4}</text>
+  <text x="24" y="102" class="m" font-size="12.5" style="fill:#2563EB">d[x] = min(d[x - 1], d[x - 3], d[x - 4]) + 1, 초기값 d[0] = 0</text>
+  <rect x="90" y="180" width="56" height="34" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <text x="118.0" y="202.4" class="m" font-size="15" text-anchor="middle" font-weight="700">0</text>
+  <text x="118" y="234" class="m" font-size="12" text-anchor="middle">d[0]</text>
+  <text x="118" y="254" class="s" font-size="11.5" text-anchor="middle">pre -</text>
+  <rect x="154" y="180" width="56" height="34" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="182.0" y="202.4" class="m" font-size="15" text-anchor="middle" font-weight="700">1</text>
+  <text x="182" y="234" class="m" font-size="12" text-anchor="middle">d[1]</text>
+  <text x="182" y="254" class="s" font-size="11.5" text-anchor="middle">pre 1</text>
+  <rect x="218" y="180" width="56" height="34" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="246.0" y="202.4" class="m" font-size="15" text-anchor="middle" font-weight="700">2</text>
+  <text x="246" y="234" class="m" font-size="12" text-anchor="middle">d[2]</text>
+  <text x="246" y="254" class="s" font-size="11.5" text-anchor="middle">pre 1</text>
+  <rect x="282" y="180" width="56" height="34" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <text x="310.0" y="202.4" class="m" font-size="15" text-anchor="middle" font-weight="700">1</text>
+  <text x="310" y="234" class="m" font-size="12" text-anchor="middle">d[3]</text>
+  <text x="310" y="254" class="s" font-size="11.5" text-anchor="middle">pre 3</text>
+  <rect x="346" y="180" width="56" height="34" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="374.0" y="202.4" class="m" font-size="15" text-anchor="middle" font-weight="700">1</text>
+  <text x="374" y="234" class="m" font-size="12" text-anchor="middle">d[4]</text>
+  <text x="374" y="254" class="s" font-size="11.5" text-anchor="middle">pre 4</text>
+  <rect x="410" y="180" width="56" height="34" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="438.0" y="202.4" class="m" font-size="15" text-anchor="middle" font-weight="700">2</text>
+  <text x="438" y="234" class="m" font-size="12" text-anchor="middle">d[5]</text>
+  <text x="438" y="254" class="s" font-size="11.5" text-anchor="middle">pre 1</text>
+  <rect x="474" y="180" width="56" height="34" rx="4" fill="#E7F6EC" stroke="#16A34A" stroke-width="1.2"/>
+  <text x="502.0" y="202.4" class="m" font-size="15" text-anchor="middle" font-weight="700">2</text>
+  <text x="502" y="234" class="m" font-size="12" text-anchor="middle">d[6]</text>
+  <text x="502" y="254" class="s" font-size="11.5" text-anchor="middle">pre 3</text>
+  <text x="24" y="202" class="t" font-size="13" font-weight="700">값</text>
+  <path d="M438,180 C438,162 502,162 498,178" fill="none" stroke="#9CA3AF" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path d="M310,180 C310,144 502,144 498,178" fill="none" stroke="#DC2626" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <path d="M246,180 C246,126 502,126 498,178" fill="none" stroke="#9CA3AF" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="90" y1="276" x2="530" y2="276" stroke="#2563EB" stroke-width="1.6" marker-end="url(#arrowb)"/>
+  <text x="90" y="296" class="t" font-size="12.5" style="fill:#2563EB">채우기 순서: x = 1, 2, ..., 6</text>
+  <text x="580" y="150" class="t" font-size="12.5" font-weight="700">d[6] 후보 (화살표 3개)</text>
+  <text x="580" y="172" class="m" font-size="12">d[5] + 1 = 3 (동전 1)</text>
+  <text x="580" y="192" class="m" font-size="12" font-weight="700" style="fill:#DC2626">d[3] + 1 = 2 (동전 3) 선택</text>
+  <text x="580" y="212" class="m" font-size="12">d[2] + 1 = 3 (동전 4)</text>
+  <text x="580" y="244" class="t" font-size="12.5">경로 추적: pre[6] = 3, pre[3] = 3</text>
+  <text x="580" y="266" class="t" font-size="12.5" font-weight="700">결과 동전 [3, 3], 2개</text>
+  <text x="580" y="290" class="t" font-size="12.5" style="fill:#DC2626">큰 동전 우선 선택: 4 + 1 + 1, 3개</text>
+  <text x="24" y="344" class="t" font-size="14.5" font-weight="700">2차원: d[i][j] = (0, 0)에서 (i, j)까지 경로 합 최댓값 (오른쪽, 아래 이동)</text>
+  <text x="24" y="366" class="m" font-size="12.5" style="fill:#2563EB">d[i][j] = grid[i][j] + max(d[i - 1][j], d[i][j - 1])</text>
+  <rect x="60" y="384" width="46" height="46" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+  <text x="83.0" y="412.4" class="m" font-size="15" text-anchor="middle">1</text>
+  <rect x="112" y="384" width="46" height="46" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+  <text x="135.0" y="412.4" class="m" font-size="15" text-anchor="middle">3</text>
+  <rect x="164" y="384" width="46" height="46" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+  <text x="187.0" y="412.4" class="m" font-size="15" text-anchor="middle">1</text>
+  <rect x="60" y="436" width="46" height="46" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+  <text x="83.0" y="464.4" class="m" font-size="15" text-anchor="middle">1</text>
+  <rect x="112" y="436" width="46" height="46" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+  <text x="135.0" y="464.4" class="m" font-size="15" text-anchor="middle">5</text>
+  <rect x="164" y="436" width="46" height="46" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+  <text x="187.0" y="464.4" class="m" font-size="15" text-anchor="middle">1</text>
+  <rect x="60" y="488" width="46" height="46" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+  <text x="83.0" y="516.4" class="m" font-size="15" text-anchor="middle">4</text>
+  <rect x="112" y="488" width="46" height="46" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+  <text x="135.0" y="516.4" class="m" font-size="15" text-anchor="middle">2</text>
+  <rect x="164" y="488" width="46" height="46" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+  <text x="187.0" y="516.4" class="m" font-size="15" text-anchor="middle">1</text>
+  <text x="135" y="556" class="m" font-size="12" text-anchor="middle">grid</text>
+  <rect x="330" y="384" width="46" height="46" rx="4" fill="#E7F6EC" stroke="#16A34A" stroke-width="1.2"/>
+  <text x="353.0" y="412.4" class="m" font-size="15" text-anchor="middle" font-weight="700">1</text>
+  <rect x="382" y="384" width="46" height="46" rx="4" fill="#E7F6EC" stroke="#16A34A" stroke-width="1.2"/>
+  <text x="405.0" y="412.4" class="m" font-size="15" text-anchor="middle" font-weight="700">4</text>
+  <rect x="434" y="384" width="46" height="46" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="457.0" y="412.4" class="m" font-size="15" text-anchor="middle">5</text>
+  <rect x="330" y="436" width="46" height="46" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="353.0" y="464.4" class="m" font-size="15" text-anchor="middle">2</text>
+  <rect x="382" y="436" width="46" height="46" rx="4" fill="#E7F6EC" stroke="#16A34A" stroke-width="1.2"/>
+  <text x="405.0" y="464.4" class="m" font-size="15" text-anchor="middle" font-weight="700">9</text>
+  <rect x="434" y="436" width="46" height="46" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="457.0" y="464.4" class="m" font-size="15" text-anchor="middle">10</text>
+  <rect x="330" y="488" width="46" height="46" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="353.0" y="516.4" class="m" font-size="15" text-anchor="middle">6</text>
+  <rect x="382" y="488" width="46" height="46" rx="4" fill="#E7F6EC" stroke="#16A34A" stroke-width="1.2"/>
+  <text x="405.0" y="516.4" class="m" font-size="15" text-anchor="middle" font-weight="700">11</text>
+  <rect x="434" y="488" width="46" height="46" rx="4" fill="#E7F6EC" stroke="#16A34A" stroke-width="1.2"/>
+  <text x="457.0" y="516.4" class="m" font-size="15" text-anchor="middle" font-weight="700">12</text>
+  <text x="405" y="556" class="m" font-size="12" text-anchor="middle">d</text>
+  <text x="580" y="400" class="m" font-size="12">d[1][1] = 5 + max(4, 2) = 9</text>
+  <text x="580" y="428" class="t" font-size="12.5" style="fill:#2563EB">채우기 순서: 행 우선</text>
+  <text x="580" y="448" class="t" font-size="12.5" style="fill:#2563EB">(위 칸, 왼쪽 칸을 먼저 완료)</text>
+  <text x="580" y="480" class="t" font-size="12.5" font-weight="700" style="fill:#16A34A">초록 칸: 최댓값 12의 경로</text>
+  <text x="580" y="500" class="m" font-size="12.5" font-weight="700" style="fill:#16A34A">1 → 3 → 5 → 2 → 1</text>
+  <text x="580" y="532" class="t" font-size="12.5">첫 행, 첫 열: 이전 칸이 1개뿐인 경계</text>
+</svg>

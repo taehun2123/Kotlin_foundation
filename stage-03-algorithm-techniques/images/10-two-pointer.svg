@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" role="img" aria-labelledby="title">
+  <title id="title">투 포인터로 합이 6 이하인 가장 긴 연속 구간을 찾는 과정</title>
+  <style>
+    .t { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #1F2937; }
+    .s { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #6B7280; }
+    .m { font-family: 'JetBrains Mono', Menlo, Consolas, monospace; fill: #1F2937; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6B7280"/>
+    </marker>
+    <marker id="arrowb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="499" rx="14" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="24" y="40" class="t" font-size="19" font-weight="700">투 포인터: 합이 6 이하인 가장 긴 구간</text>
+  <text x="936" y="40" class="m" font-size="13" text-anchor="end" style="fill:#2563EB">arr = [2, 1, 3, 4, 1, 1], limit = 6</text>
+  <text x="24" y="91" class="t" font-size="13" font-weight="700">단계 1</text>
+  <rect x="110" y="70" width="44" height="32" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="132.0" y="91.04" class="m" font-size="14" text-anchor="middle">2</text>
+  <rect x="160" y="70" width="44" height="32" rx="4" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1.2"/>
+  <text x="182.0" y="91.04" class="m" font-size="14" text-anchor="middle">1</text>
+  <rect x="210" y="70" width="44" height="32" rx="4" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1.2"/>
+  <text x="232.0" y="91.04" class="m" font-size="14" text-anchor="middle">3</text>
+  <rect x="260" y="70" width="44" height="32" rx="4" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1.2"/>
+  <text x="282.0" y="91.04" class="m" font-size="14" text-anchor="middle">4</text>
+  <rect x="310" y="70" width="44" height="32" rx="4" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1.2"/>
+  <text x="332.0" y="91.04" class="m" font-size="14" text-anchor="middle">1</text>
+  <rect x="360" y="70" width="44" height="32" rx="4" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1.2"/>
+  <text x="382.0" y="91.04" class="m" font-size="14" text-anchor="middle">1</text>
+  <text x="132" y="118" class="m" font-size="12" text-anchor="middle" font-weight="700">l=r</text>
+  <text x="430" y="91" class="t" font-size="12.5">r=0 추가, 합 2</text>
+  <text x="936" y="91" class="m" font-size="12.5" text-anchor="end" font-weight="700">best 1</text>
+  <text x="24" y="149" class="t" font-size="13" font-weight="700">단계 2</text>
+  <rect x="110" y="128" width="44" height="32" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="132.0" y="149.04" class="m" font-size="14" text-anchor="middle">2</text>
+  <rect x="160" y="128" width="44" height="32" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="182.0" y="149.04" class="m" font-size="14" text-anchor="middle">1</text>
+  <rect x="210" y="128" width="44" height="32" rx="4" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1.2"/>
+  <text x="232.0" y="149.04" class="m" font-size="14" text-anchor="middle">3</text>
+  <rect x="260" y="128" width="44" height="32" rx="4" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1.2"/>
+  <text x="282.0" y="149.04" class="m" font-size="14" text-anchor="middle">4</text>
+  <rect x="310" y="128" width="44" height="32" rx="4" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1.2"/>
+  <text x="332.0" y="149.04" class="m" font-size="14" text-anchor="middle">1</text>
+  <rect x="360" y="128" width="44" height="32" rx="4" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1.2"/>
+  <text x="382.0" y="149.04" class="m" font-size="14" text-anchor="middle">1</text>
+  <text x="132" y="176" class="m" font-size="12" text-anchor="middle" font-weight="700" style="fill:#DC2626">l</text>
+  <text x="182" y="176" class="m" font-size="12" text-anchor="middle" font-weight="700" style="fill:#2563EB">r</text>
+  <text x="430" y="149" class="t" font-size="12.5">r=1 추가, 합 3</text>
+  <text x="936" y="149" class="m" font-size="12.5" text-anchor="end" font-weight="700">best 2</text>
+  <text x="24" y="207" class="t" font-size="13" font-weight="700">단계 3</text>
+  <rect x="110" y="186" width="44" height="32" rx="4" fill="#E7F6EC" stroke="#16A34A" stroke-width="1.2"/>
+  <text x="132.0" y="207.04" class="m" font-size="14" text-anchor="middle">2</text>
+  <rect x="160" y="186" width="44" height="32" rx="4" fill="#E7F6EC" stroke="#16A34A" stroke-width="1.2"/>
+  <text x="182.0" y="207.04" class="m" font-size="14" text-anchor="middle">1</text>
+  <rect x="210" y="186" width="44" height="32" rx="4" fill="#E7F6EC" stroke="#16A34A" stroke-width="1.2"/>
+  <text x="232.0" y="207.04" class="m" font-size="14" text-anchor="middle">3</text>
+  <rect x="260" y="186" width="44" height="32" rx="4" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1.2"/>
+  <text x="282.0" y="207.04" class="m" font-size="14" text-anchor="middle">4</text>
+  <rect x="310" y="186" width="44" height="32" rx="4" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1.2"/>
+  <text x="332.0" y="207.04" class="m" font-size="14" text-anchor="middle">1</text>
+  <rect x="360" y="186" width="44" height="32" rx="4" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1.2"/>
+  <text x="382.0" y="207.04" class="m" font-size="14" text-anchor="middle">1</text>
+  <text x="132" y="234" class="m" font-size="12" text-anchor="middle" font-weight="700" style="fill:#DC2626">l</text>
+  <text x="232" y="234" class="m" font-size="12" text-anchor="middle" font-weight="700" style="fill:#2563EB">r</text>
+  <text x="430" y="207" class="t" font-size="12.5">r=2 추가, 합 6</text>
+  <text x="936" y="207" class="m" font-size="12.5" text-anchor="end" font-weight="700">best 3</text>
+  <text x="24" y="265" class="t" font-size="13" font-weight="700">단계 4</text>
+  <rect x="110" y="244" width="44" height="32" rx="4" fill="#FDECEC" stroke="#FCA5A5" stroke-width="1.2"/>
+  <text x="132.0" y="265.04" class="m" font-size="14" text-anchor="middle">2</text>
+  <rect x="160" y="244" width="44" height="32" rx="4" fill="#FDECEC" stroke="#FCA5A5" stroke-width="1.2"/>
+  <text x="182.0" y="265.04" class="m" font-size="14" text-anchor="middle">1</text>
+  <rect x="210" y="244" width="44" height="32" rx="4" fill="#FDECEC" stroke="#FCA5A5" stroke-width="1.2"/>
+  <text x="232.0" y="265.04" class="m" font-size="14" text-anchor="middle">3</text>
+  <rect x="260" y="244" width="44" height="32" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="282.0" y="265.04" class="m" font-size="14" text-anchor="middle">4</text>
+  <rect x="310" y="244" width="44" height="32" rx="4" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1.2"/>
+  <text x="332.0" y="265.04" class="m" font-size="14" text-anchor="middle">1</text>
+  <rect x="360" y="244" width="44" height="32" rx="4" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1.2"/>
+  <text x="382.0" y="265.04" class="m" font-size="14" text-anchor="middle">1</text>
+  <text x="282" y="292" class="m" font-size="12" text-anchor="middle" font-weight="700">l=r</text>
+  <text x="430" y="265" class="t" font-size="12.5">r=3 추가 합 10 &gt; 6: l 3칸 이동, 합 4</text>
+  <text x="936" y="265" class="m" font-size="12.5" text-anchor="end" font-weight="700">best 3</text>
+  <text x="24" y="323" class="t" font-size="13" font-weight="700">단계 5</text>
+  <rect x="110" y="302" width="44" height="32" rx="4" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1.2"/>
+  <text x="132.0" y="323.04" class="m" font-size="14" text-anchor="middle">2</text>
+  <rect x="160" y="302" width="44" height="32" rx="4" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1.2"/>
+  <text x="182.0" y="323.04" class="m" font-size="14" text-anchor="middle">1</text>
+  <rect x="210" y="302" width="44" height="32" rx="4" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1.2"/>
+  <text x="232.0" y="323.04" class="m" font-size="14" text-anchor="middle">3</text>
+  <rect x="260" y="302" width="44" height="32" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="282.0" y="323.04" class="m" font-size="14" text-anchor="middle">4</text>
+  <rect x="310" y="302" width="44" height="32" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="332.0" y="323.04" class="m" font-size="14" text-anchor="middle">1</text>
+  <rect x="360" y="302" width="44" height="32" rx="4" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1.2"/>
+  <text x="382.0" y="323.04" class="m" font-size="14" text-anchor="middle">1</text>
+  <text x="282" y="350" class="m" font-size="12" text-anchor="middle" font-weight="700" style="fill:#DC2626">l</text>
+  <text x="332" y="350" class="m" font-size="12" text-anchor="middle" font-weight="700" style="fill:#2563EB">r</text>
+  <text x="430" y="323" class="t" font-size="12.5">r=4 추가, 합 5</text>
+  <text x="936" y="323" class="m" font-size="12.5" text-anchor="end" font-weight="700">best 3</text>
+  <text x="24" y="381" class="t" font-size="13" font-weight="700">단계 6</text>
+  <rect x="110" y="360" width="44" height="32" rx="4" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1.2"/>
+  <text x="132.0" y="381.04" class="m" font-size="14" text-anchor="middle">2</text>
+  <rect x="160" y="360" width="44" height="32" rx="4" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1.2"/>
+  <text x="182.0" y="381.04" class="m" font-size="14" text-anchor="middle">1</text>
+  <rect x="210" y="360" width="44" height="32" rx="4" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1.2"/>
+  <text x="232.0" y="381.04" class="m" font-size="14" text-anchor="middle">3</text>
+  <rect x="260" y="360" width="44" height="32" rx="4" fill="#E7F6EC" stroke="#16A34A" stroke-width="1.2"/>
+  <text x="282.0" y="381.04" class="m" font-size="14" text-anchor="middle">4</text>
+  <rect x="310" y="360" width="44" height="32" rx="4" fill="#E7F6EC" stroke="#16A34A" stroke-width="1.2"/>
+  <text x="332.0" y="381.04" class="m" font-size="14" text-anchor="middle">1</text>
+  <rect x="360" y="360" width="44" height="32" rx="4" fill="#E7F6EC" stroke="#16A34A" stroke-width="1.2"/>
+  <text x="382.0" y="381.04" class="m" font-size="14" text-anchor="middle">1</text>
+  <text x="282" y="408" class="m" font-size="12" text-anchor="middle" font-weight="700" style="fill:#DC2626">l</text>
+  <text x="382" y="408" class="m" font-size="12" text-anchor="middle" font-weight="700" style="fill:#2563EB">r</text>
+  <text x="430" y="381" class="t" font-size="12.5">r=5 추가, 합 6</text>
+  <text x="936" y="381" class="m" font-size="12.5" text-anchor="end" font-weight="700">best 3</text>
+  <text x="24" y="430" class="t" font-size="14" font-weight="700">r 이동 6회, l 이동 3회: 합계 9 &lt;= 2N = 12, 전체 O(N)</text>
+  <text x="24" y="456" class="t" font-size="13">조건: 원소가 0 이상이면 구간 확장 시 합 증가, 축소 시 합 감소 (단조성)</text>
+  <text x="24" y="480" class="t" font-size="13" style="fill:#DC2626">음수 원소가 있으면 단조성이 성립하지 않아 오답 가능</text>
+</svg>

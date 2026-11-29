@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" role="img" aria-labelledby="title">
+  <title id="title">문자 코드 계산과 s = s + c, s += c 비교</title>
+  <style>
+    .t { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #1F2937; }
+    .s { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #6B7280; }
+    .m { font-family: 'JetBrains Mono', Menlo, Consolas, monospace; fill: #1F2937; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6B7280"/>
+    </marker>
+    <marker id="arrowb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="469" rx="14" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="24" y="40" class="t" font-size="19" font-weight="700">문자열 처리: 문자 코드 계산과 문자 추가 방식</text>
+  <text x="24" y="80" class="t" font-size="15" font-weight="700" style="fill:#2563EB">char와 int 변환</text>
+  <rect x="24" y="96" width="72" height="32" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="60.0" y="117.04" class="m" font-size="14" text-anchor="middle">'a'</text>
+  <text x="60" y="148" class="m" font-size="12" text-anchor="middle">ASCII 97</text>
+  <text x="60" y="168" class="t" font-size="12" text-anchor="middle">인덱스 0</text>
+  <rect x="112" y="96" width="72" height="32" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="148.0" y="117.04" class="m" font-size="14" text-anchor="middle">'b'</text>
+  <text x="148" y="148" class="m" font-size="12" text-anchor="middle">ASCII 98</text>
+  <text x="148" y="168" class="t" font-size="12" text-anchor="middle">인덱스 1</text>
+  <rect x="200" y="96" width="72" height="32" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="236.0" y="117.04" class="m" font-size="14" text-anchor="middle">'c'</text>
+  <text x="236" y="148" class="m" font-size="12" text-anchor="middle">ASCII 99</text>
+  <text x="236" y="168" class="t" font-size="12" text-anchor="middle">인덱스 2</text>
+  <rect x="288" y="96" width="72" height="32" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="324.0" y="117.04" class="m" font-size="14" text-anchor="middle">'d'</text>
+  <text x="324" y="148" class="m" font-size="12" text-anchor="middle">ASCII 100</text>
+  <text x="324" y="168" class="t" font-size="12" text-anchor="middle">인덱스 3</text>
+  <text x="380" y="118" class="m" font-size="13">... 'z' ASCII 122</text>
+  <text x="380" y="168" class="m" font-size="12" style="fill:#2563EB">인덱스 = c - 'a'</text>
+  <text x="560" y="104" class="m" font-size="13" font-weight="700" style="fill:#2563EB">'a' + 2</text>
+  <text x="720" y="104" class="m" font-size="13" font-weight="700">99</text>
+  <text x="770" y="104" class="s" font-size="12">char + int = int</text>
+  <text x="560" y="128" class="m" font-size="13" font-weight="700" style="fill:#2563EB">'c' - 'a'</text>
+  <text x="720" y="128" class="m" font-size="13" font-weight="700">2</text>
+  <text x="770" y="128" class="s" font-size="12">char - char = int</text>
+  <text x="560" y="152" class="m" font-size="13" font-weight="700" style="fill:#2563EB">char('a' + 2)</text>
+  <text x="720" y="152" class="m" font-size="13" font-weight="700">'c'</text>
+  <text x="770" y="152" class="s" font-size="12">char 변환 후 출력</text>
+  <text x="560" y="176" class="m" font-size="13" font-weight="700" style="fill:#2563EB">'7' - '0'</text>
+  <text x="720" y="176" class="m" font-size="13" font-weight="700">7</text>
+  <text x="770" y="176" class="s" font-size="12">숫자 값</text>
+  <text x="24" y="226" class="t" font-size="15" font-weight="700" style="fill:#2563EB">길이 N 문자열을 1문자씩 생성</text>
+  <rect x="24" y="242" width="440" height="200" rx="10" fill="#FDECEC" stroke="#DC2626" stroke-width="1.2"/>
+  <text x="40" y="268" class="t" font-size="13.5" font-weight="700" style="fill:#B91C1C">s = s + c 반복: 매번 새 string 생성</text>
+  <rect x="40" y="284" width="24" height="20" rx="4" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.2"/>
+  <text x="52.0" y="298.32" class="m" font-size="12" text-anchor="middle">a</text>
+  <text x="200" y="299" class="s" font-size="12">복사 0문자 + 추가 1</text>
+  <rect x="40" y="308" width="24" height="20" rx="4" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.2"/>
+  <text x="52.0" y="322.32" class="m" font-size="12" text-anchor="middle">a</text>
+  <rect x="68" y="308" width="24" height="20" rx="4" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.2"/>
+  <text x="80.0" y="322.32" class="m" font-size="12" text-anchor="middle">b</text>
+  <text x="200" y="323" class="s" font-size="12">복사 1문자 + 추가 1</text>
+  <rect x="40" y="332" width="24" height="20" rx="4" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.2"/>
+  <text x="52.0" y="346.32" class="m" font-size="12" text-anchor="middle">a</text>
+  <rect x="68" y="332" width="24" height="20" rx="4" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.2"/>
+  <text x="80.0" y="346.32" class="m" font-size="12" text-anchor="middle">b</text>
+  <rect x="96" y="332" width="24" height="20" rx="4" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.2"/>
+  <text x="108.0" y="346.32" class="m" font-size="12" text-anchor="middle">c</text>
+  <text x="200" y="347" class="s" font-size="12">복사 2문자 + 추가 1</text>
+  <rect x="40" y="356" width="24" height="20" rx="4" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.2"/>
+  <text x="52.0" y="370.32" class="m" font-size="12" text-anchor="middle">a</text>
+  <rect x="68" y="356" width="24" height="20" rx="4" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.2"/>
+  <text x="80.0" y="370.32" class="m" font-size="12" text-anchor="middle">b</text>
+  <rect x="96" y="356" width="24" height="20" rx="4" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.2"/>
+  <text x="108.0" y="370.32" class="m" font-size="12" text-anchor="middle">c</text>
+  <rect x="124" y="356" width="24" height="20" rx="4" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.2"/>
+  <text x="136.0" y="370.32" class="m" font-size="12" text-anchor="middle">d</text>
+  <text x="200" y="371" class="s" font-size="12">복사 3문자 + 추가 1</text>
+  <rect x="40" y="380" width="24" height="20" rx="4" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.2"/>
+  <text x="52.0" y="394.32" class="m" font-size="12" text-anchor="middle">a</text>
+  <rect x="68" y="380" width="24" height="20" rx="4" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.2"/>
+  <text x="80.0" y="394.32" class="m" font-size="12" text-anchor="middle">b</text>
+  <rect x="96" y="380" width="24" height="20" rx="4" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.2"/>
+  <text x="108.0" y="394.32" class="m" font-size="12" text-anchor="middle">c</text>
+  <rect x="124" y="380" width="24" height="20" rx="4" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.2"/>
+  <text x="136.0" y="394.32" class="m" font-size="12" text-anchor="middle">d</text>
+  <rect x="152" y="380" width="24" height="20" rx="4" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.2"/>
+  <text x="164.0" y="394.32" class="m" font-size="12" text-anchor="middle">e</text>
+  <text x="200" y="395" class="s" font-size="12">복사 4문자 + 추가 1</text>
+  <text x="40" y="432" class="t" font-size="12.5" font-weight="700">복사 합계 0 + 1 + ... + (N - 1) = N(N - 1) / 2, O(N^2)</text>
+  <rect x="492" y="242" width="444" height="200" rx="10" fill="#E7F6EC" stroke="#16A34A" stroke-width="1.2"/>
+  <text x="508" y="268" class="t" font-size="13.5" font-weight="700" style="fill:#15803D">s += c, push_back: 같은 버퍼에 추가</text>
+  <rect x="508" y="288" width="30" height="26" rx="4" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.2"/>
+  <text x="523.0" y="305.68" class="m" font-size="13" text-anchor="middle">a</text>
+  <rect x="542" y="288" width="30" height="26" rx="4" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.2"/>
+  <text x="557.0" y="305.68" class="m" font-size="13" text-anchor="middle">b</text>
+  <rect x="576" y="288" width="30" height="26" rx="4" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.2"/>
+  <text x="591.0" y="305.68" class="m" font-size="13" text-anchor="middle">c</text>
+  <rect x="610" y="288" width="30" height="26" rx="4" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.2"/>
+  <text x="625.0" y="305.68" class="m" font-size="13" text-anchor="middle">d</text>
+  <rect x="644" y="288" width="30" height="26" rx="4" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.2"/>
+  <text x="659.0" y="305.68" class="m" font-size="13" text-anchor="middle">e</text>
+  <rect x="678" y="288" width="30" height="26" rx="4" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1.2"/>
+  <text x="693.0" y="305.68" class="m" font-size="13" text-anchor="middle"></text>
+  <rect x="712" y="288" width="30" height="26" rx="4" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1.2"/>
+  <text x="727.0" y="305.68" class="m" font-size="13" text-anchor="middle"></text>
+  <rect x="746" y="288" width="30" height="26" rx="4" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1.2"/>
+  <text x="761.0" y="305.68" class="m" font-size="13" text-anchor="middle"></text>
+  <text x="788" y="306" class="s" font-size="12">빈 칸: 여유 용량</text>
+  <text x="508" y="344" class="t" font-size="12.5">용량 부족 시에만 버퍼 확장 (부록 B 동적 배열 방식)</text>
+  <text x="508" y="368" class="t" font-size="12.5">string은 수정 가능 객체, 변환 단계 없음</text>
+  <text x="508" y="432" class="t" font-size="12.5" font-weight="700">+= N회 전체 O(N), 추가 1회 분할 상환 O(1)</text>
+</svg>

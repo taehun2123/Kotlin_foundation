@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" role="img" aria-labelledby="title">
+  <title id="title">용량 2배 증가 동적 배열의 원소 추가 과정과 복사 횟수 비교</title>
+  <style>
+    .t { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #1F2937; }
+    .s { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #6B7280; }
+    .m { font-family: 'JetBrains Mono', Menlo, Consolas, monospace; fill: #1F2937; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6B7280"/>
+    </marker>
+    <marker id="arrowb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="499" rx="14" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="24" y="40" class="t" font-size="19" font-weight="700">동적 배열: 용량이 가득 차면 2배 배열로 복사</text>
+  <text x="24" y="86" class="t" font-size="12.5" font-weight="700">추가 1: 용량 1</text>
+  <rect x="220" y="68" width="20" height="24" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="230.0" y="83.96" class="m" font-size="11" text-anchor="middle">1</text>
+  <text x="24" y="144" class="t" font-size="12.5" font-weight="700">추가 2: 1개 복사, 용량 2</text>
+  <rect x="220" y="126" width="20" height="24" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <text x="230.0" y="141.96" class="m" font-size="11" text-anchor="middle">1</text>
+  <rect x="244" y="126" width="20" height="24" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="254.0" y="141.96" class="m" font-size="11" text-anchor="middle">2</text>
+  <text x="24" y="202" class="t" font-size="12.5" font-weight="700">추가 3: 2개 복사, 용량 4</text>
+  <rect x="220" y="184" width="20" height="24" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <text x="230.0" y="199.96" class="m" font-size="11" text-anchor="middle">1</text>
+  <rect x="244" y="184" width="20" height="24" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <text x="254.0" y="199.96" class="m" font-size="11" text-anchor="middle">2</text>
+  <rect x="268" y="184" width="20" height="24" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="278.0" y="199.96" class="m" font-size="11" text-anchor="middle">3</text>
+  <rect x="292" y="184" width="20" height="24" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+  <text x="302.0" y="199.96" class="m" font-size="11" text-anchor="middle"></text>
+  <text x="24" y="260" class="t" font-size="12.5" font-weight="700">추가 5: 4개 복사, 용량 8</text>
+  <rect x="220" y="242" width="20" height="24" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <text x="230.0" y="257.96" class="m" font-size="11" text-anchor="middle">1</text>
+  <rect x="244" y="242" width="20" height="24" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <text x="254.0" y="257.96" class="m" font-size="11" text-anchor="middle">2</text>
+  <rect x="268" y="242" width="20" height="24" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <text x="278.0" y="257.96" class="m" font-size="11" text-anchor="middle">3</text>
+  <rect x="292" y="242" width="20" height="24" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <text x="302.0" y="257.96" class="m" font-size="11" text-anchor="middle">4</text>
+  <rect x="316" y="242" width="20" height="24" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="326.0" y="257.96" class="m" font-size="11" text-anchor="middle">5</text>
+  <rect x="340" y="242" width="20" height="24" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+  <text x="350.0" y="257.96" class="m" font-size="11" text-anchor="middle"></text>
+  <rect x="364" y="242" width="20" height="24" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+  <text x="374.0" y="257.96" class="m" font-size="11" text-anchor="middle"></text>
+  <rect x="388" y="242" width="20" height="24" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+  <text x="398.0" y="257.96" class="m" font-size="11" text-anchor="middle"></text>
+  <text x="24" y="318" class="t" font-size="12.5" font-weight="700">추가 9: 8개 복사, 용량 16</text>
+  <rect x="220" y="300" width="20" height="24" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <text x="230.0" y="315.96" class="m" font-size="11" text-anchor="middle">1</text>
+  <rect x="244" y="300" width="20" height="24" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <text x="254.0" y="315.96" class="m" font-size="11" text-anchor="middle">2</text>
+  <rect x="268" y="300" width="20" height="24" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <text x="278.0" y="315.96" class="m" font-size="11" text-anchor="middle">3</text>
+  <rect x="292" y="300" width="20" height="24" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <text x="302.0" y="315.96" class="m" font-size="11" text-anchor="middle">4</text>
+  <rect x="316" y="300" width="20" height="24" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <text x="326.0" y="315.96" class="m" font-size="11" text-anchor="middle">5</text>
+  <rect x="340" y="300" width="20" height="24" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <text x="350.0" y="315.96" class="m" font-size="11" text-anchor="middle">6</text>
+  <rect x="364" y="300" width="20" height="24" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <text x="374.0" y="315.96" class="m" font-size="11" text-anchor="middle">7</text>
+  <rect x="388" y="300" width="20" height="24" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <text x="398.0" y="315.96" class="m" font-size="11" text-anchor="middle">8</text>
+  <rect x="412" y="300" width="20" height="24" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="422.0" y="315.96" class="m" font-size="11" text-anchor="middle">9</text>
+  <rect x="436" y="300" width="20" height="24" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+  <text x="446.0" y="315.96" class="m" font-size="11" text-anchor="middle"></text>
+  <rect x="460" y="300" width="20" height="24" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+  <text x="470.0" y="315.96" class="m" font-size="11" text-anchor="middle"></text>
+  <rect x="484" y="300" width="20" height="24" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+  <text x="494.0" y="315.96" class="m" font-size="11" text-anchor="middle"></text>
+  <rect x="508" y="300" width="20" height="24" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+  <text x="518.0" y="315.96" class="m" font-size="11" text-anchor="middle"></text>
+  <rect x="532" y="300" width="20" height="24" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+  <text x="542.0" y="315.96" class="m" font-size="11" text-anchor="middle"></text>
+  <rect x="556" y="300" width="20" height="24" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+  <text x="566.0" y="315.96" class="m" font-size="11" text-anchor="middle"></text>
+  <rect x="580" y="300" width="20" height="24" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+  <text x="590.0" y="315.96" class="m" font-size="11" text-anchor="middle"></text>
+  <rect x="220" y="370" width="16" height="16" rx="3" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <text x="242" y="383" class="t" font-size="12">복사한 원소</text>
+  <rect x="340" y="370" width="16" height="16" rx="3" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="362" y="383" class="t" font-size="12">새로 추가한 원소</text>
+  <rect x="500" y="370" width="16" height="16" rx="3" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+  <text x="522" y="383" class="t" font-size="12">빈 용량</text>
+  <text x="24" y="420" class="t" font-size="14" font-weight="700">N = 9: 복사 1 + 2 + 4 + 8 = 15회 &lt; 2N = 18회</text>
+  <text x="24" y="444" class="t" font-size="13">N회 추가의 복사 합계는 항상 2N 미만: 추가 1회 평균 O(1) (분할 상환)</text>
+  <text x="620" y="84" class="t" font-size="14" font-weight="700">누적 복사 횟수 (N = 1~9)</text>
+  <line x1="640" y1="380" x2="920" y2="380" stroke="#9CA3AF" stroke-width="1.2"/>
+  <line x1="640" y1="380" x2="640" y2="120" stroke="#9CA3AF" stroke-width="1.2"/>
+  <text x="632" y="384.0" class="s" font-size="11" text-anchor="end">0</text>
+  <line x1="640" y1="380.0" x2="920" y2="380.0" stroke="#F3F4F6" stroke-width="1"/>
+  <text x="632" y="304.0" class="s" font-size="11" text-anchor="end">12</text>
+  <line x1="640" y1="300.0" x2="920" y2="300.0" stroke="#F3F4F6" stroke-width="1"/>
+  <text x="632" y="224.0" class="s" font-size="11" text-anchor="end">24</text>
+  <line x1="640" y1="220.0" x2="920" y2="220.0" stroke="#F3F4F6" stroke-width="1"/>
+  <text x="632" y="144.0" class="s" font-size="11" text-anchor="end">36</text>
+  <line x1="640" y1="140.0" x2="920" y2="140.0" stroke="#F3F4F6" stroke-width="1"/>
+  <polyline points="654.0,380.0 685.0,373.3 716.0,360.0 747.0,340.0 778.0,313.3 809.0,280.0 840.0,240.0 871.0,193.3 902.0,140.0" fill="none" stroke="#DC2626" stroke-width="2"/>
+  <polyline points="654.0,380.0 685.0,373.3 716.0,360.0 747.0,360.0 778.0,333.3 809.0,333.3 840.0,333.3 871.0,333.3 902.0,280.0" fill="none" stroke="#2563EB" stroke-width="2"/>
+  <text x="654" y="398" class="s" font-size="11" text-anchor="middle">1</text>
+  <text x="685" y="398" class="s" font-size="11" text-anchor="middle">2</text>
+  <text x="716" y="398" class="s" font-size="11" text-anchor="middle">3</text>
+  <text x="747" y="398" class="s" font-size="11" text-anchor="middle">4</text>
+  <text x="778" y="398" class="s" font-size="11" text-anchor="middle">5</text>
+  <text x="809" y="398" class="s" font-size="11" text-anchor="middle">6</text>
+  <text x="840" y="398" class="s" font-size="11" text-anchor="middle">7</text>
+  <text x="871" y="398" class="s" font-size="11" text-anchor="middle">8</text>
+  <text x="902" y="398" class="s" font-size="11" text-anchor="middle">9</text>
+  <text x="920" y="416" class="s" font-size="12" text-anchor="end">N</text>
+  <text x="790" y="144" class="t" font-size="12" text-anchor="middle" font-weight="700" style="fill:#DC2626">1칸 증가: N(N - 1) / 2 = 36</text>
+  <text x="790" y="354" class="t" font-size="12" font-weight="700" style="fill:#2563EB">2배 증가: 15</text>
+</svg>

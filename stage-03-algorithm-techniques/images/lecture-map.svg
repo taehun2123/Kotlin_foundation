@@ -70,12 +70,12 @@
   </g>
 
   <rect x="24" y="350" width="912" height="166" rx="12" class="card"/>
-  <text x="40" y="378" class="t" font-size="14" font-weight="700">강의별 Kotlin 핵심 도구</text>
+  <text x="40" y="378" class="t" font-size="14" font-weight="700">강의별 C++ 핵심 도구</text>
   <g font-size="12.5">
-    <text x="40" y="406" class="m" style="fill:#2563EB">정렬</text><text x="150" y="406" class="m">sort(), sortWith(compareBy({ it.x }, { it.y })), 직접 구현한 병합 정렬</text>
-    <text x="40" y="430" class="m" style="fill:#2563EB">문자열</text><text x="150" y="430" class="m">StringBuilder, toCharArray(), Char.code, split</text>
-    <text x="40" y="454" class="m" style="fill:#2563EB">DP, 비트</text><text x="150" y="454" class="m">LongArray, Array(n) { IntArray(m) }, shl, and, xor, countOneBits()</text>
-    <text x="40" y="478" class="m" style="fill:#2563EB">수학, 탐색</text><text x="150" y="478" class="m">tailrec gcd, Math.floorMod, binarySearch, 직접 구현한 lowerBound</text>
-    <text x="40" y="502" class="m" style="fill:#2563EB">해시</text><text x="150" y="502" class="m">HashMap, HashSet, getOrPut, getOrDefault</text>
+    <text x="40" y="406" class="m" style="fill:#2563EB">정렬</text><text x="150" y="406" class="m">sort, stable_sort, greater&lt;int&gt;(), tie 비교, 직접 구현한 병합 정렬</text>
+    <text x="40" y="430" class="m" style="fill:#2563EB">문자열</text><text x="150" y="430" class="m">string +=, substr(pos, len), find, string::npos, c - &apos;a&apos;</text>
+    <text x="40" y="454" class="m" style="fill:#2563EB">DP, 비트</text><text x="150" y="454" class="m">vector&lt;long long&gt;, vector&lt;vector&lt;int&gt;&gt;, &lt;&lt;, &amp;, ^, __builtin_popcount</text>
+    <text x="40" y="478" class="m" style="fill:#2563EB">수학, 탐색</text><text x="150" y="478" class="m">std::gcd, (a % m + m) % m, lower_bound, upper_bound, 직접 구현한 이분탐색</text>
+    <text x="40" y="502" class="m" style="fill:#2563EB">해시</text><text x="150" y="502" class="m">unordered_map, unordered_set, count, find, map</text>
   </g>
 </svg>

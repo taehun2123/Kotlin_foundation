@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-labelledby="title">
+  <title id="title">병합 정렬: 원소 8개를 3단계 분할한 뒤 3단계 병합, 병합 1회의 비교 과정</title>
+  <style>
+    .t { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #1F2937; }
+    .s { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #6B7280; }
+    .m { font-family: 'JetBrains Mono', Menlo, Consolas, monospace; fill: #1F2937; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6B7280"/>
+    </marker>
+    <marker id="arrowb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="559" rx="14" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="24" y="40" class="t" font-size="19" font-weight="700">병합 정렬: 분할 3단계, 병합 3단계</text>
+  <text x="936" y="40" class="m" font-size="13" text-anchor="end" style="fill:#2563EB">배열 [5, 2, 7, 1, 6, 3, 8, 4]</text>
+  <text x="28" y="90" class="t" font-size="13" font-weight="700">입력</text>
+  <rect x="216.0" y="70" width="36" height="30" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+  <text x="234.0" y="90.04" class="m" font-size="14" text-anchor="middle">5</text>
+  <rect x="252.0" y="70" width="36" height="30" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+  <text x="270.0" y="90.04" class="m" font-size="14" text-anchor="middle">2</text>
+  <rect x="288.0" y="70" width="36" height="30" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+  <text x="306.0" y="90.04" class="m" font-size="14" text-anchor="middle">7</text>
+  <rect x="324.0" y="70" width="36" height="30" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+  <text x="342.0" y="90.04" class="m" font-size="14" text-anchor="middle">1</text>
+  <rect x="360.0" y="70" width="36" height="30" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+  <text x="378.0" y="90.04" class="m" font-size="14" text-anchor="middle">6</text>
+  <rect x="396.0" y="70" width="36" height="30" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+  <text x="414.0" y="90.04" class="m" font-size="14" text-anchor="middle">3</text>
+  <rect x="432.0" y="70" width="36" height="30" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+  <text x="450.0" y="90.04" class="m" font-size="14" text-anchor="middle">8</text>
+  <rect x="468.0" y="70" width="36" height="30" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+  <text x="486.0" y="90.04" class="m" font-size="14" text-anchor="middle">4</text>
+  <text x="28" y="152" class="t" font-size="13" font-weight="700">분할 1</text>
+  <rect x="205.0" y="132" width="36" height="30" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+  <text x="223.0" y="152.04" class="m" font-size="14" text-anchor="middle">5</text>
+  <rect x="241.0" y="132" width="36" height="30" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+  <text x="259.0" y="152.04" class="m" font-size="14" text-anchor="middle">2</text>
+  <rect x="277.0" y="132" width="36" height="30" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+  <text x="295.0" y="152.04" class="m" font-size="14" text-anchor="middle">7</text>
+  <rect x="313.0" y="132" width="36" height="30" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+  <text x="331.0" y="152.04" class="m" font-size="14" text-anchor="middle">1</text>
+  <rect x="371.0" y="132" width="36" height="30" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+  <text x="389.0" y="152.04" class="m" font-size="14" text-anchor="middle">6</text>
+  <rect x="407.0" y="132" width="36" height="30" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+  <text x="425.0" y="152.04" class="m" font-size="14" text-anchor="middle">3</text>
+  <rect x="443.0" y="132" width="36" height="30" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+  <text x="461.0" y="152.04" class="m" font-size="14" text-anchor="middle">8</text>
+  <rect x="479.0" y="132" width="36" height="30" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+  <text x="497.0" y="152.04" class="m" font-size="14" text-anchor="middle">4</text>
+  <text x="600" y="152" class="s" font-size="12.5">구간 크기 4</text>
+  <text x="28" y="214" class="t" font-size="13" font-weight="700">분할 2</text>
+  <rect x="183.0" y="194" width="36" height="30" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+  <text x="201.0" y="214.04" class="m" font-size="14" text-anchor="middle">5</text>
+  <rect x="219.0" y="194" width="36" height="30" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+  <text x="237.0" y="214.04" class="m" font-size="14" text-anchor="middle">2</text>
+  <rect x="277.0" y="194" width="36" height="30" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+  <text x="295.0" y="214.04" class="m" font-size="14" text-anchor="middle">7</text>
+  <rect x="313.0" y="194" width="36" height="30" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+  <text x="331.0" y="214.04" class="m" font-size="14" text-anchor="middle">1</text>
+  <rect x="371.0" y="194" width="36" height="30" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+  <text x="389.0" y="214.04" class="m" font-size="14" text-anchor="middle">6</text>
+  <rect x="407.0" y="194" width="36" height="30" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+  <text x="425.0" y="214.04" class="m" font-size="14" text-anchor="middle">3</text>
+  <rect x="465.0" y="194" width="36" height="30" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+  <text x="483.0" y="214.04" class="m" font-size="14" text-anchor="middle">8</text>
+  <rect x="501.0" y="194" width="36" height="30" rx="4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+  <text x="519.0" y="214.04" class="m" font-size="14" text-anchor="middle">4</text>
+  <text x="600" y="214" class="s" font-size="12.5">구간 크기 2</text>
+  <text x="28" y="276" class="t" font-size="13" font-weight="700">분할 3</text>
+  <rect x="139.0" y="256" width="36" height="30" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <text x="157.0" y="276.04" class="m" font-size="14" text-anchor="middle">5</text>
+  <rect x="197.0" y="256" width="36" height="30" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <text x="215.0" y="276.04" class="m" font-size="14" text-anchor="middle">2</text>
+  <rect x="255.0" y="256" width="36" height="30" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <text x="273.0" y="276.04" class="m" font-size="14" text-anchor="middle">7</text>
+  <rect x="313.0" y="256" width="36" height="30" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <text x="331.0" y="276.04" class="m" font-size="14" text-anchor="middle">1</text>
+  <rect x="371.0" y="256" width="36" height="30" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <text x="389.0" y="276.04" class="m" font-size="14" text-anchor="middle">6</text>
+  <rect x="429.0" y="256" width="36" height="30" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <text x="447.0" y="276.04" class="m" font-size="14" text-anchor="middle">3</text>
+  <rect x="487.0" y="256" width="36" height="30" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <text x="505.0" y="276.04" class="m" font-size="14" text-anchor="middle">8</text>
+  <rect x="545.0" y="256" width="36" height="30" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <text x="563.0" y="276.04" class="m" font-size="14" text-anchor="middle">4</text>
+  <text x="600" y="276" class="s" font-size="12.5">구간 크기 1</text>
+  <text x="28" y="338" class="t" font-size="13" font-weight="700" style="fill:#2563EB">병합 1</text>
+  <rect x="183.0" y="318" width="36" height="30" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="201.0" y="338.04" class="m" font-size="14" text-anchor="middle">2</text>
+  <rect x="219.0" y="318" width="36" height="30" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="237.0" y="338.04" class="m" font-size="14" text-anchor="middle">5</text>
+  <rect x="277.0" y="318" width="36" height="30" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="295.0" y="338.04" class="m" font-size="14" text-anchor="middle">1</text>
+  <rect x="313.0" y="318" width="36" height="30" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="331.0" y="338.04" class="m" font-size="14" text-anchor="middle">7</text>
+  <rect x="371.0" y="318" width="36" height="30" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="389.0" y="338.04" class="m" font-size="14" text-anchor="middle">3</text>
+  <rect x="407.0" y="318" width="36" height="30" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="425.0" y="338.04" class="m" font-size="14" text-anchor="middle">6</text>
+  <rect x="465.0" y="318" width="36" height="30" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="483.0" y="338.04" class="m" font-size="14" text-anchor="middle">4</text>
+  <rect x="501.0" y="318" width="36" height="30" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="519.0" y="338.04" class="m" font-size="14" text-anchor="middle">8</text>
+  <text x="600" y="338" class="t" font-size="12.5" font-weight="700" style="fill:#2563EB">복사 8회</text>
+  <text x="28" y="400" class="t" font-size="13" font-weight="700" style="fill:#2563EB">병합 2</text>
+  <rect x="205.0" y="380" width="36" height="30" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="223.0" y="400.04" class="m" font-size="14" text-anchor="middle">1</text>
+  <rect x="241.0" y="380" width="36" height="30" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="259.0" y="400.04" class="m" font-size="14" text-anchor="middle">2</text>
+  <rect x="277.0" y="380" width="36" height="30" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="295.0" y="400.04" class="m" font-size="14" text-anchor="middle">5</text>
+  <rect x="313.0" y="380" width="36" height="30" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="331.0" y="400.04" class="m" font-size="14" text-anchor="middle">7</text>
+  <rect x="371.0" y="380" width="36" height="30" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="389.0" y="400.04" class="m" font-size="14" text-anchor="middle">3</text>
+  <rect x="407.0" y="380" width="36" height="30" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="425.0" y="400.04" class="m" font-size="14" text-anchor="middle">4</text>
+  <rect x="443.0" y="380" width="36" height="30" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="461.0" y="400.04" class="m" font-size="14" text-anchor="middle">6</text>
+  <rect x="479.0" y="380" width="36" height="30" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="497.0" y="400.04" class="m" font-size="14" text-anchor="middle">8</text>
+  <text x="600" y="400" class="t" font-size="12.5" font-weight="700" style="fill:#2563EB">복사 8회</text>
+  <text x="28" y="462" class="t" font-size="13" font-weight="700" style="fill:#2563EB">병합 3</text>
+  <rect x="216.0" y="442" width="36" height="30" rx="4" fill="#E7F6EC" stroke="#16A34A" stroke-width="1.2"/>
+  <text x="234.0" y="462.04" class="m" font-size="14" text-anchor="middle">1</text>
+  <rect x="252.0" y="442" width="36" height="30" rx="4" fill="#E7F6EC" stroke="#16A34A" stroke-width="1.2"/>
+  <text x="270.0" y="462.04" class="m" font-size="14" text-anchor="middle">2</text>
+  <rect x="288.0" y="442" width="36" height="30" rx="4" fill="#E7F6EC" stroke="#16A34A" stroke-width="1.2"/>
+  <text x="306.0" y="462.04" class="m" font-size="14" text-anchor="middle">3</text>
+  <rect x="324.0" y="442" width="36" height="30" rx="4" fill="#E7F6EC" stroke="#16A34A" stroke-width="1.2"/>
+  <text x="342.0" y="462.04" class="m" font-size="14" text-anchor="middle">4</text>
+  <rect x="360.0" y="442" width="36" height="30" rx="4" fill="#E7F6EC" stroke="#16A34A" stroke-width="1.2"/>
+  <text x="378.0" y="462.04" class="m" font-size="14" text-anchor="middle">5</text>
+  <rect x="396.0" y="442" width="36" height="30" rx="4" fill="#E7F6EC" stroke="#16A34A" stroke-width="1.2"/>
+  <text x="414.0" y="462.04" class="m" font-size="14" text-anchor="middle">6</text>
+  <rect x="432.0" y="442" width="36" height="30" rx="4" fill="#E7F6EC" stroke="#16A34A" stroke-width="1.2"/>
+  <text x="450.0" y="462.04" class="m" font-size="14" text-anchor="middle">7</text>
+  <rect x="468.0" y="442" width="36" height="30" rx="4" fill="#E7F6EC" stroke="#16A34A" stroke-width="1.2"/>
+  <text x="486.0" y="462.04" class="m" font-size="14" text-anchor="middle">8</text>
+  <text x="600" y="462" class="t" font-size="12.5" font-weight="700" style="fill:#2563EB">복사 8회</text>
+  <rect x="179.0" y="314" width="174" height="38" rx="6" fill="none" stroke="#DC2626" stroke-width="2"/>
+  <rect x="201.0" y="376" width="152" height="38" rx="6" fill="none" stroke="#DC2626" stroke-width="2"/>
+  <text x="28" y="520" class="t" font-size="14" font-weight="700">단계 수 log2 8 = 3, 단계마다 원소 8개 복사: 3 × 8 = 24회, 일반식 O(N log N)</text>
+  <rect x="664" y="64" width="272" height="420" rx="10" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1.2"/>
+  <text x="680" y="92" class="t" font-size="14" font-weight="700">병합 상세: [2, 5] + [1, 7]</text>
+  <text x="680" y="114" class="s" font-size="12">l: 왼쪽 구간 위치, r: 오른쪽 구간 위치</text>
+  <text x="680" y="146" class="m" font-size="13" font-weight="700">1) 2 vs 1</text>
+  <text x="792" y="146" class="t" font-size="12.5">1 배치, r 이동</text>
+  <rect x="680" y="158" width="34" height="28" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="697.0" y="176.68" class="m" font-size="13" text-anchor="middle">1</text>
+  <rect x="718" y="158" width="34" height="28" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+  <text x="735.0" y="176.68" class="m" font-size="13" text-anchor="middle"></text>
+  <rect x="756" y="158" width="34" height="28" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+  <text x="773.0" y="176.68" class="m" font-size="13" text-anchor="middle"></text>
+  <rect x="794" y="158" width="34" height="28" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+  <text x="811.0" y="176.68" class="m" font-size="13" text-anchor="middle"></text>
+  <text x="840" y="178" class="s" font-size="12">tmp</text>
+  <text x="680" y="220" class="m" font-size="13" font-weight="700">2) 2 vs 7</text>
+  <text x="792" y="220" class="t" font-size="12.5">2 배치, l 이동</text>
+  <rect x="680" y="232" width="34" height="28" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="697.0" y="250.68" class="m" font-size="13" text-anchor="middle">1</text>
+  <rect x="718" y="232" width="34" height="28" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="735.0" y="250.68" class="m" font-size="13" text-anchor="middle">2</text>
+  <rect x="756" y="232" width="34" height="28" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+  <text x="773.0" y="250.68" class="m" font-size="13" text-anchor="middle"></text>
+  <rect x="794" y="232" width="34" height="28" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+  <text x="811.0" y="250.68" class="m" font-size="13" text-anchor="middle"></text>
+  <text x="840" y="252" class="s" font-size="12">tmp</text>
+  <text x="680" y="294" class="m" font-size="13" font-weight="700">3) 5 vs 7</text>
+  <text x="792" y="294" class="t" font-size="12.5">5 배치, l 이동</text>
+  <rect x="680" y="306" width="34" height="28" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="697.0" y="324.68" class="m" font-size="13" text-anchor="middle">1</text>
+  <rect x="718" y="306" width="34" height="28" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="735.0" y="324.68" class="m" font-size="13" text-anchor="middle">2</text>
+  <rect x="756" y="306" width="34" height="28" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="773.0" y="324.68" class="m" font-size="13" text-anchor="middle">5</text>
+  <rect x="794" y="306" width="34" height="28" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+  <text x="811.0" y="324.68" class="m" font-size="13" text-anchor="middle"></text>
+  <text x="840" y="326" class="s" font-size="12">tmp</text>
+  <text x="680" y="368" class="m" font-size="13" font-weight="700">4) 왼쪽 소진</text>
+  <text x="792" y="368" class="t" font-size="12.5">7 배치</text>
+  <rect x="680" y="380" width="34" height="28" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="697.0" y="398.68" class="m" font-size="13" text-anchor="middle">1</text>
+  <rect x="718" y="380" width="34" height="28" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="735.0" y="398.68" class="m" font-size="13" text-anchor="middle">2</text>
+  <rect x="756" y="380" width="34" height="28" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="773.0" y="398.68" class="m" font-size="13" text-anchor="middle">5</text>
+  <rect x="794" y="380" width="34" height="28" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="811.0" y="398.68" class="m" font-size="13" text-anchor="middle">7</text>
+  <text x="840" y="400" class="s" font-size="12">tmp</text>
+  <text x="680" y="454" class="t" font-size="12.5" font-weight="700">같은 값이면 왼쪽 먼저 배치(&lt;=)</text>
+  <text x="680" y="472" class="t" font-size="12.5">같은 값의 입력 순서 유지, 안정 정렬</text>
+</svg>
