@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" role="img" aria-labelledby="title">
+  <title id="title">Testcontainers 테스트 실행 경로, Docker 유무에 따른 결과, H2와 PostgreSQL 비교 항목</title>
+  <style>
+    .t { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #1F2937; }
+    .s { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #6B7280; }
+    .m { font-family: 'JetBrains Mono', Menlo, Consolas, monospace; fill: #1F2937; }
+    .spring { fill: #EAF5E3; stroke: #6DB33F; stroke-width: 1.5; }
+    .algo { fill: #EFF6FF; stroke: #2563EB; stroke-width: 1.5; }
+    .plain { fill: #F3F4F6; stroke: #9CA3AF; stroke-width: 1.4; }
+    .panel { fill: #F9FAFB; stroke: #E5E7EB; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4B5563"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="499" rx="14" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="24" y="38" class="t" font-size="19" font-weight="700">Testcontainers 통합 테스트 실행 경로</text>
+  <text x="936" y="38" class="s" font-size="12" text-anchor="end">PostgresIntegrationTest 5개, RedisCacheIntegrationTest 2개</text>
+
+  <rect x="24" y="66" width="200" height="90" rx="10" class="plain"/>
+  <text x="40" y="92" class="m" font-size="11.5" font-weight="700">@Testcontainers(</text>
+  <text x="40" y="112" class="m" font-size="11.5" font-weight="700">disabledWithoutDocker</text>
+  <text x="40" y="132" class="m" font-size="11.5" font-weight="700">= true)</text>
+
+  <rect x="264" y="66" width="230" height="90" rx="10" class="spring"/>
+  <text x="280" y="92" class="t" font-size="13" font-weight="700">Spring 테스트 컨텍스트</text>
+  <text x="280" y="116" class="m" font-size="11">@Import(PostgresContainerConfig)</text>
+  <text x="280" y="138" class="s" font-size="11.5">컨테이너 Bean 시작 후 DataSource 생성</text>
+
+  <rect x="534" y="66" width="190" height="90" rx="10" class="algo"/>
+  <text x="550" y="92" class="m" font-size="12" font-weight="700">@ServiceConnection</text>
+  <text x="550" y="116" class="s" font-size="11.5">URL, 계정, 포트 전달</text>
+  <text x="550" y="138" class="s" font-size="11.5">spring.datasource 대체</text>
+
+  <rect x="764" y="66" width="172" height="90" rx="10" class="plain"/>
+  <text x="780" y="92" class="m" font-size="12" font-weight="700">postgres:17</text>
+  <text x="780" y="116" class="m" font-size="12" font-weight="700">redis:7</text>
+  <text x="780" y="138" class="s" font-size="11.5">임의 호스트 포트</text>
+
+  <g stroke="#4B5563" stroke-width="1.5" marker-end="url(#arrow)">
+    <line x1="224" y1="111" x2="260" y2="111"/>
+    <line x1="494" y1="111" x2="530" y2="111"/>
+    <line x1="724" y1="111" x2="760" y2="111"/>
+    <line x1="124" y1="156" x2="124" y2="190"/>
+  </g>
+  <text x="242" y="102" class="s" font-size="11" text-anchor="middle">Docker</text>
+  <rect x="24" y="194" width="440" height="52" rx="10" class="plain"/>
+  <text x="40" y="226" class="t" font-size="12.5">Docker 없음: 클래스 전체 건너뜀, 로컬 ./gradlew test 통과</text>
+
+  <rect x="24" y="266" width="912" height="214" rx="12" class="panel"/>
+  <text x="40" y="292" class="t" font-size="14" font-weight="700">같은 JPQL의 결과 비교 항목</text>
+  <g class="t" font-size="12.5" font-weight="700">
+    <text x="40" y="320">항목</text>
+    <text x="330" y="320">H2 2.5.252 (로컬 실행 결과)</text>
+    <text x="640" y="320">PostgreSQL 17 테스트 단정값 (로컬 미실행)</text>
+  </g>
+  <line x1="40" y1="330" x2="920" y2="330" stroke="#D1D5DB"/>
+  <g class="t" font-size="12.5">
+    <text x="40" y="354">order by memo, null 위치</text>
+    <text x="330" y="354" class="m">null, a, b</text>
+    <text x="640" y="354" class="m">a, b, null</text>
+    <text x="40" y="380">order by language, 대소문자</text>
+    <text x="330" y="380" class="m">Java, Kotlin, java, kotlin</text>
+    <text x="640" y="380" class="m">java, Java, kotlin, Kotlin</text>
+    <text x="40" y="406">round(avg(minutes), 1)</text>
+    <text x="330" y="406" class="m">23.3</text>
+    <text x="640" y="406" class="m">23.3</text>
+    <text x="40" y="432">varchar(255) 초과 메시지</text>
+    <text x="330" y="432" class="m" font-size="11.5">Value too long for column</text>
+    <text x="640" y="432" class="m" font-size="11.5">value too long for type ...</text>
+    <text x="40" y="458">ddl-auto 기본값</text>
+    <text x="330" y="458" class="m">create-drop</text>
+    <text x="640" y="458" class="m">none (create-drop 지정)</text>
+  </g>
+</svg>

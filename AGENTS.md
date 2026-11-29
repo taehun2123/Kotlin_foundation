@@ -28,6 +28,8 @@ Kotlin 20주 학습 저장소의 작업 규칙입니다. 사람과 AI 도구 모
 | 입출력 채점만 실행 | `./gradlew :stage-01-kotlin-basics:test --tests "JudgeTest"` |
 | SVG 문법 검사 | `xmllint --noout <파일>.svg` |
 | C++과 Kotlin 성능 측정 (macOS) | `./gradlew :stage-05-cpp-vs-kotlin:benchmark` |
+| Spring 심화 응답 시간, 처리량 측정 | `./gradlew :stage-07-spring-boot-deep:measure` |
+| 컨테이너 통합 테스트 | Docker 실행 중이면 `./gradlew test`에 포함, 없으면 건너뜀, CI에서는 항상 실행 |
 | 사이트 로컬 실행 | `npm install` 후 `npm run docs:dev` |
 | 사이트 빌드 (끊긴 링크 검사 포함) | `npm run docs:build` |
 

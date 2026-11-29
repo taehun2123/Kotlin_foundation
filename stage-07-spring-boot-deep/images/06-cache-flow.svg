@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" role="img" aria-labelledby="title">
+  <title id="title">@Cacheable 적중과 누락 경로, 캐시 무효화 대상, Caffeine과 Redis 프로파일 비교</title>
+  <style>
+    .t { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #1F2937; }
+    .s { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #6B7280; }
+    .m { font-family: 'JetBrains Mono', Menlo, Consolas, monospace; fill: #1F2937; }
+    .spring { fill: #EAF5E3; stroke: #6DB33F; stroke-width: 1.5; }
+    .kt { fill: #F5F2FF; stroke: #7F52FF; stroke-width: 1.5; }
+    .plain { fill: #F3F4F6; stroke: #9CA3AF; stroke-width: 1.4; }
+    .panel { fill: #F9FAFB; stroke: #E5E7EB; }
+    .aux { fill: #0F766E; }
+    .sql { fill: #2563EB; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4B5563"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="499" rx="14" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="24" y="38" class="t" font-size="19" font-weight="700">통계 API 캐시: 적중, 누락, 무효화</text>
+  <text x="936" y="38" class="s" font-size="12" text-anchor="end">CacheTest 8개, QuizAnswersTest 레슨 06</text>
+
+  <rect x="24" y="66" width="170" height="70" rx="10" class="plain"/>
+  <text x="40" y="94" class="m" font-size="12" font-weight="700">GET /stats/lectures</text>
+  <text x="40" y="118" class="s" font-size="11.5">토큰 없이 허용</text>
+
+  <rect x="230" y="66" width="230" height="70" rx="10" class="spring"/>
+  <text x="246" y="94" class="t" font-size="13" font-weight="700">캐시 프록시</text>
+  <text x="246" y="118" class="m" font-size="11">키 lectureStats::SimpleKey []</text>
+
+  <rect x="500" y="66" width="200" height="70" rx="10" class="kt"/>
+  <text x="516" y="94" class="m" font-size="12" font-weight="700">lectureStats()</text>
+  <text x="516" y="118" class="s" font-size="11.5">누락 시에만 실행</text>
+
+  <rect x="740" y="66" width="196" height="70" rx="10" class="plain"/>
+  <text x="756" y="94" class="t" font-size="13" font-weight="700">DB GROUP BY</text>
+  <text x="756" y="118" class="m sql" font-size="11">쿼리 1회</text>
+
+  <g stroke="#4B5563" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
+    <line x1="194" y1="101" x2="226" y2="101"/>
+    <line x1="460" y1="101" x2="496" y2="101"/>
+    <line x1="700" y1="101" x2="736" y2="101"/>
+    <path d="M345,136 L345,166 L109,166 L109,140"/>
+  </g>
+  <text x="360" y="160" class="t aux" font-size="12" font-weight="700">적중: 쿼리 0회, Service 본문 미실행</text>
+
+  <rect x="24" y="188" width="440" height="150" rx="12" class="panel"/>
+  <text x="40" y="214" class="t" font-size="14" font-weight="700">무효화 대상 (SolveService)</text>
+  <g class="m" font-size="11.5">
+    <text x="40" y="242">create</text>
+    <text x="150" y="242">lectureStats 전체</text>
+    <text x="40" y="266">delete</text>
+    <text x="150" y="266">lectureStats 전체, solve::id</text>
+    <text x="40" y="290">update</text>
+    <text x="150" y="290">solve::id (통계 유지)</text>
+    <text x="40" y="314">addReview</text>
+    <text x="150" y="314">solve::id</text>
+  </g>
+
+  <rect x="496" y="188" width="440" height="150" rx="12" class="panel"/>
+  <text x="512" y="214" class="t" font-size="14" font-weight="700">측정 (기록 352건, JDK 17, p95)</text>
+  <g class="t" font-size="12.5">
+    <text x="512" y="242">Service 호출, 캐시 없음</text>
+    <text x="920" y="242" class="m" text-anchor="end">0.021~0.024 ms</text>
+    <text x="512" y="266">Service 호출, Caffeine 적중</text>
+    <text x="920" y="266" class="m" text-anchor="end">0.001~0.002 ms</text>
+    <text x="512" y="290">HTTP, 캐시 없음</text>
+    <text x="920" y="290" class="m" text-anchor="end">1.064~1.103 ms</text>
+    <text x="512" y="314">HTTP, Caffeine 적중</text>
+    <text x="920" y="314" class="m" text-anchor="end">0.737~0.797 ms</text>
+  </g>
+
+  <rect x="24" y="356" width="912" height="124" rx="12" class="panel"/>
+  <text x="40" y="382" class="t" font-size="14" font-weight="700">프로파일별 저장소</text>
+  <g class="t" font-size="12.5">
+    <text x="40" y="410" font-weight="700">기본</text>
+    <text x="120" y="410">Caffeine, JVM 힙 안 저장, expireAfterWrite=10m, maximumSize=1000, 서버 인스턴스마다 별도 값</text>
+    <text x="40" y="438" font-weight="700">redis</text>
+    <text x="120" y="438">Redis, time-to-live=10m, 캐시별 JSON 직렬화(JacksonJsonRedisSerializer), 인스턴스 간 공유</text>
+    <text x="120" y="462" class="s" font-size="11.5">JDK 직렬화 기본값은 Serializable 미구현 data class 저장 실패 (SerializationException)</text>
+  </g>
+</svg>

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" role="img" aria-labelledby="title">
+  <title id="title">Actuator 엔드포인트 접근 규칙, 지표 이름 변환, 실행 가능 jar의 계층 분리와 이미지 빌드 경로</title>
+  <style>
+    .t { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #1F2937; }
+    .s { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #6B7280; }
+    .m { font-family: 'JetBrains Mono', Menlo, Consolas, monospace; fill: #1F2937; }
+    .spring { fill: #EAF5E3; stroke: #6DB33F; stroke-width: 1.5; }
+    .plain { fill: #F3F4F6; stroke: #9CA3AF; stroke-width: 1.4; }
+    .panel { fill: #F9FAFB; stroke: #E5E7EB; }
+    .layer { fill: #6DB33F; }
+    .layer2 { fill: #0F766E; }
+    .layer3 { fill: #7F52FF; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4B5563"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="499" rx="14" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="24" y="38" class="t" font-size="19" font-weight="700">관측 엔드포인트와 배포 산출물</text>
+  <text x="936" y="38" class="s" font-size="12" text-anchor="end">ObservabilityTest 4개, 2026-11-29 측정</text>
+
+  <rect x="24" y="62" width="440" height="200" rx="12" class="panel"/>
+  <text x="40" y="88" class="t" font-size="14" font-weight="700">Actuator 경로와 접근 규칙</text>
+  <g class="m" font-size="11.5">
+    <text x="40" y="116">/actuator/health</text>
+    <text x="40" y="140">/actuator/health/liveness</text>
+    <text x="40" y="164">/actuator/prometheus</text>
+    <text x="40" y="188">/actuator/metrics/{이름}</text>
+    <text x="40" y="212">/actuator/env</text>
+  </g>
+  <g class="t" font-size="12">
+    <text x="250" y="116">토큰 없이 200, status만</text>
+    <text x="250" y="140">토큰 없이 200</text>
+    <text x="250" y="164">ADMIN 200, USER 403</text>
+    <text x="250" y="188">ADMIN 200</text>
+    <text x="250" y="212">노출 목록 밖, 404</text>
+  </g>
+  <text x="40" y="244" class="s" font-size="11.5">노출 목록: health, info, metrics, prometheus</text>
+
+  <rect x="496" y="62" width="440" height="200" rx="12" class="panel"/>
+  <text x="512" y="88" class="t" font-size="14" font-weight="700">Micrometer 이름과 Prometheus 이름</text>
+  <g class="m" font-size="11.5">
+    <text x="512" y="118">solvelog.solves.registered</text>
+    <text x="512" y="138">→ solvelog_solves_registered_total</text>
+    <text x="512" y="168">http.server.requests (백분위 0.5, 0.95)</text>
+    <text x="512" y="188">→ http_server_requests_seconds{quantile}</text>
+    <text x="512" y="218">demo.jobs.created</text>
+    <text x="512" y="238">→ demo_jobs_total (_created 제거)</text>
+  </g>
+
+  <rect x="24" y="280" width="912" height="200" rx="12" class="panel"/>
+  <text x="40" y="306" class="t" font-size="14" font-weight="700">배포 산출물: bootJar 87,162,854 바이트의 계층 분리 (jarmode tools extract)</text>
+  <rect x="40" y="322" width="560" height="28" rx="4" class="layer"/>
+  <text x="54" y="341" class="t" font-size="12" style="fill:#FFFFFF" font-weight="700">dependencies 85,068 KB</text>
+  <rect x="604" y="322" width="8" height="28" rx="2" class="layer2"/>
+  <rect x="616" y="322" width="6" height="28" rx="2" class="layer3"/>
+  <text x="632" y="334" class="t" font-size="11.5">spring-boot-loader 628 KB</text>
+  <text x="632" y="350" class="t" font-size="11.5">application 340 KB, snapshot 0 KB</text>
+
+  <rect x="40" y="370" width="270" height="90" rx="10" class="spring"/>
+  <text x="56" y="396" class="m" font-size="12" font-weight="700">Dockerfile</text>
+  <text x="56" y="418" class="s" font-size="11.5">계층 4개를 COPY 4회로 분리</text>
+  <text x="56" y="440" class="s" font-size="11.5">코드 변경 시 application만 재생성</text>
+
+  <rect x="340" y="370" width="270" height="90" rx="10" class="spring"/>
+  <text x="356" y="396" class="m" font-size="12" font-weight="700">bootBuildImage</text>
+  <text x="356" y="418" class="s" font-size="11.5">Buildpacks, Dockerfile 불필요</text>
+  <text x="356" y="440" class="s" font-size="11.5">이미지 이름 solvelog:7</text>
+
+  <rect x="640" y="370" width="280" height="90" rx="10" class="plain"/>
+  <text x="656" y="396" class="t" font-size="12.5" font-weight="700">시작 시간 (java -jar, JDK 17)</text>
+  <text x="656" y="418" class="m" font-size="11.5">6단계 1.806~2.069 s</text>
+  <text x="656" y="440" class="m" font-size="11.5">7단계 2.795~3.091 s</text>
+</svg>
