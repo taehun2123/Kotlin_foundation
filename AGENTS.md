@@ -66,7 +66,7 @@ Kotlin 20주 학습 저장소의 작업 규칙입니다. 사람과 AI 도구 모
 
 - 형식: SVG, `viewBox`와 `width`, `height` 지정, 흰 배경 둥근 사각형(`rx="14"`), `<title>` 포함입니다.
 - 글꼴: 본문 `'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif`, 코드 `'JetBrains Mono', Menlo, Consolas, monospace`입니다.
-- 색: Kotlin `#7F52FF`, 알고리즘과 C++ 코드 `#2563EB`, Java `#E76F00`, Spring `#6DB33F`입니다.
+- 색: Kotlin `#7F52FF`, 알고리즘과 C++ 코드 `#2563EB`, 보조 강조 `#0F766E`, Java `#E76F00`, Spring `#6DB33F`입니다.
 - CSS 클래스에 `fill`이 있는 텍스트의 색을 바꿀 때는 `fill` 속성 대신 `style="fill:#색"`을 사용합니다. CSS 규칙이 `fill` 속성보다 우선합니다.
 - 작성 후 Chrome 헤드리스로 렌더링하여 겹침을 확인합니다.
 

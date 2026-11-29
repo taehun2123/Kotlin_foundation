@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420" role="img" aria-labelledby="title">
+  <title id="title">powMod 재귀 호출과 반환값, 하노이 탑 3개 원판의 이동 순서</title>
+  <style>
+    .t { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #1F2937; }
+    .s { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #6B7280; }
+    .m { font-family: 'JetBrains Mono', Menlo, Consolas, monospace; fill: #1F2937; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6B7280"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="899" height="419" rx="14" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="24" y="40" class="t" font-size="19" font-weight="700">재귀: 기저 조건까지 호출한 뒤 반환값으로 계산</text>
+  <text x="24" y="76" class="m" font-size="14" font-weight="700" style="fill:#0F766E">powMod(2, 10, 1000)</text>
+  <rect x="24" y="94" width="170" height="40" rx="8" fill="#E8F0FE" stroke="#60A5FA" stroke-width="1.4"/>
+  <text x="109" y="119" class="m" font-size="14" text-anchor="middle" font-weight="700">b = 10</text>
+  <line x1="80" y1="134" x2="80" y2="150" stroke="#2563EB" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="140" y1="150" x2="140" y2="136" stroke="#16A34A" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="208" y="112" class="s" font-size="12">half² = 1024 % 1000</text>
+  <text x="208" y="130" class="m" font-size="13" font-weight="700" style="fill:#16A34A">반환 24</text>
+  <rect x="24" y="152" width="170" height="40" rx="8" fill="#E8F0FE" stroke="#60A5FA" stroke-width="1.4"/>
+  <text x="109" y="177" class="m" font-size="14" text-anchor="middle" font-weight="700">b = 5</text>
+  <line x1="80" y1="192" x2="80" y2="208" stroke="#2563EB" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="140" y1="208" x2="140" y2="194" stroke="#16A34A" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="208" y="170" class="s" font-size="12">half² × 2</text>
+  <text x="208" y="188" class="m" font-size="13" font-weight="700" style="fill:#16A34A">반환 32</text>
+  <rect x="24" y="210" width="170" height="40" rx="8" fill="#E8F0FE" stroke="#60A5FA" stroke-width="1.4"/>
+  <text x="109" y="235" class="m" font-size="14" text-anchor="middle" font-weight="700">b = 2</text>
+  <line x1="80" y1="250" x2="80" y2="266" stroke="#2563EB" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="140" y1="266" x2="140" y2="252" stroke="#16A34A" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="208" y="228" class="s" font-size="12">half²</text>
+  <text x="208" y="246" class="m" font-size="13" font-weight="700" style="fill:#16A34A">반환 4</text>
+  <rect x="24" y="268" width="170" height="40" rx="8" fill="#E8F0FE" stroke="#60A5FA" stroke-width="1.4"/>
+  <text x="109" y="293" class="m" font-size="14" text-anchor="middle" font-weight="700">b = 1</text>
+  <line x1="80" y1="308" x2="80" y2="324" stroke="#2563EB" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="140" y1="324" x2="140" y2="310" stroke="#16A34A" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="208" y="286" class="s" font-size="12">half² × 2</text>
+  <text x="208" y="304" class="m" font-size="13" font-weight="700" style="fill:#16A34A">반환 2</text>
+  <rect x="24" y="326" width="170" height="40" rx="8" fill="#E7F6EC" stroke="#16A34A" stroke-width="1.4"/>
+  <text x="109" y="351" class="m" font-size="14" text-anchor="middle" font-weight="700">b = 0</text>
+  <text x="208" y="344" class="s" font-size="12">기저 조건</text>
+  <text x="208" y="362" class="m" font-size="13" font-weight="700" style="fill:#16A34A">반환 1</text>
+  <text x="24" y="400" class="s" font-size="12">파란 화살표 호출, 초록 화살표 반환, b = 10에서 호출 5회</text>
+  <line x1="372" y1="64" x2="372" y2="404" stroke="#D1D5DB" stroke-width="1"/>
+  <text x="396" y="76" class="m" font-size="14" font-weight="700" style="fill:#0F766E">hanoi(3): 1번 기둥 → 3번 기둥</text>
+  <rect x="396" y="94" width="152" height="54" rx="8" fill="#E8F0FE" stroke="#60A5FA" stroke-width="1.4"/>
+  <text x="472.0" y="116" class="m" font-size="13" text-anchor="middle" font-weight="700">move(1, 2, 2)</text>
+  <text x="472.0" y="136" class="s" font-size="11" text-anchor="middle">위 원판 2개를 2번으로</text>
+  <rect x="560" y="94" width="110" height="54" rx="8" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.4"/>
+  <text x="615.0" y="116" class="m" font-size="13" text-anchor="middle" font-weight="700">1 → 3</text>
+  <text x="615.0" y="136" class="s" font-size="11" text-anchor="middle">가장 큰 원판 이동</text>
+  <rect x="682" y="94" width="152" height="54" rx="8" fill="#E8F0FE" stroke="#60A5FA" stroke-width="1.4"/>
+  <text x="758.0" y="116" class="m" font-size="13" text-anchor="middle" font-weight="700">move(2, 3, 2)</text>
+  <text x="758.0" y="136" class="s" font-size="11" text-anchor="middle">원판 2개를 3번 위로</text>
+  <text x="396" y="192" class="m" font-size="13" font-weight="700" style="fill:#6B7280">1.</text>
+  <rect x="424" y="176" width="92" height="24" rx="4" fill="#E8F0FE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="470.0" y="192.68" class="m" font-size="13" text-anchor="middle">1 → 3</text>
+  <text x="530" y="193" class="s" font-size="12">move(1, 2, 2)</text>
+  <text x="396" y="220" class="m" font-size="13" font-weight="700" style="fill:#6B7280">2.</text>
+  <rect x="424" y="204" width="92" height="24" rx="4" fill="#E8F0FE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="470.0" y="220.68" class="m" font-size="13" text-anchor="middle">1 → 2</text>
+  <text x="530" y="221" class="s" font-size="12">move(1, 2, 2)</text>
+  <text x="396" y="248" class="m" font-size="13" font-weight="700" style="fill:#6B7280">3.</text>
+  <rect x="424" y="232" width="92" height="24" rx="4" fill="#E8F0FE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="470.0" y="248.68" class="m" font-size="13" text-anchor="middle">3 → 2</text>
+  <text x="530" y="249" class="s" font-size="12">move(1, 2, 2)</text>
+  <text x="396" y="276" class="m" font-size="13" font-weight="700" style="fill:#6B7280">4.</text>
+  <rect x="424" y="260" width="92" height="24" rx="4" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.2"/>
+  <text x="470.0" y="276.68" class="m" font-size="13" text-anchor="middle">1 → 3</text>
+  <text x="530" y="277" class="s" font-size="12">가장 큰 원판</text>
+  <text x="396" y="304" class="m" font-size="13" font-weight="700" style="fill:#6B7280">5.</text>
+  <rect x="424" y="288" width="92" height="24" rx="4" fill="#E8F0FE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="470.0" y="304.68" class="m" font-size="13" text-anchor="middle">2 → 1</text>
+  <text x="530" y="305" class="s" font-size="12">move(2, 3, 2)</text>
+  <text x="396" y="332" class="m" font-size="13" font-weight="700" style="fill:#6B7280">6.</text>
+  <rect x="424" y="316" width="92" height="24" rx="4" fill="#E8F0FE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="470.0" y="332.68" class="m" font-size="13" text-anchor="middle">2 → 3</text>
+  <text x="530" y="333" class="s" font-size="12">move(2, 3, 2)</text>
+  <text x="396" y="360" class="m" font-size="13" font-weight="700" style="fill:#6B7280">7.</text>
+  <rect x="424" y="344" width="92" height="24" rx="4" fill="#E8F0FE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="470.0" y="360.68" class="m" font-size="13" text-anchor="middle">1 → 3</text>
+  <text x="530" y="361" class="s" font-size="12">move(2, 3, 2)</text>
+  <text x="396" y="400" class="s" font-size="12">이동 횟수 T(n) = 2T(n - 1) + 1 = 2^n - 1, n = 3이면 7</text>
+</svg>

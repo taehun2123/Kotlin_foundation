@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" width="900" height="340" role="img" aria-labelledby="title">
+  <title id="title">std::stack의 push, pop 상태 변화</title>
+  <style>
+    .t { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #1F2937; }
+    .s { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #6B7280; }
+    .m { font-family: 'JetBrains Mono', Menlo, Consolas, monospace; fill: #1F2937; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6B7280"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="899" height="339" rx="14" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="24" y="40" class="t" font-size="19" font-weight="700">스택: 맨 위에서만 추가, 추출 (LIFO)</text>
+  <text x="100.0" y="82" class="m" font-size="13" text-anchor="middle" font-weight="700" style="fill:#0F766E">push(1)</text>
+  <path d="M52,106 L52,254 L148,254 L148,106" fill="none" stroke="#9CA3AF" stroke-width="2"/>
+  <rect x="60" y="216" width="80" height="30" rx="4" fill="#E8F0FE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="100.0" y="236.4" class="m" font-size="15" text-anchor="middle" font-weight="700">1</text>
+  <text x="100.0" y="276" class="m" font-size="12" text-anchor="middle" style="fill:#6B7280">size = 1</text>
+  <text x="100.0" y="296" class="m" font-size="12" text-anchor="middle" style="fill:#6B7280">top() = 1</text>
+  <text x="272.0" y="82" class="m" font-size="13" text-anchor="middle" font-weight="700" style="fill:#0F766E">push(2)</text>
+  <path d="M224,106 L224,254 L320,254 L320,106" fill="none" stroke="#9CA3AF" stroke-width="2"/>
+  <rect x="232" y="216" width="80" height="30" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+  <text x="272.0" y="236.4" class="m" font-size="15" text-anchor="middle">1</text>
+  <rect x="232" y="182" width="80" height="30" rx="4" fill="#E8F0FE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="272.0" y="202.4" class="m" font-size="15" text-anchor="middle" font-weight="700">2</text>
+  <text x="272.0" y="276" class="m" font-size="12" text-anchor="middle" style="fill:#6B7280">size = 2</text>
+  <text x="272.0" y="296" class="m" font-size="12" text-anchor="middle" style="fill:#6B7280">top() = 2</text>
+  <text x="444.0" y="82" class="m" font-size="13" text-anchor="middle" font-weight="700" style="fill:#0F766E">push(3)</text>
+  <path d="M396,106 L396,254 L492,254 L492,106" fill="none" stroke="#9CA3AF" stroke-width="2"/>
+  <rect x="404" y="216" width="80" height="30" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+  <text x="444.0" y="236.4" class="m" font-size="15" text-anchor="middle">1</text>
+  <rect x="404" y="182" width="80" height="30" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+  <text x="444.0" y="202.4" class="m" font-size="15" text-anchor="middle">2</text>
+  <rect x="404" y="148" width="80" height="30" rx="4" fill="#E8F0FE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="444.0" y="168.4" class="m" font-size="15" text-anchor="middle" font-weight="700">3</text>
+  <text x="444.0" y="276" class="m" font-size="12" text-anchor="middle" style="fill:#6B7280">size = 3</text>
+  <text x="444.0" y="296" class="m" font-size="12" text-anchor="middle" style="fill:#6B7280">top() = 3</text>
+  <text x="616.0" y="82" class="m" font-size="13" text-anchor="middle" font-weight="700" style="fill:#0F766E">pop()</text>
+  <path d="M568,106 L568,254 L664,254 L664,106" fill="none" stroke="#9CA3AF" stroke-width="2"/>
+  <rect x="576" y="216" width="80" height="30" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+  <text x="616.0" y="236.4" class="m" font-size="15" text-anchor="middle">1</text>
+  <rect x="576" y="182" width="80" height="30" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+  <text x="616.0" y="202.4" class="m" font-size="15" text-anchor="middle">2</text>
+  <rect x="576" y="148" width="80" height="30" rx="4" fill="#FDECEC" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="616.0" y="168.4" class="m" font-size="15" text-anchor="middle" font-weight="700" style="fill:#DC2626">3</text>
+  <text x="616.0" y="138" class="t" font-size="12" text-anchor="middle" font-weight="700" style="fill:#DC2626">3 제거</text>
+  <text x="616.0" y="276" class="m" font-size="12" text-anchor="middle" style="fill:#6B7280">size = 2</text>
+  <text x="616.0" y="296" class="m" font-size="12" text-anchor="middle" style="fill:#6B7280">top() = 2</text>
+  <text x="788.0" y="82" class="m" font-size="13" text-anchor="middle" font-weight="700" style="fill:#0F766E">push(4)</text>
+  <path d="M740,106 L740,254 L836,254 L836,106" fill="none" stroke="#9CA3AF" stroke-width="2"/>
+  <rect x="748" y="216" width="80" height="30" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+  <text x="788.0" y="236.4" class="m" font-size="15" text-anchor="middle">1</text>
+  <rect x="748" y="182" width="80" height="30" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+  <text x="788.0" y="202.4" class="m" font-size="15" text-anchor="middle">2</text>
+  <rect x="748" y="148" width="80" height="30" rx="4" fill="#E8F0FE" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="788.0" y="168.4" class="m" font-size="15" text-anchor="middle" font-weight="700">4</text>
+  <text x="788.0" y="276" class="m" font-size="12" text-anchor="middle" style="fill:#6B7280">size = 3</text>
+  <text x="788.0" y="296" class="m" font-size="12" text-anchor="middle" style="fill:#6B7280">top() = 4</text>
+  <text x="24" y="324" class="s" font-size="13">IntStack 템플릿: push는 dat[pos++] = x, pop은 dat[--pos], 연산마다 O(1)</text>
+</svg>

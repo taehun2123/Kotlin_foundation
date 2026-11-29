@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" width="900" height="430" role="img" aria-labelledby="title">
+  <title id="title">배열 기반 연결 리스트에서 주소 2 뒤에 25를 삽입하는 단계</title>
+  <style>
+    .t { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #1F2937; }
+    .s { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; fill: #6B7280; }
+    .m { font-family: 'JetBrains Mono', Menlo, Consolas, monospace; fill: #1F2937; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6B7280"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="899" height="429" rx="14" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="24" y="40" class="t" font-size="19" font-weight="700">배열 기반 연결 리스트: insert(addr = 2, num = 25)</text>
+  <text x="24" y="80" class="t" font-size="13" font-weight="700">삽입 전</text>
+  <rect x="104" y="60" width="86" height="44" rx="8" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.4"/>
+  <text x="147" y="78" class="s" font-size="11" text-anchor="middle">주소 0</text>
+  <text x="147" y="96" class="m" font-size="14" text-anchor="middle" font-weight="700">더미</text>
+  <rect x="234" y="60" width="86" height="44" rx="8" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <text x="277" y="78" class="s" font-size="11" text-anchor="middle">주소 1</text>
+  <text x="277" y="96" class="m" font-size="14" text-anchor="middle" font-weight="700">10</text>
+  <rect x="364" y="60" width="86" height="44" rx="8" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <text x="407" y="78" class="s" font-size="11" text-anchor="middle">주소 2</text>
+  <text x="407" y="96" class="m" font-size="14" text-anchor="middle" font-weight="700">20</text>
+  <rect x="494" y="60" width="86" height="44" rx="8" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <text x="537" y="78" class="s" font-size="11" text-anchor="middle">주소 3</text>
+  <text x="537" y="96" class="m" font-size="14" text-anchor="middle" font-weight="700">30</text>
+  <line x1="190" y1="82" x2="230" y2="82" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="320" y1="82" x2="360" y2="82" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="450" y1="82" x2="490" y2="82" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="24" y="170" class="t" font-size="13" font-weight="700">삽입 후</text>
+  <rect x="104" y="150" width="86" height="44" rx="8" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.4"/>
+  <text x="147" y="168" class="s" font-size="11" text-anchor="middle">주소 0</text>
+  <text x="147" y="186" class="m" font-size="14" text-anchor="middle" font-weight="700">더미</text>
+  <rect x="234" y="150" width="86" height="44" rx="8" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <text x="277" y="168" class="s" font-size="11" text-anchor="middle">주소 1</text>
+  <text x="277" y="186" class="m" font-size="14" text-anchor="middle" font-weight="700">10</text>
+  <rect x="364" y="150" width="86" height="44" rx="8" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <text x="407" y="168" class="s" font-size="11" text-anchor="middle">주소 2</text>
+  <text x="407" y="186" class="m" font-size="14" text-anchor="middle" font-weight="700">20</text>
+  <rect x="494" y="150" width="86" height="44" rx="8" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.4"/>
+  <text x="537" y="168" class="s" font-size="11" text-anchor="middle">주소 4</text>
+  <text x="537" y="186" class="m" font-size="14" text-anchor="middle" font-weight="700">25</text>
+  <rect x="624" y="150" width="86" height="44" rx="8" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.4"/>
+  <text x="667" y="168" class="s" font-size="11" text-anchor="middle">주소 3</text>
+  <text x="667" y="186" class="m" font-size="14" text-anchor="middle" font-weight="700">30</text>
+  <line x1="190" y1="166" x2="230" y2="166" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="230" y1="184" x2="190" y2="184" stroke="#9CA3AF" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="320" y1="166" x2="360" y2="166" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="360" y1="184" x2="320" y2="184" stroke="#9CA3AF" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="450" y1="166" x2="490" y2="166" stroke="#2563EB" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="490" y1="184" x2="450" y2="184" stroke="#9CA3AF" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="580" y1="166" x2="620" y2="166" stroke="#2563EB" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="620" y1="184" x2="580" y2="184" stroke="#9CA3AF" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <text x="752" y="168" class="m" font-size="12" style="fill:#6B7280">nxt</text>
+  <text x="752" y="188" class="m" font-size="12" style="fill:#9CA3AF">pre</text>
+  <text x="24" y="250" class="t" font-size="13" font-weight="700">삽입 후 배열 (변경 칸 강조)</text>
+  <text x="138" y="276" class="s" font-size="12" text-anchor="middle">0</text>
+  <text x="210" y="276" class="s" font-size="12" text-anchor="middle">1</text>
+  <text x="282" y="276" class="s" font-size="12" text-anchor="middle">2</text>
+  <text x="354" y="276" class="s" font-size="12" text-anchor="middle">3</text>
+  <text x="426" y="276" class="s" font-size="12" text-anchor="middle">4</text>
+  <text x="92" y="310" class="m" font-size="13" text-anchor="end" font-weight="700">dat</text>
+  <rect x="104" y="286" width="66" height="34" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+  <text x="137.0" y="307.68" class="m" font-size="13" text-anchor="middle">-1</text>
+  <rect x="176" y="286" width="66" height="34" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+  <text x="209.0" y="307.68" class="m" font-size="13" text-anchor="middle">10</text>
+  <rect x="248" y="286" width="66" height="34" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+  <text x="281.0" y="307.68" class="m" font-size="13" text-anchor="middle">20</text>
+  <rect x="320" y="286" width="66" height="34" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+  <text x="353.0" y="307.68" class="m" font-size="13" text-anchor="middle">30</text>
+  <rect x="392" y="286" width="66" height="34" rx="4" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.2"/>
+  <text x="425.0" y="307.68" class="m" font-size="13" text-anchor="middle" font-weight="700">25</text>
+  <text x="92" y="350" class="m" font-size="13" text-anchor="end" font-weight="700">pre</text>
+  <rect x="104" y="326" width="66" height="34" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+  <text x="137.0" y="347.68" class="m" font-size="13" text-anchor="middle">-1</text>
+  <rect x="176" y="326" width="66" height="34" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+  <text x="209.0" y="347.68" class="m" font-size="13" text-anchor="middle">0</text>
+  <rect x="248" y="326" width="66" height="34" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+  <text x="281.0" y="347.68" class="m" font-size="13" text-anchor="middle">1</text>
+  <rect x="320" y="326" width="66" height="34" rx="4" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.2"/>
+  <text x="353.0" y="347.68" class="m" font-size="13" text-anchor="middle" font-weight="700">2→4</text>
+  <rect x="392" y="326" width="66" height="34" rx="4" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.2"/>
+  <text x="425.0" y="347.68" class="m" font-size="13" text-anchor="middle" font-weight="700">2</text>
+  <text x="92" y="390" class="m" font-size="13" text-anchor="end" font-weight="700">nxt</text>
+  <rect x="104" y="366" width="66" height="34" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+  <text x="137.0" y="387.68" class="m" font-size="13" text-anchor="middle">1</text>
+  <rect x="176" y="366" width="66" height="34" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+  <text x="209.0" y="387.68" class="m" font-size="13" text-anchor="middle">2</text>
+  <rect x="248" y="366" width="66" height="34" rx="4" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.2"/>
+  <text x="281.0" y="387.68" class="m" font-size="13" text-anchor="middle" font-weight="700">3→4</text>
+  <rect x="320" y="366" width="66" height="34" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+  <text x="353.0" y="387.68" class="m" font-size="13" text-anchor="middle">-1</text>
+  <rect x="392" y="366" width="66" height="34" rx="4" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.2"/>
+  <text x="425.0" y="387.68" class="m" font-size="13" text-anchor="middle" font-weight="700">3</text>
+  <rect x="500" y="250" width="376" height="158" rx="10" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1.2"/>
+  <text x="516" y="276" class="t" font-size="13" font-weight="700">insert 4단계, 원소 이동 없음 O(1)</text>
+  <text x="516" y="304" class="m" font-size="13" style="fill:#0F766E">1. dat[4] = 25 (unused = 4)</text>
+  <text x="516" y="328" class="m" font-size="13" style="fill:#0F766E">2. pre[4] = 2, nxt[4] = nxt[2]</text>
+  <text x="516" y="352" class="m" font-size="13" style="fill:#0F766E">3. pre[nxt[2]] = 4</text>
+  <text x="516" y="376" class="m" font-size="13" style="fill:#0F766E">4. nxt[2] = 4</text>
+  <text x="516" y="398" class="s" font-size="12">3단계는 nxt[2] != -1일 때만 실행</text>
+</svg>
